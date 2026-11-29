@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T00:14:38+08:00",
+  "updatedAt": "2026-11-29T08:56:48+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -544,10 +544,10 @@
       "id": "t-mwyq1ent-ex9b2w",
       "date": "2026-11-28",
       "text": "区域推广方案放到表格里",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-11-28T00:14:38+08:00",
-      "updatedAt": "2026-11-28T00:14:38+08:00"
+      "updatedAt": "2026-11-29T08:56:48+08:00"
     },
     {
       "id": "t-mwyq1mpw-ilhfir",
