@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:21:47+08:00",
+  "updatedAt": "2026-11-30T12:21:50+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -105,7 +105,7 @@
       "name": "黄书记的PPT",
       "start": "2026-11-09",
       "end": "2026-11-30",
-      "progress": 43,
+      "progress": 50,
       "status": "进行中",
       "subtasks": [
         {
@@ -139,19 +139,13 @@
           "updatedAt": "2026-11-26T19:18:09+08:00"
         },
         {
-          "id": "s-mwxgl6zn-e88r6b",
-          "text": "第六章",
-          "done": false,
-          "updatedAt": "2026-11-26T19:18:11+08:00"
-        },
-        {
           "id": "s-mwxgll2h-r35tdk",
           "text": "PPT模板素材",
           "done": false,
           "updatedAt": "2026-11-26T19:18:34+08:00"
         }
       ],
-      "updatedAt": "2026-11-30T12:21:47+08:00"
+      "updatedAt": "2026-11-30T12:21:50+08:00"
     },
     {
       "id": "p-mwx8pksu-3tpyh0",
@@ -570,6 +564,7 @@
     "t-20261122-huang-ppt",
     "t-20261122-longwan-plan",
     "t-20261123-handbook-domain",
-    "s-mwyc8u37-pqo7u2"
+    "s-mwyc8u37-pqo7u2",
+    "s-mwxgl6zn-e88r6b"
   ]
 }
