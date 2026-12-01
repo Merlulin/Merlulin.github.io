@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T15:49:47+08:00",
+  "updatedAt": "2026-12-01T15:49:49+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -640,9 +640,10 @@
       "id": "t-mx4ecgln-11mqb9",
       "date": "2026-12-01",
       "text": "会议费报销",
-      "done": false,
+      "done": true,
       "order": 5,
-      "orderAt": "2026-12-01T15:49:47+08:00"
+      "orderAt": "2026-12-01T15:49:47+08:00",
+      "updatedAt": "2026-12-01T15:49:49+08:00"
     }
   ],
   "deletedIds": [
