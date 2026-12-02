@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T08:19:16+08:00",
+  "updatedAt": "2026-12-02T08:19:20+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -661,32 +661,36 @@
       "date": "2026-12-02",
       "text": "周四备课",
       "done": false,
-      "order": 0,
-      "orderAt": "2026-12-02T08:18:42+08:00"
+      "order": 1,
+      "orderAt": "2026-12-02T08:19:20+08:00",
+      "updatedAt": "2026-12-02T08:19:20+08:00"
     },
     {
       "id": "t-mx5docp1-ekmcoy",
       "date": "2026-12-02",
       "text": "校内报销造册",
       "done": false,
-      "order": 1,
-      "orderAt": "2026-12-02T08:18:49+08:00"
+      "order": 2,
+      "orderAt": "2026-12-02T08:19:20+08:00",
+      "updatedAt": "2026-12-02T08:19:20+08:00"
     },
     {
       "id": "t-mx5dofik-5c2qtr",
       "date": "2026-12-02",
       "text": "校外报销造册",
       "done": false,
-      "order": 2,
-      "orderAt": "2026-12-02T08:18:52+08:00"
+      "order": 3,
+      "orderAt": "2026-12-02T08:19:20+08:00",
+      "updatedAt": "2026-12-02T08:19:20+08:00"
     },
     {
       "id": "t-mx5doxid-x3akfs",
       "date": "2026-12-02",
       "text": "六天方案让省开改",
       "done": false,
-      "order": 3,
-      "orderAt": "2026-12-02T08:19:16+08:00"
+      "order": 0,
+      "orderAt": "2026-12-02T08:19:20+08:00",
+      "updatedAt": "2026-12-02T08:19:20+08:00"
     }
   ],
   "deletedIds": [
