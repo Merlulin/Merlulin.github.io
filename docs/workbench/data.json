@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:57:29+08:00",
+  "updatedAt": "2026-12-02T13:00:22+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -711,11 +711,12 @@
       "id": "t-mx5h490e-zbq08c",
       "date": "2026-12-02",
       "text": "[通讯稿] 市文件+AI科普送教行动",
-      "done": false,
+      "done": true,
       "order": 5,
       "orderAt": "2026-12-02T09:55:09+08:00",
       "workTitle": "通讯稿",
-      "detail": "市文件+AI科普送教行动"
+      "detail": "市文件+AI科普送教行动",
+      "updatedAt": "2026-12-02T13:00:22+08:00"
     }
   ],
   "deletedIds": [
