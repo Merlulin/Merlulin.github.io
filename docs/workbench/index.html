@@ -412,7 +412,81 @@
       position: relative;
     }
     .todo-row.done .todo-text { color: var(--ink-3); text-decoration: line-through; }
-    .todo-row .todo-text, .event-row .event-text { flex: 1; }
+    .todo-row .todo-text, .event-row .event-text { flex: 1; min-width: 0; }
+    .work-line { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .work-title {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      background: var(--teal-soft);
+      border-radius: 999px;
+      padding: 1px 8px;
+      line-height: 1.5;
+    }
+    .work-detail { font-size: 13.5px; color: var(--ink); word-break: break-word; }
+    .todo-row.done .work-detail { color: var(--ink-3); text-decoration: line-through; }
+    .project-row .work-line b.work-name-plain { font-weight: 600; }
+    .composer.titled {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.9fr) minmax(0, 1.6fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .composer.titled input { width: 100%; }
+    @media (max-width: 700px) {
+      .composer.titled { grid-template-columns: 1fr; }
+    }
+    .records-card { margin-top: 20px; }
+    .records-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .records-body {
+      padding: 8px 22px 22px;
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+    .records-body .md-h1,
+    .records-body .md-h2,
+    .records-body .md-h3 {
+      font-family: var(--serif);
+      color: var(--ink);
+      margin: 18px 0 8px;
+      line-height: 1.35;
+    }
+    .records-body .md-h1 { font-size: 24px; margin-top: 8px; }
+    .records-body .md-h2 { font-size: 18px; }
+    .records-body .md-h3 { font-size: 16px; }
+    .records-body p { margin: 0 0 10px; }
+    .records-body ul, .records-body ol { margin: 0 0 12px; padding-left: 1.3em; }
+    .records-body li { margin: 4px 0; }
+    .records-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+    .records-body th, .records-body td {
+      border: 1px solid var(--line-strong);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .records-body th { background: var(--paper-2); color: var(--ink); }
+    .records-empty {
+      margin: 8px 0 0;
+      padding: 22px;
+      background: var(--paper-2);
+      border-radius: 12px;
+      color: var(--ink-3);
+      text-align: center;
+    }
     .todo-row.draggable { user-select: none; }
     .todo-drag {
       width: 22px;
@@ -592,13 +666,32 @@
         </div>
         <div class="day-panel">
           <div id="todoList"></div>
-          <form class="composer" id="todoForm">
-            <input id="todoInput" placeholder="添加这一天要做的事，按回车保存" autocomplete="off" />
+          <form class="composer titled" id="todoForm">
+            <input id="todoTitle" placeholder="[工作标题]" autocomplete="off" />
+            <input id="todoDetail" placeholder="具体内容，按回车保存" autocomplete="off" />
             <button class="btn primary" type="submit">添加</button>
           </form>
         </div>
       </section>
     </div>
+
+    <section class="card records-card" id="recordsCard">
+      <div class="section-head">
+        <div>
+          <h2>月度工作记录</h2>
+          <p id="recordsSummary">按月汇总的工作内容与进度文档</p>
+        </div>
+        <div class="records-nav">
+          <button class="btn tiny" id="prevRecordMonth" type="button">上一月</button>
+          <div class="cal-title" id="recordsMonthTitle" style="min-width:120px;"></div>
+          <button class="btn tiny" id="nextRecordMonth" type="button">下一月</button>
+          <button class="btn tiny" id="toCurrentRecordMonth" type="button">本月</button>
+        </div>
+      </div>
+      <div class="records-body" id="recordsBody">
+        <div class="records-empty">正在加载月度工作记录…</div>
+      </div>
+    </section>
 
     <footer class="note">填写 GitHub 令牌后，网页上的增删改会直接写回云端。令牌只保存在这台电脑的浏览器里，请不要发到聊天中。</footer>
   </div>
@@ -620,9 +713,17 @@
     <form class="modal" id="projectForm">
       <h3 id="projectDialogTitle">添加项目</h3>
       <div class="fields">
-        <div class="field span-2">
-          <label for="pName">项目名称</label>
-          <input id="pName" required placeholder="例如：龙湾师资培训" />
+        <div class="field">
+          <label for="pWorkTitle">工作标题</label>
+          <input id="pWorkTitle" placeholder="例如：龙湾师资培训" />
+        </div>
+        <div class="field">
+          <label for="pDetail">具体内容</label>
+          <input id="pDetail" placeholder="例如：27年春季方案（分学科）" />
+        </div>
+        <div class="field span-2" hidden>
+          <label for="pName">项目名称（兼容）</label>
+          <input id="pName" />
         </div>
         <div class="field">
           <label for="pStart">开始日期</label>
@@ -660,9 +761,17 @@
     <form class="modal" id="eventForm">
       <h3 id="eventDialogTitle">添加日程</h3>
       <div class="fields">
-        <div class="field span-2">
-          <label for="eTitle">日程标题</label>
-          <input id="eTitle" required placeholder="例如：课程通知发布" />
+        <div class="field">
+          <label for="eWorkTitle">工作标题</label>
+          <input id="eWorkTitle" placeholder="例如：高校资格证" />
+        </div>
+        <div class="field">
+          <label for="eDetail">具体内容</label>
+          <input id="eDetail" placeholder="例如：理论考试（温州职业技术大学考点）" />
+        </div>
+        <div class="field span-2" hidden>
+          <label for="eTitle">日程标题（兼容）</label>
+          <input id="eTitle" />
         </div>
         <div class="field">
           <label for="eDate">日期</label>
@@ -780,6 +889,58 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
     const statusClass = (s) => ({ "未开始": "todo", "进行中": "doing", "已完成": "done", "已暂停": "pause" }[s] || "todo");
+    const WORK_TITLE_RE = /^\[([^\]]+)\]\s*([\s\S]*)$/;
+    function parseWorkLabel(raw, structured) {
+      const source = String(raw || "").trim();
+      const titleFromStruct = String(structured?.workTitle || structured?.titlePart || "").trim();
+      const detailFromStruct = String(structured?.detail || structured?.detailPart || "").trim();
+      if (titleFromStruct) {
+        return { workTitle: titleFromStruct, detail: detailFromStruct, raw: source || composeWorkLabel(titleFromStruct, detailFromStruct) };
+      }
+      const m = source.match(WORK_TITLE_RE);
+      if (m) return { workTitle: m[1].trim(), detail: (m[2] || "").trim(), raw: source };
+      return { workTitle: "", detail: source, raw: source };
+    }
+    function composeWorkLabel(workTitle, detail) {
+      const title = String(workTitle || "").trim();
+      const body = String(detail || "").trim();
+      if (!title) return body;
+      if (!body) return `[${title}]`;
+      if (WORK_TITLE_RE.test(body) && body.startsWith(`[${title}]`)) return body;
+      return `[${title}] ${body}`;
+    }
+    function fillWorkFields(titleId, detailId, raw, structured) {
+      const parsed = parseWorkLabel(raw, structured);
+      $(titleId).value = parsed.workTitle;
+      $(detailId).value = parsed.detail;
+    }
+    function readWorkFields(titleId, detailId, errorId, emptyMsg) {
+      const workTitle = $(titleId).value.trim();
+      const detail = $(detailId).value.trim();
+      const text = composeWorkLabel(workTitle, detail);
+      if (!text) {
+        if (errorId) $(errorId).textContent = emptyMsg || "请填写工作标题或具体内容。";
+        return null;
+      }
+      if (errorId) $(errorId).textContent = "";
+      return { workTitle, detail, text };
+    }
+    function renderWorkHtml(raw, structured, options = {}) {
+      const parsed = parseWorkLabel(raw, structured);
+      if (parsed.workTitle) {
+        const detail = parsed.detail
+          ? `<div class="work-detail">${escapeHtml(parsed.detail)}</div>`
+          : (options.allowEmptyDetail ? "" : `<div class="work-detail">${escapeHtml(parsed.workTitle)}</div>`);
+        return `<div class="work-line"><span class="work-title">${escapeHtml(parsed.workTitle)}</span>${detail}</div>`;
+      }
+      return `<div class="work-line"><b class="work-name-plain">${escapeHtml(parsed.detail || raw || "")}</b></div>`;
+    }
+    function renderWorkPlain(raw, structured) {
+      const parsed = parseWorkLabel(raw, structured);
+      if (parsed.workTitle && parsed.detail) return `[${parsed.workTitle}] ${parsed.detail}`;
+      if (parsed.workTitle) return `[${parsed.workTitle}]`;
+      return parsed.detail || String(raw || "");
+    }
 
     let cloudSha = "";
     let pushTimer = 0;
@@ -972,6 +1133,11 @@
         // Keep todo / subtask done and rewritten text if the winning revision omitted them.
         if (merged.done == null && other.done != null) merged.done = other.done;
         if ((merged.text == null || merged.text === "") && other.text) merged.text = other.text;
+        if ((merged.title == null || merged.title === "") && other.title) merged.title = other.title;
+        if ((merged.name == null || merged.name === "") && other.name) merged.name = other.name;
+        if ((merged.date == null || merged.date === "") && other.date) merged.date = other.date;
+        if ((merged.workTitle == null || merged.workTitle === "") && other.workTitle) merged.workTitle = other.workTitle;
+        if ((merged.detail == null || merged.detail === "") && other.detail) merged.detail = other.detail;
         // Keep todo order; prefer the side with the newer orderAt.
         if ((other.orderAt || "") > (merged.orderAt || "")) {
           if (other.order != null) {
@@ -1202,7 +1368,7 @@
         <div class="project-card ${expanded ? "expanded" : ""}" data-project-card="${p.id}">
           <div class="project-row" ${archivedView ? "" : `data-toggle-project-fold="${p.id}" role="button" tabindex="0" aria-expanded="${expanded ? "true" : "false"}"`}>
             <div>
-              <b>${escapeHtml(p.name)}</b>
+              ${renderWorkHtml(p.name, p, { allowEmptyDetail: true })}
               <div class="meta">${p.start} 至 ${p.end} · 进度 ${p.progress}%${archivedView && p.archivedAt ? ` · 归档于 ${escapeHtml(String(p.archivedAt).replace("T", " ").replace(/\+08:00$/, ""))}` : ""}</div>
             </div>
             <div class="project-row-actions">
@@ -1276,8 +1442,9 @@
         const x = xFor(p.start);
         const barW = Math.max(wFor(p.start, p.end), 10);
         const progressW = barW * (p.progress / 100);
-        const short = p.name.length > 9 ? `${escapeHtml(p.name.slice(0, 9))}…` : escapeHtml(p.name);
-        const tip = `点击管理子任务：${escapeHtml(p.name)}`;
+        const plainName = renderWorkPlain(p.name, p);
+        const short = plainName.length > 9 ? `${escapeHtml(plainName.slice(0, 9))}…` : escapeHtml(plainName);
+        const tip = `点击管理子任务：${escapeHtml(plainName)}`;
         return `<g>
           <text x="12" y="${y + 16}" fill="#1c1915" font-size="13" font-family="inherit">${short}
             <title>${escapeHtml(p.name)}</title>
@@ -1324,7 +1491,10 @@
           iso === selectedDate ? "selected" : "",
           (projects.length + events.length + todos.length) ? "has-items" : ""
         ].join(" ");
-        const preview = [...events.map((e) => e.title), ...todos.filter((t) => !t.done).map((t) => t.text)][0] || "";
+        const preview = [
+          ...events.map((e) => renderWorkPlain(e.title, e)),
+          ...todos.filter((t) => !t.done).map((t) => renderWorkPlain(t.text, t))
+        ][0] || "";
         const dots = [
           events.length ? '<i class="dot event"></i>' : "",
           todos.length ? '<i class="dot todo"></i>' : "",
@@ -1341,9 +1511,9 @@
     function hoverContent(iso) {
       const { projects, events, todos } = itemsOnDate(iso);
       const rows = [
-        ...events.map((e) => `<div class="hc-item"><span class="tag">日程</span><div>${escapeHtml(e.title)}<div class="muted">${numToTime(e.start)}–${numToTime(e.end)}</div></div></div>`),
-        ...todos.map((t) => `<div class="hc-item"><span class="tag todo">待办</span><div>${t.done ? "（已完成）" : ""}${escapeHtml(t.text)}</div></div>`),
-        ...projects.map((p) => `<div class="hc-item"><span class="tag project">项目</span><div>${escapeHtml(p.name)} · ${p.status}</div></div>`)
+        ...events.map((e) => `<div class="hc-item"><span class="tag">日程</span><div>${escapeHtml(renderWorkPlain(e.title, e))}<div class="muted">${numToTime(e.start)}–${numToTime(e.end)}</div></div></div>`),
+        ...todos.map((t) => `<div class="hc-item"><span class="tag todo">待办</span><div>${t.done ? "（已完成）" : ""}${escapeHtml(renderWorkPlain(t.text, t))}</div></div>`),
+        ...projects.map((p) => `<div class="hc-item"><span class="tag project">项目</span><div>${escapeHtml(renderWorkPlain(p.name, p))} · ${p.status}</div></div>`)
       ].join("");
       const body = rows || `<div class="muted">当天暂无安排</div>`;
       return `<h3>${formatLong(iso)}</h3>${body}`;
@@ -1386,7 +1556,7 @@
       $("eventList").innerHTML = events.length ? events.map((e) => `
         <div class="event-row">
           <div class="event-time">${numToTime(e.start)}–${numToTime(e.end)}</div>
-          <div class="event-text">${escapeHtml(e.title)}</div>
+          <div class="event-text">${renderWorkHtml(e.title, e, { allowEmptyDetail: true })}</div>
           <button class="btn tiny" data-edit-event="${e.id}" type="button">编辑</button>
           <button class="btn tiny danger" data-del-event="${e.id}" type="button">删除</button>
         </div>
@@ -1395,7 +1565,8 @@
         <div class="todo-row ${t.done ? "done" : "draggable"}" data-todo-id="${t.id}" ${t.done ? "" : 'data-todo-open="1"'}>
           ${t.done ? "" : `<button class="todo-drag" type="button" data-todo-drag-handle="${t.id}" aria-label="拖动调整顺序" title="拖动调整顺序">⋮⋮</button>`}
           <button class="check ${t.done ? "on" : ""}" data-toggle-todo="${t.id}" type="button" aria-label="标记完成">${t.done ? "✓" : ""}</button>
-          <div class="todo-text">${escapeHtml(t.text)}</div>
+          <div class="todo-text">${renderWorkHtml(t.text, t, { allowEmptyDetail: true })}</div>
+          <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
           <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
           <button class="btn tiny danger" data-del-todo="${t.id}" type="button">删除</button>
         </div>
@@ -1408,7 +1579,7 @@
       if (!dialog || !p) return false;
       const subs = projectSubtasks(p);
       const doneCount = subs.filter((s) => s.done).length;
-      $("subtaskDialogTitle").textContent = p.name;
+      $("subtaskDialogTitle").textContent = renderWorkPlain(p.name, p);
       $("subtaskDialogMeta").textContent = `${p.start} 至 ${p.end} · 进度 ${p.progress}% · ${p.status}`
         + (subs.length ? ` · 子任务 ${doneCount}/${subs.length}` : " · 还没有子任务");
       $("subtaskDialogBody").innerHTML = renderSubtaskPanel(p);
@@ -1425,6 +1596,129 @@
       const dialog = $("subtaskDialog");
       if (dialog?.open) dialog.close();
     }
+    function shanghaiTodayIso() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Shanghai",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        const get = (type) => parts.find((p) => p.type === type)?.value || "";
+        return `${get("year")}-${get("month")}-${get("day")}`;
+      } catch {
+        return todayIso();
+      }
+    }
+    function formatRecordMonth(ym) {
+      const [y, m] = ym.split("-").map(Number);
+      return `${y}年${m}月`;
+    }
+    function shiftRecordMonth(ym, delta) {
+      const [y, m] = ym.split("-").map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+    }
+    function inlineMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    }
+    function renderMarkdown(md) {
+      const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+      const html = [];
+      let i = 0;
+      let para = [];
+      const flushPara = () => {
+        if (!para.length) return;
+        html.push(`<p>${inlineMarkdown(para.join(" ").trim())}</p>`);
+        para = [];
+      };
+      while (i < lines.length) {
+        const line = lines[i];
+        if (!line.trim()) { flushPara(); i++; continue; }
+        if (/^\|/.test(line) && i + 1 < lines.length && /^\|?\s*-+/.test(lines[i + 1])) {
+          flushPara();
+          const rows = [];
+          while (i < lines.length && /^\|/.test(lines[i])) {
+            if (!/^\|?\s*-+/.test(lines[i])) rows.push(lines[i]);
+            i++;
+          }
+          if (rows.length) {
+            const cells = rows.map((row) => row.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim()));
+            const head = cells[0];
+            const body = cells.slice(1);
+            html.push("<table><thead><tr>" + head.map((c) => `<th>${inlineMarkdown(c)}</th>`).join("") + "</tr></thead><tbody>"
+              + body.map((r) => "<tr>" + r.map((c) => `<td>${inlineMarkdown(c)}</td>`).join("") + "</tr>").join("")
+              + "</tbody></table>");
+          }
+          continue;
+        }
+        const heading = line.match(/^(#{1,3})\s+(.*)$/);
+        if (heading) {
+          flushPara();
+          const level = heading[1].length;
+          html.push(`<div class="md-h${level}">${inlineMarkdown(heading[2])}</div>`);
+          i++;
+          continue;
+        }
+        if (/^\s*[-*]\s+/.test(line)) {
+          flushPara();
+          html.push("<ul>");
+          while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+            html.push(`<li>${inlineMarkdown(lines[i].replace(/^\s*[-*]\s+/, ""))}</li>`);
+            i++;
+          }
+          html.push("</ul>");
+          continue;
+        }
+        if (/^\s*\d+\.\s+/.test(line)) {
+          flushPara();
+          html.push("<ol>");
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            html.push(`<li>${inlineMarkdown(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+            i++;
+          }
+          html.push("</ol>");
+          continue;
+        }
+        para.push(line.trim());
+        i++;
+      }
+      flushPara();
+      return html.join("") || `<div class="records-empty">这份月度记录还没有正文。</div>`;
+    }
+    let recordsMonth = shanghaiTodayIso().slice(0, 7);
+    let recordsReq = 0;
+    async function loadMonthlyRecord(ym) {
+      const body = $("recordsBody");
+      const summary = $("recordsSummary");
+      const title = $("recordsMonthTitle");
+      if (title) title.textContent = formatRecordMonth(ym);
+      if (summary) summary.textContent = `${formatRecordMonth(ym)} · 汇总文档会随每日定时任务整体更新`;
+      if (!body) return;
+      const req = ++recordsReq;
+      body.innerHTML = `<div class="records-empty">正在加载 ${escapeHtml(formatRecordMonth(ym))} 的工作记录…</div>`;
+      try {
+        const res = await fetch(`records/${ym}.md?t=${Date.now()}`, { cache: "no-store" });
+        if (req !== recordsReq) return;
+        if (res.status === 404) {
+          body.innerHTML = `<div class="records-empty">这个月还没有工作记录</div>`;
+          return;
+        }
+        if (!res.ok) throw new Error("http " + res.status);
+        const md = await res.text();
+        if (req !== recordsReq) return;
+        body.innerHTML = renderMarkdown(md);
+      } catch {
+        if (req !== recordsReq) return;
+        body.innerHTML = `<div class="records-empty">这个月还没有工作记录</div>`;
+      }
+    }
+    function renderRecords() {
+      loadMonthlyRecord(recordsMonth);
+    }
+
     function renderAll() {
       renderHeader();
       renderProjects();
@@ -1526,6 +1820,7 @@
     function openProjectDialog(project) {
       editingProjectId = project ? project.id : null;
       $("projectDialogTitle").textContent = project ? "编辑项目" : "添加项目";
+      fillWorkFields("pWorkTitle", "pDetail", project ? project.name : "", project || null);
       $("pName").value = project ? project.name : "";
       $("pStart").value = project ? project.start : todayIso();
       $("pEnd").value = project ? project.end : todayIso();
@@ -1539,13 +1834,14 @@
     $("cancelProject").onclick = () => $("projectDialog").close();
     $("projectForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("pName").value.trim();
+      const work = readWorkFields("pWorkTitle", "pDetail", "projectError", "请填写工作标题或具体内容。");
+      if (!work) return;
+      const name = work.text;
       const start = $("pStart").value;
       const end = $("pEnd").value;
       const prev = editingProjectId ? state.projects.find((p) => p.id === editingProjectId) : null;
       const locked = prev ? hasSubtasks(prev) : false;
       const progress = Number($("pProgress").value);
-      if (!name) { $("projectError").textContent = "请填写项目名称。"; return; }
       if (!start || !end) { $("projectError").textContent = "请填写开始和结束日期。"; return; }
       if (end < start) { $("projectError").textContent = "结束日期不能早于开始日期。"; return; }
       if (!locked && (!Number.isFinite(progress) || progress < 0 || progress > 100)) {
@@ -1555,11 +1851,15 @@
       let next = {
         id: editingProjectId || newId("p"),
         name,
+        workTitle: work.workTitle || undefined,
+        detail: work.detail || undefined,
         start,
         end,
         progress: locked ? prev.progress : Math.round(progress),
         status: locked ? prev.status : $("pStatus").value
       };
+      if (!next.workTitle) delete next.workTitle;
+      if (!next.detail) delete next.detail;
       if (prev && prev.archived != null) next.archived = prev.archived;
       if (prev && prev.archivedAt) next.archivedAt = prev.archivedAt;
       if (prev && Array.isArray(prev.subtasks)) next.subtasks = prev.subtasks.map((s) => ({ ...s }));
@@ -1574,6 +1874,7 @@
     $("addEventBtn").onclick = () => {
       editingEventId = null;
       $("eventDialogTitle").textContent = "添加日程";
+      fillWorkFields("eWorkTitle", "eDetail", "", null);
       $("eTitle").value = "";
       $("eDate").value = selectedDate;
       $("eStart").value = "09:00";
@@ -1584,16 +1885,29 @@
     $("cancelEvent").onclick = () => $("eventDialog").close();
     $("eventForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const title = $("eTitle").value.trim();
+      const work = readWorkFields("eWorkTitle", "eDetail", "eventError", "请填写工作标题或具体内容。");
+      if (!work) return;
+      const title = work.text;
       const date = $("eDate").value;
       const start = timeToNum($("eStart").value);
       const end = timeToNum($("eEnd").value);
-      if (!title) { $("eventError").textContent = "请填写日程标题。"; return; }
       if (!date) { $("eventError").textContent = "请选择日期。"; return; }
       if (!(end > start)) { $("eventError").textContent = "结束时间必须晚于开始时间。"; return; }
-      const next = { id: editingEventId || newId("e"), date, title, start, end };
-      if (editingEventId) state.events = state.events.map((item) => item.id === editingEventId ? next : item);
-      else state.events.push(next);
+      const next = {
+        id: editingEventId || newId("e"),
+        date,
+        title,
+        workTitle: work.workTitle || undefined,
+        detail: work.detail || undefined,
+        start,
+        end
+      };
+      if (!next.workTitle) delete next.workTitle;
+      if (!next.detail) delete next.detail;
+      if (editingEventId) {
+        const prev = state.events.find((item) => item.id === editingEventId);
+        state.events = state.events.map((item) => item.id === editingEventId ? { ...prev, ...next } : item);
+      } else state.events.push(next);
       selectedDate = date;
       monthCursor = date.slice(0, 7) + "-01";
       saveStore();
@@ -1603,21 +1917,72 @@
 
     $("todoForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const text = $("todoInput").value.trim();
-      if (!text) return;
+      const work = readWorkFields("todoTitle", "todoDetail", null, "");
+      if (!work || !work.text) return;
       const stamp = nowStamp();
-      state.todos.push({
+      const item = {
         id: newId("t"),
         date: selectedDate,
-        text,
+        text: work.text,
         done: false,
         order: nextTodoOrder(selectedDate),
         orderAt: stamp
-      });
-      $("todoInput").value = "";
+      };
+      if (work.workTitle) item.workTitle = work.workTitle;
+      if (work.detail) item.detail = work.detail;
+      state.todos.push(item);
+      $("todoTitle").value = "";
+      $("todoDetail").value = "";
       saveStore();
       renderAll();
     });
+
+    function carryTodoToNextDay(id) {
+      if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+      const current = state.todos.find((t) => t.id === id);
+      if (!current) return;
+      const nextDate = addDays(current.date, 1);
+      const stamp = nowStamp();
+      if (!current.done) {
+        const order = nextTodoOrder(nextDate);
+        state.todos = state.todos.map((t) => {
+          if (t.id !== id) return t;
+          return {
+            ...t,
+            date: nextDate,
+            done: false,
+            order,
+            orderAt: stamp,
+            updatedAt: stamp
+          };
+        });
+        selectedDate = nextDate;
+        monthCursor = nextDate.slice(0, 7) + "-01";
+        saveStore();
+        renderAll();
+        return;
+      }
+      const label = renderWorkPlain(current.text, current);
+      const dup = state.todos.some((t) => t.date === nextDate && !t.done && renderWorkPlain(t.text, t) === label);
+      if (!dup) {
+        const item = {
+          id: newId("t"),
+          date: nextDate,
+          text: current.text,
+          done: false,
+          order: nextTodoOrder(nextDate),
+          orderAt: stamp,
+          updatedAt: stamp
+        };
+        if (current.workTitle) item.workTitle = current.workTitle;
+        if (current.detail) item.detail = current.detail;
+        state.todos.push(item);
+        saveStore();
+      }
+      selectedDate = nextDate;
+      monthCursor = nextDate.slice(0, 7) + "-01";
+      renderAll();
+    }
 
     function setProjectArchived(id, archived) {
       let touched = null;
@@ -1911,6 +2276,7 @@
         if (!ev) return;
         editingEventId = ev.id;
         $("eventDialogTitle").textContent = "编辑日程";
+        fillWorkFields("eWorkTitle", "eDetail", ev.title, ev);
         $("eTitle").value = ev.title;
         $("eDate").value = ev.date;
         $("eStart").value = numToTime(ev.start);
@@ -1938,16 +2304,31 @@
         });
         saveStore();
         renderAll();
+      } else if (e.target.closest("[data-carry-todo]")) {
+        if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        const id = e.target.closest("[data-carry-todo]").getAttribute("data-carry-todo");
+        carryTodoToNextDay(id);
       } else if (editT) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         const id = editT.getAttribute("data-edit-todo");
         const t = state.todos.find((x) => x.id === id);
         if (!t) return;
-        const next = prompt("编辑待办", t.text);
-        if (next == null) return;
-        const text = next.trim();
+        const parsed = parseWorkLabel(t.text, t);
+        const titleNext = prompt("工作标题（可留空）", parsed.workTitle);
+        if (titleNext == null) return;
+        const detailNext = prompt("具体内容", parsed.detail || (!parsed.workTitle ? t.text : ""));
+        if (detailNext == null) return;
+        const workTitle = titleNext.trim();
+        const detail = detailNext.trim();
+        const text = composeWorkLabel(workTitle, detail);
         if (!text) return;
-        state.todos = state.todos.map((item) => item.id === id ? { ...item, text } : item);
+        state.todos = state.todos.map((item) => {
+          if (item.id !== id) return item;
+          const next = { ...item, text };
+          if (workTitle) next.workTitle = workTitle; else delete next.workTitle;
+          if (detail) next.detail = detail; else delete next.detail;
+          return next;
+        });
         saveStore();
         renderAll();
       } else if (delT) {
@@ -1965,7 +2346,21 @@
       if (id) toggleProjectFold(id);
     });
 
+    $("prevRecordMonth").onclick = () => {
+      recordsMonth = shiftRecordMonth(recordsMonth, -1);
+      renderRecords();
+    };
+    $("nextRecordMonth").onclick = () => {
+      recordsMonth = shiftRecordMonth(recordsMonth, 1);
+      renderRecords();
+    };
+    $("toCurrentRecordMonth").onclick = () => {
+      recordsMonth = shanghaiTodayIso().slice(0, 7);
+      renderRecords();
+    };
+
     renderAll();
+    renderRecords();
     refreshFromCloud();
   </script>
 </body>
