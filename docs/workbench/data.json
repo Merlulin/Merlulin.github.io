@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T16:28:14+08:00",
+  "updatedAt": "2026-12-02T16:28:30+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -718,6 +718,16 @@
       "workTitle": "通讯稿",
       "detail": "市文件+AI科普送教行动",
       "updatedAt": "2026-12-02T13:00:22+08:00"
+    },
+    {
+      "id": "t-mx5v63ox-3ht17y",
+      "date": "2026-12-03",
+      "text": "[瑞安开大送教] AI工作台备课",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-02T16:28:30+08:00",
+      "workTitle": "瑞安开大送教",
+      "detail": "AI工作台备课"
     }
   ],
   "deletedIds": [
