@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T16:28:30+08:00",
+  "updatedAt": "2026-12-02T23:08:22+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -667,10 +667,10 @@
       "id": "t-mx5do7oh-9qhkj0",
       "date": "2026-12-02",
       "text": "周四备课",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-02T08:19:20+08:00",
-      "updatedAt": "2026-12-02T08:19:20+08:00"
+      "updatedAt": "2026-12-02T23:08:22+08:00"
     },
     {
       "id": "t-mx5docp1-ekmcoy",
