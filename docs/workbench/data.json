@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T08:37:14+08:00",
+  "updatedAt": "2026-12-02T09:01:02+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -694,10 +694,10 @@
       "id": "t-mx5doxid-x3akfs",
       "date": "2026-12-02",
       "text": "六天方案让省开改",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-02T08:19:20+08:00",
-      "updatedAt": "2026-12-02T08:19:20+08:00"
+      "updatedAt": "2026-12-02T09:01:02+08:00"
     },
     {
       "id": "t-mx5dp8y8-36m41h",
