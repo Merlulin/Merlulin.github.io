@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:35:16+08:00",
+  "updatedAt": "2026-12-03T09:21:30+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -759,6 +759,16 @@
       "orderAt": "2026-12-03T08:35:16+08:00",
       "workTitle": "高校资格证理论考试",
       "detail": "复习刷题"
+    },
+    {
+      "id": "t-mx6vct7s-yws0mc",
+      "date": "2026-12-03",
+      "text": "[宣传工作] 易拉宝制作",
+      "done": false,
+      "order": 5,
+      "orderAt": "2026-12-03T09:21:30+08:00",
+      "workTitle": "宣传工作",
+      "detail": "易拉宝制作"
     }
   ],
   "deletedIds": [
