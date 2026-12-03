@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:33:31+08:00",
+  "updatedAt": "2026-12-03T08:34:52+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -738,6 +738,16 @@
       "workTitle": "瑞安开大送教",
       "detail": "AI工作台备课",
       "updatedAt": "2026-12-03T08:33:31+08:00"
+    },
+    {
+      "id": "t-mx6toua9-pmaeq8",
+      "date": "2026-12-03",
+      "text": "[教师培训平台项目书] 5天学科方案（语文）",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-03T08:34:52+08:00",
+      "workTitle": "教师培训平台项目书",
+      "detail": "5天学科方案（语文）"
     }
   ],
   "deletedIds": [
