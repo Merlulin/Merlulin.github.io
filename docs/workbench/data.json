@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T12:07:48+08:00",
+  "updatedAt": "2026-12-03T13:26:46+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -789,12 +789,12 @@
       "id": "t-mx718k3q-qvk262",
       "date": "2026-12-03",
       "text": "[培训] 明年计划上报",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-03T12:07:16+08:00",
       "workTitle": "培训",
       "detail": "明年计划上报",
-      "updatedAt": "2026-12-03T12:07:16+08:00"
+      "updatedAt": "2026-12-03T13:26:46+08:00"
     },
     {
       "id": "t-mx719tu4-7m5y0i",
