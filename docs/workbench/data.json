@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:25:18+08:00",
+  "updatedAt": "2026-12-03T12:06:09+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -782,6 +782,16 @@
       "workTitle": "报销",
       "detail": "校内报销造册（送教入社区）",
       "updatedAt": "2026-12-03T09:25:18+08:00"
+    },
+    {
+      "id": "t-mx718k3q-qvk262",
+      "date": "2026-12-03",
+      "text": "[培训] 明年计划上报",
+      "done": false,
+      "order": 6,
+      "orderAt": "2026-12-03T12:06:09+08:00",
+      "workTitle": "培训",
+      "detail": "明年计划上报"
     }
   ],
   "deletedIds": [
