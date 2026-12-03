@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:22:16+08:00",
+  "updatedAt": "2026-12-03T09:24:58+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -691,15 +691,6 @@
       "updatedAt": "2026-12-02T23:08:22+08:00"
     },
     {
-      "id": "t-mx5docp1-ekmcoy",
-      "date": "2026-12-03",
-      "text": "校内报销造册",
-      "done": false,
-      "order": 0,
-      "orderAt": "2026-12-03T08:35:01+08:00",
-      "updatedAt": "2026-12-03T08:35:01+08:00"
-    },
-    {
       "id": "t-mx5dofik-5c2qtr",
       "date": "2026-12-02",
       "text": "校外报销造册",
@@ -787,6 +778,7 @@
     "t-20261123-handbook-domain",
     "s-mwyc8u37-pqo7u2",
     "s-mwxgl6zn-e88r6b",
-    "t-mx5gx0qn-af7nay"
+    "t-mx5gx0qn-af7nay",
+    "t-mx5docp1-ekmcoy"
   ]
 }
