@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:24:58+08:00",
+  "updatedAt": "2026-12-03T09:25:15+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -769,6 +769,16 @@
       "orderAt": "2026-12-03T09:21:30+08:00",
       "workTitle": "宣传工作",
       "detail": "易拉宝制作"
+    },
+    {
+      "id": "t-mx6vhn8i-6snzuj",
+      "date": "2026-12-03",
+      "text": "[报销] 校内报销造册（送教入社区）",
+      "done": false,
+      "order": 6,
+      "orderAt": "2026-12-03T09:25:15+08:00",
+      "workTitle": "报销",
+      "detail": "校内报销造册（送教入社区）"
     }
   ],
   "deletedIds": [
