@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:35:01+08:00",
+  "updatedAt": "2026-12-03T08:35:16+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -749,6 +749,16 @@
       "workTitle": "教师培训平台项目书",
       "detail": "5天学科方案（语文）",
       "updatedAt": "2026-12-03T08:35:01+08:00"
+    },
+    {
+      "id": "t-mx6tpd63-czxnfq",
+      "date": "2026-12-03",
+      "text": "[高校资格证理论考试] 复习刷题",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-03T08:35:16+08:00",
+      "workTitle": "高校资格证理论考试",
+      "detail": "复习刷题"
     }
   ],
   "deletedIds": [
