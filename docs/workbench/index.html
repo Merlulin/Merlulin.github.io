@@ -794,6 +794,28 @@
     </form>
   </dialog>
 
+  <dialog id="todoDialog">
+    <form class="modal" id="todoEditForm">
+      <h3 id="todoDialogTitle">编辑待办</h3>
+      <p class="hint" style="margin-top:-6px;">与添加待办相同：工作标题 + 具体内容，保存为 `[工作标题] 具体内容`。</p>
+      <div class="fields">
+        <div class="field">
+          <label for="editTodoTitle">工作标题</label>
+          <input id="editTodoTitle" placeholder="例如：黄书记PPT" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="editTodoDetail">具体内容</label>
+          <input id="editTodoDetail" placeholder="例如：第一章和第二章" autocomplete="off" />
+        </div>
+      </div>
+      <div class="error" id="todoEditError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="cancelTodoEdit">取消</button>
+        <button class="btn primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="syncDialog">
     <form class="modal" id="syncForm">
       <h3>云端写回设置</h3>
@@ -1249,6 +1271,7 @@
     let selectedDate = todayIso();
     let editingProjectId = null;
     let editingEventId = null;
+    let editingTodoId = null;
     let hoverTimer = 0;
     const expandedProjectIds = new Set();
     let subtaskDialogProjectId = null;
@@ -1937,6 +1960,39 @@
       renderAll();
     });
 
+    function openTodoEditDialog(todo) {
+      if (!todo) return;
+      editingTodoId = todo.id;
+      $("todoDialogTitle").textContent = "编辑待办";
+      fillWorkFields("editTodoTitle", "editTodoDetail", todo.text, todo);
+      $("todoEditError").textContent = "";
+      $("todoDialog").showModal();
+      const focusEl = $("editTodoTitle").value ? $("editTodoDetail") : $("editTodoTitle");
+      setTimeout(() => focusEl?.focus(), 0);
+    }
+    $("cancelTodoEdit").onclick = () => {
+      editingTodoId = null;
+      $("todoDialog").close();
+    };
+    $("todoEditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!editingTodoId) return;
+      const work = readWorkFields("editTodoTitle", "editTodoDetail", "todoEditError", "请填写工作标题或具体内容。");
+      if (!work) return;
+      const stamp = nowStamp();
+      state.todos = state.todos.map((item) => {
+        if (item.id !== editingTodoId) return item;
+        const next = { ...item, text: work.text, updatedAt: stamp };
+        if (work.workTitle) next.workTitle = work.workTitle; else delete next.workTitle;
+        if (work.detail) next.detail = work.detail; else delete next.detail;
+        return next;
+      });
+      editingTodoId = null;
+      saveStore();
+      $("todoDialog").close();
+      renderAll();
+    });
+
     function carryTodoToNextDay(id) {
       if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
       const current = state.todos.find((t) => t.id === id);
@@ -2313,24 +2369,7 @@
         const id = editT.getAttribute("data-edit-todo");
         const t = state.todos.find((x) => x.id === id);
         if (!t) return;
-        const parsed = parseWorkLabel(t.text, t);
-        const titleNext = prompt("工作标题（可留空）", parsed.workTitle);
-        if (titleNext == null) return;
-        const detailNext = prompt("具体内容", parsed.detail || (!parsed.workTitle ? t.text : ""));
-        if (detailNext == null) return;
-        const workTitle = titleNext.trim();
-        const detail = detailNext.trim();
-        const text = composeWorkLabel(workTitle, detail);
-        if (!text) return;
-        state.todos = state.todos.map((item) => {
-          if (item.id !== id) return item;
-          const next = { ...item, text };
-          if (workTitle) next.workTitle = workTitle; else delete next.workTitle;
-          if (detail) next.detail = detail; else delete next.detail;
-          return next;
-        });
-        saveStore();
-        renderAll();
+        openTodoEditDialog(t);
       } else if (delT) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         if (confirm("确定删除这条待办？")) removeItem("todos", delT.getAttribute("data-del-todo"));
