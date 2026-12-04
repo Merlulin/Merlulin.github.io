@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:05:53+08:00",
+  "updatedAt": "2026-12-04T10:05:55+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -208,7 +208,7 @@
       "end": "2026-12-11",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-04T10:05:53+08:00",
+      "updatedAt": "2026-12-04T10:05:55+08:00",
       "subtasks": [
         {
           "id": "s-mx8cd5yc-dek8vq",
@@ -221,6 +221,12 @@
           "text": "造册",
           "done": false,
           "updatedAt": "2026-12-04T10:05:53+08:00"
+        },
+        {
+          "id": "s-mx8cds70-zlnikc",
+          "text": "支出",
+          "done": false,
+          "updatedAt": "2026-12-04T10:05:55+08:00"
         }
       ]
     }
