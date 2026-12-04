@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T23:04:19+08:00",
+  "updatedAt": "2026-12-04T23:05:07+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -843,12 +843,12 @@
       "id": "t-mx5v63ox-3ht17y",
       "date": "2026-12-04",
       "text": "[瑞安开大送教] AI工作台备课",
-      "done": false,
+      "done": true,
       "order": 4,
       "orderAt": "2026-12-04T14:44:58+08:00",
       "workTitle": "瑞安开大送教",
       "detail": "AI工作台备课",
-      "updatedAt": "2026-12-04T14:44:58+08:00"
+      "updatedAt": "2026-12-04T23:05:07+08:00"
     },
     {
       "id": "t-mx6toua9-pmaeq8",
