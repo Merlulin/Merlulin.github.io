@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:06:52+08:00",
+  "updatedAt": "2026-12-04T10:07:07+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -47,7 +47,7 @@
       "detail": "龙湾师资培训27年春季方案（分学科）",
       "start": "2026-11-17",
       "end": "2026-12-20",
-      "progress": 25,
+      "progress": 14,
       "status": "进行中",
       "subtasks": [
         {
@@ -91,15 +91,9 @@
           "text": "领航学校课程优化",
           "done": false,
           "updatedAt": "2026-11-27T16:30:57+08:00"
-        },
-        {
-          "id": "s-mx14qmbt-9epcjm",
-          "text": "区域推广方案",
-          "done": true,
-          "updatedAt": "2026-11-29T08:57:35+08:00"
         }
       ],
-      "updatedAt": "2026-12-03T12:07:48+08:00"
+      "updatedAt": "2026-12-04T10:07:07+08:00"
     },
     {
       "id": "p-huang-ppt-202611",
@@ -942,6 +936,7 @@
     "t-mx5gx0qn-af7nay",
     "t-mx5docp1-ekmcoy",
     "t-mx6vhn8i-6snzuj",
-    "s-mx8cdd5k-57in9c"
+    "s-mx8cdd5k-57in9c",
+    "s-mx14qmbt-9epcjm"
   ]
 }
