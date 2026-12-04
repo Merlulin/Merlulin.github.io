@@ -598,6 +598,51 @@
     }
     .todo-drag:hover { background: rgba(15, 107, 92, 0.08); color: var(--teal-deep); }
     .todo-drag:active, .todo-row.dragging .todo-drag { cursor: grabbing; }
+    .todo-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .todo-more {
+      position: relative;
+    }
+    .todo-more-btn {
+      min-width: 30px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .todo-more-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 40;
+      min-width: 132px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(28, 25, 21, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .todo-more-menu[hidden] { display: none; }
+    .todo-more-menu button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .todo-more-menu button:hover { background: var(--paper-2); }
+    .todo-more-menu button.danger { color: var(--rose); }
     .todo-row.dragging {
       opacity: 0.55;
       background: #fff;
@@ -1930,18 +1975,47 @@
           <button class="btn tiny danger" data-del-event="${e.id}" type="button">删除</button>
         </div>
       `).join("") : `<div class="list-empty" style="margin:0 0 10px;">这一天还没有日程。</div>`;
-      $("todoList").innerHTML = todos.length ? todos.map((t) => `
+      $("todoList").innerHTML = todos.length ? todos.map((t) => {
+        const openBlockers = openBlockersFor({ todoId: t.id }).length;
+        const viewLabel = openBlockers ? `查看堵点（${openBlockers}）` : "查看堵点";
+        return `
         <div class="todo-row ${t.done ? "done" : "draggable"}" data-todo-id="${t.id}" ${t.done ? "" : 'data-todo-open="1"'}>
           ${t.done ? "" : `<button class="todo-drag" type="button" data-todo-drag-handle="${t.id}" aria-label="拖动调整顺序" title="拖动调整顺序">⋮⋮</button>`}
           <button class="check ${t.done ? "on" : ""}" data-toggle-todo="${t.id}" type="button" aria-label="标记完成">${t.done ? "✓" : ""}</button>
           <div class="todo-text">${renderWorkHtml(t.text, t, { allowEmptyDetail: true })}</div>
-          ${blockerChipHtml({ todoId: t.id }, `data-view-todo-blockers="${t.id}"`)}
-          <button class="btn tiny" data-add-todo-blocker="${t.id}" type="button">堵点</button>
-          <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
-          <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
-          <button class="btn tiny danger" data-del-todo="${t.id}" type="button">删除</button>
+          <div class="todo-actions">
+            <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
+            <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
+            <div class="todo-more">
+              <button class="btn tiny todo-more-btn" type="button" data-todo-more="${t.id}" aria-haspopup="menu" aria-expanded="false" aria-label="更多" title="更多">⋯</button>
+              <div class="todo-more-menu" role="menu" hidden>
+                <button type="button" role="menuitem" data-view-todo-blockers="${t.id}">${viewLabel}</button>
+                <button type="button" role="menuitem" data-add-todo-blocker="${t.id}">添加堵点</button>
+                <button type="button" role="menuitem" class="danger" data-del-todo="${t.id}">删除</button>
+              </div>
+            </div>
+          </div>
         </div>
-      `).join("") : `<div class="list-empty" style="margin:0 0 10px;">这一天还没有待办。</div>`;
+      `;
+      }).join("") : `<div class="list-empty" style="margin:0 0 10px;">这一天还没有待办。</div>`;
+    }
+
+    function closeTodoMoreMenus(exceptBtn = null) {
+      document.querySelectorAll(".todo-more-btn[aria-expanded='true']").forEach((btn) => {
+        if (exceptBtn && btn === exceptBtn) return;
+        btn.setAttribute("aria-expanded", "false");
+        const menu = btn.parentElement?.querySelector(".todo-more-menu");
+        if (menu) menu.hidden = true;
+      });
+    }
+    function toggleTodoMoreMenu(btn) {
+      if (!btn) return;
+      const menu = btn.parentElement?.querySelector(".todo-more-menu");
+      if (!menu) return;
+      const open = btn.getAttribute("aria-expanded") === "true";
+      closeTodoMoreMenus(btn);
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      menu.hidden = open;
     }
 
     function fillSubtaskDialog(projectId) {
@@ -2967,6 +3041,9 @@
     });
 
     document.body.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-todo-more]") && !e.target.closest(".todo-more-menu")) {
+        closeTodoMoreMenus();
+      }
       const addProjectBlocker = e.target.closest("[data-add-project-blocker]");
       const viewProjectBlockers = e.target.closest("[data-view-project-blockers]");
       const resolveBlockerBtn = e.target.closest("[data-resolve-blocker]");
@@ -3101,28 +3178,42 @@
         });
         saveStore();
         renderAll();
+      } else if (e.target.closest("[data-todo-more]")) {
+        if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toggleTodoMoreMenu(e.target.closest("[data-todo-more]"));
       } else if (e.target.closest("[data-add-todo-blocker]")) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         const id = e.target.closest("[data-add-todo-blocker]").getAttribute("data-add-todo-blocker");
+        closeTodoMoreMenus();
         openBlockerForm({ todoId: id, showProjectSelect: true });
       } else if (e.target.closest("[data-view-todo-blockers]")) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         const id = e.target.closest("[data-view-todo-blockers]").getAttribute("data-view-todo-blockers");
+        closeTodoMoreMenus();
         openBlockerList({ todoId: id });
       } else if (e.target.closest("[data-carry-todo]")) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        closeTodoMoreMenus();
         const id = e.target.closest("[data-carry-todo]").getAttribute("data-carry-todo");
         carryTodoToNextDay(id);
       } else if (editT) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        closeTodoMoreMenus();
         const id = editT.getAttribute("data-edit-todo");
         const t = state.todos.find((x) => x.id === id);
         if (!t) return;
         openTodoEditDialog(t);
       } else if (delT) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        closeTodoMoreMenus();
         if (confirm("确定删除这条待办？")) removeItem("todos", delT.getAttribute("data-del-todo"));
       }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTodoMoreMenus();
     });
 
     document.body.addEventListener("keydown", (e) => {
