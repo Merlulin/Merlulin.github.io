@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:56:49+08:00",
+  "updatedAt": "2026-12-04T09:57:13+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -819,7 +819,16 @@
       "updatedAt": "2026-12-04T09:56:49+08:00"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "id": "b-mx8c2lgh-yy3ni4",
+      "title": "没有明确预算",
+      "status": "open",
+      "createdAt": "2026-12-04T09:57:13+08:00",
+      "updatedAt": "2026-12-04T09:57:13+08:00",
+      "todoId": "t-mx8c21by-b9pa2k"
+    }
+  ],
   "deletedIds": [
     "t-20261119-chuangbangdai",
     "t-20261122-huang-ppt",
