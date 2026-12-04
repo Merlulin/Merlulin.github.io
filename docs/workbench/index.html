@@ -440,6 +440,96 @@
     @media (max-width: 700px) {
       .composer.titled { grid-template-columns: 1fr; }
     }
+    .blocker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .blocker-chip.resolved {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .blocker-chip.zero {
+      background: #eeeae3;
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+    .blocker-panel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+    .blocker-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .blocker-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--paper);
+      margin-bottom: 6px;
+      border: 1px solid var(--line);
+    }
+    .blocker-item.open { border-color: #e7d0b0; }
+    .blocker-item.resolved { opacity: 0.92; }
+    .blocker-item-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .blocker-item-meta { font-size: 12px; color: var(--ink-3); }
+    .blocker-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .blockers-card { margin-top: 20px; }
+    .blockers-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 0 22px 10px;
+    }
+    .blockers-toolbar input,
+    .blockers-toolbar select {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .blockers-toolbar input { min-width: min(220px, 100%); flex: 1; }
+    .blockers-list { padding: 0 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+    .blocker-archive-row {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+    .blocker-archive-row h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-family: var(--serif);
+    }
+    .resolve-gate-note {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 13px;
+    }
+    #blockerListDialog, #resolveBlockerDialog, #blockerFormDialog { width: min(560px, 94vw); }
     .records-card { margin-top: 20px; }
     .records-nav {
       display: flex;
@@ -675,6 +765,28 @@
       </section>
     </div>
 
+    <section class="card blockers-card" id="blockersCard">
+      <div class="section-head">
+        <div>
+          <h2>堵点与解决记录</h2>
+          <p id="blockersSummary">记录项目与待办卡点，便于归档检索</p>
+        </div>
+      </div>
+      <div class="blockers-toolbar">
+        <input id="blockerSearch" type="search" placeholder="搜索堵点 / 解决说明 / 关联项" autocomplete="off" />
+        <select id="blockerFilterStatus">
+          <option value="all">全部状态</option>
+          <option value="open">未解决</option>
+          <option value="resolved">已解决</option>
+        </select>
+        <select id="blockerFilterProject">
+          <option value="all">全部项目</option>
+          <option value="none">未关联项目</option>
+        </select>
+      </div>
+      <div class="blockers-list" id="blockersArchiveList"></div>
+    </section>
+
     <section class="card records-card" id="recordsCard">
       <div class="section-head">
         <div>
@@ -794,6 +906,74 @@
     </form>
   </dialog>
 
+  <dialog id="blockerFormDialog">
+    <form class="modal" id="blockerForm">
+      <h3 id="blockerFormTitle">添加堵点</h3>
+      <p class="hint" id="blockerFormHint" style="margin-top:-6px;">记录当前卡点，便于跟进与归档。</p>
+      <div class="fields">
+        <div class="field span-2">
+          <label for="blockerTitle">堵点标题</label>
+          <input id="blockerTitle" required placeholder="例如：材料未齐 / 方案待审批" autocomplete="off" />
+        </div>
+        <div class="field span-2">
+          <label for="blockerDesc">明细说明</label>
+          <input id="blockerDesc" placeholder="补充卡点细节（可选）" autocomplete="off" />
+        </div>
+        <div class="field span-2" id="blockerProjectField">
+          <label for="blockerProject">关联项目</label>
+          <select id="blockerProject">
+            <option value="">不关联项目</option>
+          </select>
+        </div>
+      </div>
+      <div class="error" id="blockerFormError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="cancelBlockerForm">取消</button>
+        <button class="btn primary" type="submit">保存堵点</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="blockerListDialog">
+    <div class="modal">
+      <h3 id="blockerListTitle">堵点明细</h3>
+      <p class="hint" id="blockerListMeta" style="margin-top:-6px;"></p>
+      <div id="blockerListGateNote" class="resolve-gate-note" hidden></div>
+      <div id="blockerListBody"></div>
+      <div class="modal-actions">
+        <button class="btn tiny" type="button" id="blockerListAddBtn">添加堵点</button>
+        <button class="btn primary" type="button" id="blockerListContinueBtn" hidden>继续完成</button>
+        <button class="btn ghost" type="button" id="closeBlockerList">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="resolveBlockerDialog">
+    <form class="modal" id="resolveBlockerForm">
+      <h3>卡点解决记录</h3>
+      <p class="hint" id="resolveBlockerHint" style="margin-top:-6px;"></p>
+      <div class="fields">
+        <div class="field span-2">
+          <label for="resolveNote">解决说明 / 措施</label>
+          <input id="resolveNote" required placeholder="做了什么、如何打通" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="resolveAt">解决时间</label>
+          <input id="resolveAt" type="datetime-local" required />
+        </div>
+        <div class="field">
+          <label for="resolveResult">结果 / 备注</label>
+          <input id="resolveResult" placeholder="可选" autocomplete="off" />
+        </div>
+      </div>
+      <div class="error" id="resolveBlockerError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="cancelResolveBlocker">取消</button>
+        <button class="btn primary" type="submit">保存解决记录</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="todoDialog">
     <form class="modal" id="todoEditForm">
       <h3 id="todoDialogTitle">编辑待办</h3>
@@ -869,7 +1049,8 @@
         { id: "t-20261117-6", date: "2026-11-17", text: "和夏老师分工后面的课程怎么上", done: false },
         { id: "t-20261117-7", date: "2026-11-17", text: "刷高校教资课程", done: false }
       ],
-      deletedIds: []
+      deletedIds: [],
+      blockers: []
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1028,6 +1209,7 @@
         projects: s.projects,
         events: s.events,
         todos: s.todos,
+        blockers: s.blockers || [],
         deletedIds: s.deletedIds || []
       };
     }
@@ -1125,7 +1307,123 @@
     function hasSubtasks(p) {
       return projectSubtasks(p).length > 0;
     }
-    function syncProjectFromSubtasks(project) {
+    function ensureBlockersArray() {
+      if (!Array.isArray(state.blockers)) state.blockers = [];
+      return state.blockers;
+    }
+    function isBlockerOpen(b) {
+      return !!b && b.status !== "resolved";
+    }
+    function openBlockersFromList(list, ref = {}) {
+      return (list || []).filter((b) => {
+        if (!isBlockerOpen(b)) return false;
+        if (ref.projectId && b.projectId === ref.projectId) return true;
+        if (ref.todoId && b.todoId === ref.todoId) return true;
+        return false;
+      });
+    }
+    function openBlockersFor(ref = {}) {
+      return openBlockersFromList(ensureBlockersArray(), ref);
+    }
+    function blockersFor(ref = {}) {
+      return ensureBlockersArray().filter((b) => {
+        if (ref.projectId && b.projectId === ref.projectId) return true;
+        if (ref.todoId && b.todoId === ref.todoId) return true;
+        return false;
+      }).slice().sort((a, b) => {
+        const ao = isBlockerOpen(a) ? 0 : 1;
+        const bo = isBlockerOpen(b) ? 0 : 1;
+        if (ao !== bo) return ao - bo;
+        return String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || ""));
+      });
+    }
+    function formatBlockerTime(stamp) {
+      if (!stamp) return "";
+      return String(stamp).replace("T", " ").replace(/\+\d{2}:\d{2}$/, "").replace(/Z$/, "");
+    }
+    function toDatetimeLocalValue(stamp) {
+      const d = stamp ? new Date(stamp) : new Date();
+      const src = Number.isNaN(d.getTime()) ? new Date() : d;
+      return `${src.getFullYear()}-${pad2(src.getMonth() + 1)}-${pad2(src.getDate())}T${pad2(src.getHours())}:${pad2(src.getMinutes())}`;
+    }
+    function fromDatetimeLocalValue(value) {
+      if (!value) return nowStamp();
+      const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (!m) return nowStamp();
+      const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), 0);
+      const tz = -d.getTimezoneOffset();
+      const sign = tz >= 0 ? "+" : "-";
+      const hh = pad2(Math.floor(Math.abs(tz) / 60));
+      const mm = pad2(Math.abs(tz) % 60);
+      return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00${sign}${hh}:${mm}`;
+    }
+    function projectLabel(id) {
+      if (!id) return "";
+      const p = state.projects.find((x) => x.id === id);
+      return p ? renderWorkPlain(p.name, p) : "（已删除项目）";
+    }
+    function todoLabel(id) {
+      if (!id) return "";
+      const t = state.todos.find((x) => x.id === id);
+      return t ? renderWorkPlain(t.text, t) : "（已删除待办）";
+    }
+    function blockerLinkLabel(b) {
+      const parts = [];
+      if (b.projectId) parts.push(`项目：${projectLabel(b.projectId)}`);
+      if (b.todoId) parts.push(`待办：${todoLabel(b.todoId)}`);
+      return parts.join(" · ") || "未关联项目 / 待办";
+    }
+    function blockerChipHtml(ref, attrs = "") {
+      const open = openBlockersFor(ref).length;
+      const all = blockersFor(ref).length;
+      if (!all && !attrs) {
+        return `<button class="blocker-chip zero" type="button" ${attrs}>堵点</button>`;
+      }
+      if (open) return `<button class="blocker-chip" type="button" ${attrs}>堵点 ${open}</button>`;
+      if (all) return `<button class="blocker-chip resolved" type="button" ${attrs}>已解 ${all}</button>`;
+      return `<button class="blocker-chip zero" type="button" ${attrs}>堵点</button>`;
+    }
+    function renderBlockerItem(b, options = {}) {
+      const open = isBlockerOpen(b);
+      const res = b.resolution || null;
+      const actions = [];
+      if (open) {
+        actions.push(`<button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button>`);
+      }
+      if (options.allowDelete && open) {
+        actions.push(`<button class="btn tiny danger" type="button" data-del-blocker="${b.id}">删除</button>`);
+      }
+      return `
+        <div class="blocker-item ${open ? "open" : "resolved"}">
+          <div class="blocker-item-title">${escapeHtml(b.title || "未命名堵点")} · ${open ? "未解决" : "已解决"}</div>
+          ${b.description ? `<div class="blocker-item-meta">${escapeHtml(b.description)}</div>` : ""}
+          <div class="blocker-item-meta">${escapeHtml(blockerLinkLabel(b))}</div>
+          <div class="blocker-item-meta">创建于 ${escapeHtml(formatBlockerTime(b.createdAt) || "—")}${b.resolvedAt ? ` · 解决于 ${escapeHtml(formatBlockerTime(b.resolvedAt))}` : ""}</div>
+          ${!open && res ? `<div class="blocker-item-meta">解决说明：${escapeHtml(res.note || "—")}${res.result ? ` · 备注：${escapeHtml(res.result)}` : ""}</div>` : ""}
+          ${actions.length ? `<div class="blocker-item-actions">${actions.join("")}</div>` : ""}
+        </div>
+      `;
+    }
+    function renderBlockerPanel(projectId) {
+      const list = blockersFor({ projectId });
+      const open = list.filter(isBlockerOpen).length;
+      const rows = list.length
+        ? list.map((b) => renderBlockerItem(b, { allowDelete: true })).join("")
+        : `<div class="list-empty" style="margin:0;padding:10px;font-size:12px;">暂无卡点。可记录项目当前堵点。</div>`;
+      return `
+        <div class="blocker-panel">
+          <div class="blocker-panel-head">
+            <span>卡点${open ? ` · 未解决 ${open}` : list.length ? " · 均已解决" : ""}</span>
+            <span style="display:inline-flex;gap:6px;">
+              <button class="btn tiny" type="button" data-view-project-blockers="${projectId}">明细</button>
+              <button class="btn tiny" type="button" data-add-project-blocker="${projectId}">添加堵点</button>
+            </span>
+          </div>
+          ${rows}
+        </div>
+      `;
+    }
+    function syncProjectFromSubtasks(project, options = {}) {
       if (!project) return project;
       const subs = projectSubtasks(project);
       if (!subs.length) {
@@ -1136,8 +1434,19 @@
       const doneCount = subs.filter((s) => s.done).length;
       const progress = Math.round((doneCount / subs.length) * 100);
       let status = project.status || "未开始";
+      const blockerSource = Array.isArray(options.blockers) ? options.blockers : null;
+      const blocked = !options.forceComplete && (
+        blockerSource
+          ? openBlockersFromList(blockerSource, { projectId: project.id }).length > 0
+          : openBlockersFor({ projectId: project.id }).length > 0
+      );
       if (doneCount === subs.length) {
-        status = "已完成";
+        if (blocked) {
+          if (status === "已完成") status = "进行中";
+          else if (status === "未开始") status = "进行中";
+        } else {
+          status = "已完成";
+        }
       } else if (status === "已完成") {
         status = doneCount === 0 ? "未开始" : "进行中";
       } else if (status === "未开始" && doneCount > 0) {
@@ -1184,6 +1493,34 @@
         if (Array.isArray(winner.subtasks) || Array.isArray(other.subtasks)) {
           merged.subtasks = mergeList(winner.subtasks || [], other.subtasks || []);
         }
+        // Blocker fields / resolution record.
+        if ((merged.title == null || merged.title === "") && other.title) merged.title = other.title;
+        if ((merged.description == null || merged.description === "") && other.description) merged.description = other.description;
+        if ((merged.projectId == null || merged.projectId === "") && other.projectId) merged.projectId = other.projectId;
+        if ((merged.todoId == null || merged.todoId === "") && other.todoId) merged.todoId = other.todoId;
+        if ((merged.status == null || merged.status === "") && other.status) merged.status = other.status;
+        if ((merged.createdAt == null || merged.createdAt === "") && other.createdAt) merged.createdAt = other.createdAt;
+        if ((other.resolvedAt || "") > (merged.resolvedAt || "")) {
+          merged.resolvedAt = other.resolvedAt;
+          if (other.status) merged.status = other.status;
+        } else if (merged.resolvedAt == null && other.resolvedAt != null) {
+          merged.resolvedAt = other.resolvedAt;
+        }
+        if (other.resolution || winner.resolution) {
+          const wr = winner.resolution || null;
+          const orr = other.resolution || null;
+          if (!wr) merged.resolution = orr;
+          else if (!orr) merged.resolution = wr;
+          else {
+            const useOtherRes = (orr.updatedAt || orr.resolvedAt || "") > (wr.updatedAt || wr.resolvedAt || "");
+            const resWinner = useOtherRes ? orr : wr;
+            const resOther = useOtherRes ? wr : orr;
+            merged.resolution = { ...resWinner };
+            if ((merged.resolution.note == null || merged.resolution.note === "") && resOther.note) merged.resolution.note = resOther.note;
+            if ((merged.resolution.result == null || merged.resolution.result === "") && resOther.result) merged.resolution.result = resOther.result;
+            if ((merged.resolution.resolvedAt == null || merged.resolution.resolvedAt === "") && resOther.resolvedAt) merged.resolution.resolvedAt = resOther.resolvedAt;
+          }
+        }
         return merged;
       };
       const mergeList = (baseList, otherList) => {
@@ -1202,11 +1539,13 @@
       const cloudFirst = !localTime || cloudTime >= localTime;
       const first = cloudFirst ? cloud : local;
       const second = cloudFirst ? local : cloud;
+      const blockers = mergeList(first?.blockers || [], second?.blockers || []);
       return {
         updatedAt: cloudTime >= localTime ? cloudTime : localTime,
-        projects: mergeList(first?.projects, second?.projects).map(syncProjectFromSubtasks),
+        projects: mergeList(first?.projects, second?.projects).map((p) => syncProjectFromSubtasks(p, { blockers })),
         events: mergeList(first?.events, second?.events),
         todos: mergeList(first?.todos, second?.todos),
+        blockers,
         deletedIds: [...deleted]
       };
     }
@@ -1235,6 +1574,7 @@
       state.projects = next.projects;
       state.events = next.events;
       state.todos = next.todos;
+      state.blockers = Array.isArray(next.blockers) ? next.blockers : [];
       state.deletedIds = next.deletedIds;
       saveStore(null, { keepStamp: true, silent: options.silent !== false });
     }
@@ -1275,6 +1615,10 @@
     let hoverTimer = 0;
     const expandedProjectIds = new Set();
     let subtaskDialogProjectId = null;
+    let blockerFormContext = null; // { projectId?, todoId?, showProjectSelect }
+    let blockerListContext = null; // { projectId?, todoId?, gate }
+    let resolvingBlockerId = null;
+    let pendingComplete = null; // { kind: 'todo'|'project-status'|'project-subtasks', id, draft? }
 
     const isArchived = (p) => !!p && p.archived === true;
     const sortProjects = (list) => list.slice().sort((a, b) => a.start === b.start ? a.name.localeCompare(b.name, "zh-Hans") : a.start < b.start ? -1 : 1);
@@ -1398,6 +1742,8 @@
               ${foldHint}
               <span class="status ${statusClass(p.status)}">${p.status}</span>
               <span data-no-fold style="display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                ${!archivedView ? blockerChipHtml({ projectId: p.id }, `data-view-project-blockers="${p.id}"`) : ""}
+                ${!archivedView ? `<button class="btn tiny" data-add-project-blocker="${p.id}" type="button">堵点</button>` : ""}
                 ${!archivedView && p.status === "已完成" ? `<button class="btn tiny" data-archive-project="${p.id}" type="button">归档</button>` : ""}
                 ${archivedView ? `<button class="btn tiny" data-unarchive-project="${p.id}" type="button">取消归档</button>` : ""}
                 <button class="btn tiny" data-edit-project="${p.id}" type="button">编辑</button>
@@ -1405,7 +1751,7 @@
               </span>
             </div>
           </div>
-          ${expanded ? renderSubtaskPanel(p) : ""}
+          ${expanded ? `${renderSubtaskPanel(p)}${renderBlockerPanel(p.id)}` : ""}
         </div>
       `;
     }
@@ -1589,6 +1935,8 @@
           ${t.done ? "" : `<button class="todo-drag" type="button" data-todo-drag-handle="${t.id}" aria-label="拖动调整顺序" title="拖动调整顺序">⋮⋮</button>`}
           <button class="check ${t.done ? "on" : ""}" data-toggle-todo="${t.id}" type="button" aria-label="标记完成">${t.done ? "✓" : ""}</button>
           <div class="todo-text">${renderWorkHtml(t.text, t, { allowEmptyDetail: true })}</div>
+          ${blockerChipHtml({ todoId: t.id }, `data-view-todo-blockers="${t.id}"`)}
+          <button class="btn tiny" data-add-todo-blocker="${t.id}" type="button">堵点</button>
           <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
           <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
           <button class="btn tiny danger" data-del-todo="${t.id}" type="button">删除</button>
@@ -1742,14 +2090,254 @@
       loadMonthlyRecord(recordsMonth);
     }
 
+    function fillBlockerProjectOptions(selectedId = "") {
+      const sel = $("blockerProject");
+      if (!sel) return;
+      const opts = [`<option value="">不关联项目</option>`]
+        .concat(activeProjects().map((p) => {
+          const label = renderWorkPlain(p.name, p);
+          const selected = p.id === selectedId ? " selected" : "";
+          return `<option value="${p.id}"${selected}>${escapeHtml(label)}</option>`;
+        }));
+      sel.innerHTML = opts.join("");
+    }
+    function openBlockerForm(ctx = {}) {
+      blockerFormContext = {
+        projectId: ctx.projectId || "",
+        todoId: ctx.todoId || "",
+        showProjectSelect: !!ctx.showProjectSelect || (!!ctx.todoId && !ctx.projectId)
+      };
+      $("blockerFormTitle").textContent = "添加堵点";
+      const bits = [];
+      if (blockerFormContext.todoId) bits.push(`待办：${todoLabel(blockerFormContext.todoId)}`);
+      if (blockerFormContext.projectId) bits.push(`项目：${projectLabel(blockerFormContext.projectId)}`);
+      $("blockerFormHint").textContent = bits.length
+        ? `为「${bits.join(" · ")}」记录当前卡点。`
+        : "记录当前卡点，便于跟进与归档。";
+      $("blockerTitle").value = "";
+      $("blockerDesc").value = "";
+      $("blockerFormError").textContent = "";
+      const showSelect = blockerFormContext.showProjectSelect;
+      $("blockerProjectField").hidden = !showSelect;
+      fillBlockerProjectOptions(blockerFormContext.projectId || "");
+      $("blockerFormDialog").showModal();
+      setTimeout(() => $("blockerTitle")?.focus(), 0);
+    }
+    function refreshBlockerListDialog() {
+      if (!blockerListContext) return;
+      const ref = {
+        projectId: blockerListContext.projectId || "",
+        todoId: blockerListContext.todoId || ""
+      };
+      const list = blockersFor(ref);
+      const open = list.filter(isBlockerOpen);
+      const titleBits = [];
+      if (ref.todoId) titleBits.push(todoLabel(ref.todoId));
+      if (ref.projectId) titleBits.push(projectLabel(ref.projectId));
+      $("blockerListTitle").textContent = blockerListContext.gate ? "完成前需处理卡点" : "堵点明细";
+      $("blockerListMeta").textContent = titleBits.length
+        ? `${titleBits.join(" · ")} · 共 ${list.length} 条${open.length ? `，未解决 ${open.length}` : list.length ? "，均已解决" : ""}`
+        : (list.length ? `共 ${list.length} 条` : "暂无堵点");
+      const gateNote = $("blockerListGateNote");
+      if (blockerListContext.gate) {
+        gateNote.hidden = false;
+        gateNote.textContent = open.length
+          ? `还有 ${open.length} 个未解决卡点。请填写解决记录后，才能标记完成。`
+          : "卡点已全部解决，可继续完成。";
+      } else {
+        gateNote.hidden = true;
+        gateNote.textContent = "";
+      }
+      $("blockerListBody").innerHTML = list.length
+        ? list.map((b) => renderBlockerItem(b, { allowDelete: true })).join("")
+        : `<div class="list-empty" style="margin:0;">暂无堵点，可点击下方添加。</div>`;
+      const cont = $("blockerListContinueBtn");
+      if (cont) {
+        cont.hidden = !(blockerListContext.gate && open.length === 0 && pendingComplete);
+      }
+    }
+    function openBlockerList(ctx = {}) {
+      blockerListContext = {
+        projectId: ctx.projectId || "",
+        todoId: ctx.todoId || "",
+        gate: !!ctx.gate
+      };
+      refreshBlockerListDialog();
+      $("blockerListDialog").showModal();
+    }
+    function openResolveBlocker(id) {
+      const b = ensureBlockersArray().find((x) => x.id === id);
+      if (!b || !isBlockerOpen(b)) return;
+      resolvingBlockerId = id;
+      $("resolveBlockerHint").textContent = `堵点：${b.title || "未命名"}${b.description ? ` · ${b.description}` : ""}`;
+      $("resolveNote").value = "";
+      $("resolveResult").value = "";
+      $("resolveAt").value = toDatetimeLocalValue();
+      $("resolveBlockerError").textContent = "";
+      $("resolveBlockerDialog").showModal();
+      setTimeout(() => $("resolveNote")?.focus(), 0);
+    }
+    function applyPendingComplete() {
+      const pending = pendingComplete;
+      pendingComplete = null;
+      if (!pending) return false;
+      if (pending.kind === "todo") {
+        const stamp = nowStamp();
+        state.todos = state.todos.map((t) => t.id === pending.id ? { ...t, done: true, updatedAt: stamp } : t);
+        saveStore();
+        renderAll();
+        return true;
+      }
+      if (pending.kind === "project-status") {
+        const stamp = nowStamp();
+        if (pending.draft) {
+          let next = { ...pending.draft, status: "已完成" };
+          next = syncProjectFromSubtasks(next, { forceComplete: true });
+          next.status = "已完成";
+          next.updatedAt = stamp;
+          state.projects = state.projects.map((p) => p.id === pending.id ? next : p);
+          saveStore(next, { keepStamp: true });
+        } else {
+          state.projects = state.projects.map((p) => {
+            if (p.id !== pending.id) return p;
+            const next = syncProjectFromSubtasks({ ...p, status: "已完成" }, { forceComplete: true });
+            next.status = "已完成";
+            next.updatedAt = stamp;
+            return next;
+          });
+          state.updatedAt = stamp;
+          saveStore(null, { keepStamp: true });
+        }
+        renderAll();
+        return true;
+      }
+      if (pending.kind === "project-subtasks") {
+        updateProjectById(pending.id, (p) => {
+          const next = syncProjectFromSubtasks({ ...p, status: "已完成" }, { forceComplete: true });
+          next.status = "已完成";
+          return next;
+        });
+        return true;
+      }
+      return false;
+    }
+    function beginPendingComplete(pending) {
+      pendingComplete = pending;
+      const ref = pending.kind === "todo"
+        ? { todoId: pending.id }
+        : { projectId: pending.id };
+      openBlockerList({ ...ref, gate: true });
+    }
+    function maybeFinishPendingComplete() {
+      if (!pendingComplete || !blockerListContext?.gate) return;
+      const ref = pendingComplete.kind === "todo"
+        ? { todoId: pendingComplete.id }
+        : { projectId: pendingComplete.id };
+      if (openBlockersFor(ref).length) {
+        refreshBlockerListDialog();
+        return;
+      }
+      blockerListContext = null;
+      applyPendingComplete();
+      const dialog = $("blockerListDialog");
+      if (dialog?.open) dialog.close();
+    }
+    function resolveBlockerById(id, resolution) {
+      const stamp = nowStamp();
+      const resolvedAt = resolution.resolvedAt || stamp;
+      let touched = null;
+      state.blockers = ensureBlockersArray().map((b) => {
+        if (b.id !== id) return b;
+        touched = {
+          ...b,
+          status: "resolved",
+          resolvedAt,
+          updatedAt: stamp,
+          resolution: {
+            note: resolution.note,
+            result: resolution.result || undefined,
+            resolvedAt,
+            updatedAt: stamp
+          }
+        };
+        if (!touched.resolution.result) delete touched.resolution.result;
+        return touched;
+      });
+      if (!touched) return null;
+      saveStore(touched);
+      return touched;
+    }
+    function renderBlockersArchive() {
+      const listEl = $("blockersArchiveList");
+      const summary = $("blockersSummary");
+      const filterSel = $("blockerFilterProject");
+      if (!listEl || !summary) return;
+      const q = (($("blockerSearch")?.value || "").trim().toLowerCase());
+      const statusFilter = $("blockerFilterStatus")?.value || "all";
+      const projectFilter = filterSel?.value || "all";
+      if (filterSel) {
+        const prev = projectFilter;
+        const opts = [
+          `<option value="all">全部项目</option>`,
+          `<option value="none">未关联项目</option>`
+        ].concat(state.projects.slice().sort((a, b) => renderWorkPlain(a.name, a).localeCompare(renderWorkPlain(b.name, b), "zh-Hans")).map((p) =>
+          `<option value="${p.id}">${escapeHtml(renderWorkPlain(p.name, p))}</option>`
+        ));
+        filterSel.innerHTML = opts.join("");
+        filterSel.value = [...filterSel.options].some((o) => o.value === prev) ? prev : "all";
+      }
+      const all = ensureBlockersArray().slice().sort((a, b) => {
+        const ao = isBlockerOpen(a) ? 0 : 1;
+        const bo = isBlockerOpen(b) ? 0 : 1;
+        if (ao !== bo) return ao - bo;
+        return String(b.updatedAt || b.resolvedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.resolvedAt || a.createdAt || ""));
+      });
+      const openCount = all.filter(isBlockerOpen).length;
+      const resolvedCount = all.length - openCount;
+      summary.textContent = all.length
+        ? `共 ${all.length} 条 · 未解决 ${openCount} · 已解决 ${resolvedCount}`
+        : "记录项目与待办卡点，便于归档检索";
+      const filtered = all.filter((b) => {
+        if (statusFilter === "open" && !isBlockerOpen(b)) return false;
+        if (statusFilter === "resolved" && isBlockerOpen(b)) return false;
+        if (projectFilter === "none" && b.projectId) return false;
+        if (projectFilter !== "all" && projectFilter !== "none" && b.projectId !== projectFilter) return false;
+        if (!q) return true;
+        const hay = [
+          b.title, b.description, b.status,
+          blockerLinkLabel(b),
+          b.resolution?.note, b.resolution?.result
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+      listEl.innerHTML = filtered.length ? filtered.map((b) => {
+        const open = isBlockerOpen(b);
+        const res = b.resolution;
+        return `
+          <div class="blocker-archive-row">
+            <h4>${escapeHtml(b.title || "未命名堵点")} · ${open ? "未解决" : "已解决"}</h4>
+            ${b.description ? `<div class="blocker-item-meta">${escapeHtml(b.description)}</div>` : ""}
+            <div class="blocker-item-meta">${escapeHtml(blockerLinkLabel(b))}</div>
+            <div class="blocker-item-meta">创建于 ${escapeHtml(formatBlockerTime(b.createdAt) || "—")}${b.resolvedAt ? ` · 解决于 ${escapeHtml(formatBlockerTime(b.resolvedAt))}` : ""}</div>
+            ${res ? `<div class="blocker-item-meta">解决说明：${escapeHtml(res.note || "—")}${res.result ? ` · 备注：${escapeHtml(res.result)}` : ""}</div>` : ""}
+            <div class="blocker-item-actions" style="margin-top:8px;">
+              ${open ? `<button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button>` : ""}
+              <button class="btn tiny" type="button" data-view-blocker="${b.id}">查看</button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<div class="list-empty" style="margin:0;">没有匹配的堵点记录。</div>`;
+    }
     function renderAll() {
       renderHeader();
       renderProjects();
       renderCalendar();
       renderDayPanels();
+      renderBlockersArchive();
       if (subtaskDialogProjectId && $("subtaskDialog")?.open) {
         if (!fillSubtaskDialog(subtaskDialogProjectId)) closeSubtaskDialog();
       }
+      if (blockerListContext && $("blockerListDialog")?.open) refreshBlockerListDialog();
     }
 
     function removeItem(kind, id) {
@@ -1871,6 +2459,7 @@
         $("projectError").textContent = "进度请填写 0 到 100。";
         return;
       }
+      const requestedStatus = locked ? prev.status : $("pStatus").value;
       let next = {
         id: editingProjectId || newId("p"),
         name,
@@ -1879,14 +2468,32 @@
         start,
         end,
         progress: locked ? prev.progress : Math.round(progress),
-        status: locked ? prev.status : $("pStatus").value
+        status: requestedStatus
       };
       if (!next.workTitle) delete next.workTitle;
       if (!next.detail) delete next.detail;
       if (prev && prev.archived != null) next.archived = prev.archived;
       if (prev && prev.archivedAt) next.archivedAt = prev.archivedAt;
       if (prev && Array.isArray(prev.subtasks)) next.subtasks = prev.subtasks.map((s) => ({ ...s }));
-      next = syncProjectFromSubtasks(next);
+      const completing = requestedStatus === "已完成" && (!prev || prev.status !== "已完成");
+      const openBlockers = completing && next.id ? openBlockersFor({ projectId: next.id }) : [];
+      if (completing && openBlockers.length) {
+        next.status = prev?.status && prev.status !== "已完成" ? prev.status : "进行中";
+        next = syncProjectFromSubtasks(next);
+        if (editingProjectId) state.projects = state.projects.map((p) => p.id === editingProjectId ? next : p);
+        else state.projects.push(next);
+        saveStore(next);
+        $("projectDialog").close();
+        renderAll();
+        beginPendingComplete({
+          kind: "project-status",
+          id: next.id,
+          draft: { ...next, status: "已完成" }
+        });
+        return;
+      }
+      next = syncProjectFromSubtasks(next, completing ? { forceComplete: true } : {});
+      if (completing) next.status = "已完成";
       if (editingProjectId) state.projects = state.projects.map((p) => p.id === editingProjectId ? next : p);
       else state.projects.push(next);
       saveStore(next);
@@ -2251,6 +2858,101 @@
 
     $("closeSubtaskDialog").onclick = () => closeSubtaskDialog();
     $("subtaskDialog").addEventListener("close", () => { subtaskDialogProjectId = null; });
+    $("cancelBlockerForm").onclick = () => $("blockerFormDialog").close();
+    $("blockerFormDialog").addEventListener("close", () => { blockerFormContext = null; });
+    $("blockerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = ($("blockerTitle").value || "").trim();
+      if (!title) {
+        $("blockerFormError").textContent = "请填写堵点标题。";
+        return;
+      }
+      const description = ($("blockerDesc").value || "").trim();
+      const stamp = nowStamp();
+      const ctx = blockerFormContext || {};
+      let projectId = ctx.projectId || "";
+      if (ctx.showProjectSelect) projectId = $("blockerProject").value || "";
+      const item = {
+        id: newId("b"),
+        title,
+        status: "open",
+        createdAt: stamp,
+        updatedAt: stamp
+      };
+      if (description) item.description = description;
+      if (projectId) item.projectId = projectId;
+      if (ctx.todoId) item.todoId = ctx.todoId;
+      ensureBlockersArray().push(item);
+      saveStore(item);
+      $("blockerFormDialog").close();
+      renderAll();
+      if ($("blockerListDialog")?.open && blockerListContext) refreshBlockerListDialog();
+    });
+    $("closeBlockerList").onclick = () => {
+      pendingComplete = null;
+      blockerListContext = null;
+      $("blockerListDialog").close();
+    };
+    $("blockerListDialog").addEventListener("close", () => {
+      if ($("resolveBlockerDialog")?.open) return;
+      const wasGate = !!blockerListContext?.gate;
+      const pending = pendingComplete;
+      blockerListContext = null;
+      if (wasGate && pending) {
+        const ref = pending.kind === "todo" ? { todoId: pending.id } : { projectId: pending.id };
+        if (openBlockersFor(ref).length) pendingComplete = null;
+      }
+    });
+    $("blockerListAddBtn").onclick = () => {
+      if (!blockerListContext) return;
+      openBlockerForm({
+        projectId: blockerListContext.projectId || "",
+        todoId: blockerListContext.todoId || "",
+        showProjectSelect: !!blockerListContext.todoId && !blockerListContext.projectId
+      });
+    };
+    $("blockerListContinueBtn").onclick = () => {
+      if (!pendingComplete) return;
+      const ref = pendingComplete.kind === "todo"
+        ? { todoId: pendingComplete.id }
+        : { projectId: pendingComplete.id };
+      if (openBlockersFor(ref).length) {
+        refreshBlockerListDialog();
+        return;
+      }
+      blockerListContext = null;
+      applyPendingComplete();
+      $("blockerListDialog").close();
+    };
+    $("cancelResolveBlocker").onclick = () => $("resolveBlockerDialog").close();
+    $("resolveBlockerDialog").addEventListener("close", () => { resolvingBlockerId = null; });
+    $("resolveBlockerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!resolvingBlockerId) return;
+      const note = ($("resolveNote").value || "").trim();
+      if (!note) {
+        $("resolveBlockerError").textContent = "请填写解决说明 / 措施。";
+        return;
+      }
+      const result = ($("resolveResult").value || "").trim();
+      const resolvedAt = fromDatetimeLocalValue($("resolveAt").value);
+      resolveBlockerById(resolvingBlockerId, { note, result, resolvedAt });
+      $("resolveBlockerDialog").close();
+      renderAll();
+      if (blockerListContext && $("blockerListDialog")?.open) {
+        refreshBlockerListDialog();
+        maybeFinishPendingComplete();
+      } else if (pendingComplete) {
+        const ref = pendingComplete.kind === "todo"
+          ? { todoId: pendingComplete.id }
+          : { projectId: pendingComplete.id };
+        if (!openBlockersFor(ref).length) applyPendingComplete();
+        else openBlockerList({ ...ref, gate: true });
+      }
+    });
+    $("blockerSearch")?.addEventListener("input", () => renderBlockersArchive());
+    $("blockerFilterStatus")?.addEventListener("change", () => renderBlockersArchive());
+    $("blockerFilterProject")?.addEventListener("change", () => renderBlockersArchive());
     $("ganttWrap").addEventListener("click", (e) => {
       const hit = e.target.closest("[data-gantt-project]");
       if (!hit) return;
@@ -2265,6 +2967,35 @@
     });
 
     document.body.addEventListener("click", (e) => {
+      const addProjectBlocker = e.target.closest("[data-add-project-blocker]");
+      const viewProjectBlockers = e.target.closest("[data-view-project-blockers]");
+      const resolveBlockerBtn = e.target.closest("[data-resolve-blocker]");
+      const delBlockerBtn = e.target.closest("[data-del-blocker]");
+      const viewBlockerBtn = e.target.closest("[data-view-blocker]");
+      if (addProjectBlocker) {
+        openBlockerForm({ projectId: addProjectBlocker.getAttribute("data-add-project-blocker") });
+        return;
+      }
+      if (viewProjectBlockers) {
+        openBlockerList({ projectId: viewProjectBlockers.getAttribute("data-view-project-blockers") });
+        return;
+      }
+      if (resolveBlockerBtn) {
+        openResolveBlocker(resolveBlockerBtn.getAttribute("data-resolve-blocker"));
+        return;
+      }
+      if (delBlockerBtn) {
+        if (!confirm("确定删除这条堵点？")) return;
+        removeItem("blockers", delBlockerBtn.getAttribute("data-del-blocker"));
+        return;
+      }
+      if (viewBlockerBtn) {
+        const id = viewBlockerBtn.getAttribute("data-view-blocker");
+        const b = ensureBlockersArray().find((x) => x.id === id);
+        if (!b) return;
+        openBlockerList({ projectId: b.projectId || "", todoId: b.todoId || "" });
+        return;
+      }
       const editP = e.target.closest("[data-edit-project]");
       const delP = e.target.closest("[data-del-project]");
       const archiveP = e.target.closest("[data-archive-project]");
@@ -2299,10 +3030,16 @@
         const projectId = toggleS.getAttribute("data-toggle-subtask");
         const subId = toggleS.getAttribute("data-subtask-id");
         const stamp = nowStamp();
-        updateProjectById(projectId, (p) => ({
+        const touched = updateProjectById(projectId, (p) => ({
           ...p,
           subtasks: projectSubtasks(p).map((s) => s.id === subId ? { ...s, done: !s.done, updatedAt: stamp } : s)
         }));
+        if (touched) {
+          const subs = projectSubtasks(touched);
+          if (subs.length && subs.every((s) => s.done) && openBlockersFor({ projectId }).length) {
+            beginPendingComplete({ kind: "project-subtasks", id: projectId });
+          }
+        }
       } else if (editS) {
         const projectId = editS.getAttribute("data-edit-subtask");
         const subId = editS.getAttribute("data-subtask-id");
@@ -2347,6 +3084,10 @@
         const current = state.todos.find((x) => x.id === id);
         if (!current) return;
         const becomingOpen = !!current.done;
+        if (!becomingOpen && openBlockersFor({ todoId: id }).length) {
+          beginPendingComplete({ kind: "todo", id });
+          return;
+        }
         const reopenOrder = becomingOpen ? nextTodoOrder(current.date) : null;
         const stamp = nowStamp();
         state.todos = state.todos.map((t) => {
@@ -2360,6 +3101,14 @@
         });
         saveStore();
         renderAll();
+      } else if (e.target.closest("[data-add-todo-blocker]")) {
+        if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        const id = e.target.closest("[data-add-todo-blocker]").getAttribute("data-add-todo-blocker");
+        openBlockerForm({ todoId: id, showProjectSelect: true });
+      } else if (e.target.closest("[data-view-todo-blockers]")) {
+        if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
+        const id = e.target.closest("[data-view-todo-blockers]").getAttribute("data-view-todo-blockers");
+        openBlockerList({ todoId: id });
       } else if (e.target.closest("[data-carry-todo]")) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         const id = e.target.closest("[data-carry-todo]").getAttribute("data-carry-todo");
