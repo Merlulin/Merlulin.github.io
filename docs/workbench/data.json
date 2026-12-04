@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:05:42+08:00",
+  "updatedAt": "2026-12-04T10:05:50+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -208,19 +208,13 @@
       "end": "2026-12-11",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-04T10:05:42+08:00",
+      "updatedAt": "2026-12-04T10:05:50+08:00",
       "subtasks": [
         {
           "id": "s-mx8cd5yc-dek8vq",
           "text": "补充协议",
           "done": false,
           "updatedAt": "2026-12-04T10:05:26+08:00"
-        },
-        {
-          "id": "s-mx8cdd5k-57in9c",
-          "text": "专家费用支出",
-          "done": false,
-          "updatedAt": "2026-12-04T10:05:42+08:00"
         }
       ]
     }
@@ -904,6 +898,7 @@
     "s-mwxgl6zn-e88r6b",
     "t-mx5gx0qn-af7nay",
     "t-mx5docp1-ekmcoy",
-    "t-mx6vhn8i-6snzuj"
+    "t-mx6vhn8i-6snzuj",
+    "s-mx8cdd5k-57in9c"
   ]
 }
