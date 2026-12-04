@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:33:34+08:00",
+  "updatedAt": "2026-12-04T14:11:38+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -848,12 +848,12 @@
       "id": "t-mx6vct7s-yws0mc",
       "date": "2026-12-04",
       "text": "[宣传工作] 易拉宝制作",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-12-04T10:01:22+08:00",
       "workTitle": "宣传工作",
       "detail": "易拉宝制作",
-      "updatedAt": "2026-12-04T10:01:22+08:00"
+      "updatedAt": "2026-12-04T14:11:38+08:00"
     },
     {
       "id": "t-mx718k3q-qvk262",
