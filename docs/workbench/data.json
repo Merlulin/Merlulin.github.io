@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T15:24:40+08:00",
+  "updatedAt": "2026-12-04T23:04:19+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -978,6 +978,15 @@
       "updatedAt": "2026-12-04T14:45:26+08:00",
       "projectId": "p-mx8cc6hq-28h2as",
       "todoId": "t-mx8mclc8-eno32g"
+    }
+  ],
+  "memos": [
+    {
+      "id": "m-mx946tdl-y52cv5",
+      "body": "OpenMotion 是一个由 AI Agent 驱动的全栈视频创作工作台，AI自动复刻视频\nOneTake 高质量一镜到底无缝转场\nvideo-shotcraft 高质量宣传片镜头\nanidoodle 手绘的艺术",
+      "createdAt": "2026-12-04T23:04:19+08:00",
+      "updatedAt": "2026-12-04T23:04:19+08:00",
+      "title": "AI代码视频创作SKill"
     }
   ],
   "deletedIds": [
