@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T14:45:10+08:00",
+  "updatedAt": "2026-12-04T14:45:13+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -941,14 +941,6 @@
       "createdAt": "2026-12-04T10:01:06+08:00",
       "updatedAt": "2026-12-04T10:01:06+08:00",
       "todoId": "t-mx719tu4-7m5y0i"
-    },
-    {
-      "id": "b-mx8mcwk3-a96cad",
-      "title": "不确定助教和班主任费用",
-      "status": "open",
-      "createdAt": "2026-12-04T14:45:10+08:00",
-      "updatedAt": "2026-12-04T14:45:10+08:00",
-      "todoId": "t-mx8mclc8-eno32g"
     }
   ],
   "deletedIds": [
@@ -962,6 +954,7 @@
     "t-mx5docp1-ekmcoy",
     "t-mx6vhn8i-6snzuj",
     "s-mx8cdd5k-57in9c",
-    "s-mx14qmbt-9epcjm"
+    "s-mx14qmbt-9epcjm",
+    "b-mx8mcwk3-a96cad"
   ]
 }
