@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T08:56:00+08:00",
+  "updatedAt": "2026-12-04T09:55:56+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -17,14 +17,14 @@
       "name": "送教课程（WorkBuddy技能进阶）",
       "start": "2026-11-22",
       "end": "2026-12-07",
-      "progress": 0,
+      "progress": 33,
       "status": "进行中",
       "subtasks": [
         {
           "id": "s-mwxgmc9s-1okk0e",
           "text": "授课思路",
-          "done": false,
-          "updatedAt": "2026-11-26T19:19:04+08:00"
+          "done": true,
+          "updatedAt": "2026-12-04T09:55:56+08:00"
         },
         {
           "id": "s-mwxgmee0-upnzoh",
@@ -39,7 +39,7 @@
           "updatedAt": "2026-11-26T19:19:11+08:00"
         }
       ],
-      "updatedAt": "2026-11-26T19:19:11+08:00"
+      "updatedAt": "2026-12-04T09:55:56+08:00"
     },
     {
       "id": "p-longwan-2027-spring",
@@ -819,6 +819,7 @@
       "updatedAt": "2026-12-03T16:37:00+08:00"
     }
   ],
+  "blockers": [],
   "deletedIds": [
     "t-20261119-chuangbangdai",
     "t-20261122-huang-ppt",
