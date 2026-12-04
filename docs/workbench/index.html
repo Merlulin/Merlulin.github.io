@@ -227,6 +227,7 @@
       font-weight: 600;
     }
     .subtask-list { display: flex; flex-direction: column; gap: 6px; }
+    .subtask-node { display: flex; flex-direction: column; gap: 4px; }
     .subtask-row {
       display: flex;
       align-items: flex-start;
@@ -236,7 +237,26 @@
       background: var(--paper);
     }
     .subtask-row.done .subtask-text { color: var(--ink-3); text-decoration: line-through; }
-    .subtask-row .subtask-text { flex: 1; font-size: 13px; line-height: 1.4; padding-top: 1px; }
+    .subtask-row .subtask-text { flex: 1; font-size: 13px; line-height: 1.4; padding-top: 1px; min-width: 0; }
+    .subtask-row-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .subtask-children {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 0 2px 14px;
+      padding-left: 10px;
+      border-left: 2px solid var(--line-strong);
+    }
+    .subtask-node[data-level="2"] > .subtask-row,
+    .subtask-node[data-level="3"] > .subtask-row {
+      background: #f3eee6;
+    }
     .subtask-panel .composer { margin-top: 8px; }
     .subtask-panel .composer input { font-size: 13px; padding: 7px 10px; }
     .field.locked input, .field.locked select {
@@ -1372,6 +1392,87 @@
     function projectSubtasks(p) {
       return Array.isArray(p?.subtasks) ? p.subtasks.filter((s) => s && s.id) : [];
     }
+    function subtaskChildren(node) {
+      return Array.isArray(node?.children) ? node.children.filter((s) => s && s.id) : [];
+    }
+    function cloneSubtaskTree(node) {
+      if (!node || !node.id) return null;
+      const next = { ...node };
+      if (Array.isArray(node.children)) {
+        next.children = node.children.map(cloneSubtaskTree).filter(Boolean);
+      }
+      return next;
+    }
+    function cloneSubtaskList(list) {
+      return (list || []).map(cloneSubtaskTree).filter(Boolean);
+    }
+    function updateSubtaskInTree(list, id, updater) {
+      let found = false;
+      const next = (list || []).map((node) => {
+        if (!node || !node.id) return node;
+        if (node.id === id) {
+          found = true;
+          const updated = updater({ ...node, children: cloneSubtaskList(node.children) });
+          return updated;
+        }
+        if (!Array.isArray(node.children) || !node.children.length) return node;
+        const children = updateSubtaskInTree(node.children, id, updater);
+        if (children === node.children) return node;
+        found = true;
+        return { ...node, children };
+      });
+      return found ? next : list;
+    }
+    function removeSubtaskFromTree(list, id) {
+      let removed = null;
+      const next = [];
+      for (const node of list || []) {
+        if (!node || !node.id) continue;
+        if (node.id === id) {
+          removed = node;
+          continue;
+        }
+        if (Array.isArray(node.children) && node.children.length) {
+          const childResult = removeSubtaskFromTree(node.children, id);
+          if (childResult.removed) {
+            removed = childResult.removed;
+            next.push({ ...node, children: childResult.list });
+            continue;
+          }
+        }
+        next.push(node);
+      }
+      return { list: removed ? next : (list || []), removed };
+    }
+    function findSubtaskInTree(list, id) {
+      for (const node of list || []) {
+        if (!node || !node.id) continue;
+        if (node.id === id) return node;
+        const nested = findSubtaskInTree(node.children, id);
+        if (nested) return nested;
+      }
+      return null;
+    }
+    function collectSubtaskIds(node, out = []) {
+      if (!node || !node.id) return out;
+      out.push(node.id);
+      for (const child of subtaskChildren(node)) collectSubtaskIds(child, out);
+      return out;
+    }
+    function countSubtaskTree(list) {
+      let total = 0;
+      let done = 0;
+      const walk = (nodes) => {
+        for (const node of nodes || []) {
+          if (!node || !node.id) continue;
+          total += 1;
+          if (node.done) done += 1;
+          walk(subtaskChildren(node));
+        }
+      };
+      walk(list);
+      return { total, done };
+    }
     function hasSubtasks(p) {
       return projectSubtasks(p).length > 0;
     }
@@ -1506,8 +1607,9 @@
         if (Array.isArray(project.subtasks) && project.subtasks.length === 0) next.subtasks = [];
         return next;
       }
-      const doneCount = subs.filter((s) => s.done).length;
-      const progress = Math.round((doneCount / subs.length) * 100);
+      // Progress / completion consider every node in the nested tree so incomplete descendants are not ignored.
+      const { total, done: doneCount } = countSubtaskTree(subs);
+      const progress = total ? Math.round((doneCount / total) * 100) : 0;
       let status = project.status || "未开始";
       const blockerSource = Array.isArray(options.blockers) ? options.blockers : null;
       const blocked = !options.forceComplete && (
@@ -1515,7 +1617,7 @@
           ? openBlockersFromList(blockerSource, { projectId: project.id }).length > 0
           : openBlockersFor({ projectId: project.id }).length > 0
       );
-      if (doneCount === subs.length) {
+      if (total > 0 && doneCount === total) {
         if (blocked) {
           if (status === "已完成") status = "进行中";
           else if (status === "未开始") status = "进行中";
@@ -1567,6 +1669,10 @@
         // Merge nested project subtasks by id; preserve done flags on conflict.
         if (Array.isArray(winner.subtasks) || Array.isArray(other.subtasks)) {
           merged.subtasks = mergeList(winner.subtasks || [], other.subtasks || []);
+        }
+        // Merge nested subtask children (level 2/3) by id; do not flatten or drop the tree.
+        if (Array.isArray(winner.children) || Array.isArray(other.children)) {
+          merged.children = mergeList(winner.children || [], other.children || []);
         }
         // Blocker fields / resolution record.
         if ((merged.title == null || merged.title === "") && other.title) merged.title = other.title;
@@ -1770,26 +1876,40 @@
     function subtaskSummary(p) {
       const subs = projectSubtasks(p);
       if (!subs.length) return "子任务";
-      const doneCount = subs.filter((s) => s.done).length;
-      return `子任务 ${doneCount}/${subs.length}`;
+      const { total, done } = countSubtaskTree(subs);
+      return `子任务 ${done}/${total}`;
+    }
+
+    function renderSubtaskNode(p, node, level) {
+      const children = subtaskChildren(node);
+      const canAddChild = level < 3;
+      return `
+        <div class="subtask-node" data-subtask-node="${node.id}" data-level="${level}">
+          <div class="subtask-row ${node.done ? "done" : ""}">
+            <button class="check ${node.done ? "on" : ""}" data-toggle-subtask="${p.id}" data-subtask-id="${node.id}" type="button" aria-label="标记子任务完成">${node.done ? "✓" : ""}</button>
+            <div class="subtask-text">${escapeHtml(node.text || "")}</div>
+            <div class="subtask-row-actions">
+              ${canAddChild ? `<button class="btn tiny" data-add-child-subtask="${p.id}" data-parent-subtask-id="${node.id}" type="button">添加子任务</button>` : ""}
+              <button class="btn tiny" data-edit-subtask="${p.id}" data-subtask-id="${node.id}" type="button">编辑</button>
+              <button class="btn tiny danger" data-del-subtask="${p.id}" data-subtask-id="${node.id}" type="button">删除</button>
+            </div>
+          </div>
+          ${children.length ? `<div class="subtask-children">${children.map((child) => renderSubtaskNode(p, child, level + 1)).join("")}</div>` : ""}
+        </div>
+      `;
     }
 
     function renderSubtaskPanel(p) {
       const subs = projectSubtasks(p);
-      const doneCount = subs.filter((s) => s.done).length;
-      const rows = subs.length ? subs.map((s) => `
-        <div class="subtask-row ${s.done ? "done" : ""}">
-          <button class="check ${s.done ? "on" : ""}" data-toggle-subtask="${p.id}" data-subtask-id="${s.id}" type="button" aria-label="标记子任务完成">${s.done ? "✓" : ""}</button>
-          <div class="subtask-text">${escapeHtml(s.text || "")}</div>
-          <button class="btn tiny" data-edit-subtask="${p.id}" data-subtask-id="${s.id}" type="button">编辑</button>
-          <button class="btn tiny danger" data-del-subtask="${p.id}" data-subtask-id="${s.id}" type="button">删除</button>
-        </div>
-      `).join("") : `<div class="list-empty" style="margin:0;padding:10px;font-size:12px;">还没有子任务，可在下方逐条添加。</div>`;
+      const { total, done: doneCount } = countSubtaskTree(subs);
+      const rows = subs.length
+        ? subs.map((s) => renderSubtaskNode(p, s, 1)).join("")
+        : `<div class="list-empty" style="margin:0;padding:10px;font-size:12px;">还没有子任务，可在下方逐条添加。</div>`;
       return `
         <div class="subtask-panel">
           <div class="subtask-head">
             <span>子任务</span>
-            <span>${subs.length ? `${doneCount}/${subs.length} 已完成` : "可拆成几步做"}</span>
+            <span>${total ? `${doneCount}/${total} 已完成` : "可拆成几步做"}</span>
           </div>
           <div class="subtask-list">${rows}</div>
           <form class="composer" data-add-subtask="${p.id}">
@@ -2054,10 +2174,10 @@
       const p = state.projects.find((x) => x.id === projectId);
       if (!dialog || !p) return false;
       const subs = projectSubtasks(p);
-      const doneCount = subs.filter((s) => s.done).length;
+      const { total, done: doneCount } = countSubtaskTree(subs);
       $("subtaskDialogTitle").textContent = renderWorkPlain(p.name, p);
       $("subtaskDialogMeta").textContent = `${p.start} 至 ${p.end} · 进度 ${p.progress}% · ${p.status}`
-        + (subs.length ? ` · 子任务 ${doneCount}/${subs.length}` : " · 还没有子任务");
+        + (total ? ` · 子任务 ${doneCount}/${total}` : " · 还没有子任务");
       $("subtaskDialogBody").innerHTML = renderSubtaskPanel(p);
       return true;
     }
@@ -2577,7 +2697,7 @@
       if (!next.detail) delete next.detail;
       if (prev && prev.archived != null) next.archived = prev.archived;
       if (prev && prev.archivedAt) next.archivedAt = prev.archivedAt;
-      if (prev && Array.isArray(prev.subtasks)) next.subtasks = prev.subtasks.map((s) => ({ ...s }));
+      if (prev && Array.isArray(prev.subtasks)) next.subtasks = cloneSubtaskList(prev.subtasks);
       const completing = requestedStatus === "已完成" && (!prev || prev.status !== "已完成");
       const openBlockers = completing && next.id ? openBlockersFor({ projectId: next.id }) : [];
       if (completing && openBlockers.length) {
@@ -2770,7 +2890,7 @@
       let touched = null;
       state.projects = state.projects.map((p) => {
         if (p.id !== id) return p;
-        touched = syncProjectFromSubtasks(updater({ ...p, subtasks: projectSubtasks(p).map((s) => ({ ...s })) }));
+        touched = syncProjectFromSubtasks(updater({ ...p, subtasks: cloneSubtaskList(projectSubtasks(p)) }));
         return touched;
       });
       if (!touched) return null;
@@ -2947,15 +3067,28 @@
       if (!form) return;
       e.preventDefault();
       const projectId = form.getAttribute("data-add-subtask");
+      const parentId = form.getAttribute("data-parent-subtask-id") || "";
       const input = form.querySelector("input");
       const text = (input?.value || "").trim();
       if (!text) return;
       const stamp = nowStamp();
+      const child = { id: newId("s"), text, done: false, updatedAt: stamp };
       updateProjectById(projectId, (p) => {
-        const subtasks = projectSubtasks(p);
-        subtasks.push({ id: newId("s"), text, done: false, updatedAt: stamp });
-        return { ...p, subtasks };
+        if (!parentId) {
+          const subtasks = projectSubtasks(p);
+          subtasks.push(child);
+          return { ...p, subtasks };
+        }
+        return {
+          ...p,
+          subtasks: updateSubtaskInTree(projectSubtasks(p), parentId, (parent) => {
+            const children = subtaskChildren(parent);
+            children.push(child);
+            return { ...parent, children, updatedAt: stamp };
+          })
+        };
       });
+      if (input) input.value = "";
       focusSubtaskComposer(projectId);
     });
 
@@ -3093,6 +3226,7 @@
       const delP = e.target.closest("[data-del-project]");
       const archiveP = e.target.closest("[data-archive-project]");
       const unarchiveP = e.target.closest("[data-unarchive-project]");
+      const addChildS = e.target.closest("[data-add-child-subtask]");
       const toggleS = e.target.closest("[data-toggle-subtask]");
       const editS = e.target.closest("[data-edit-subtask]");
       const delS = e.target.closest("[data-del-subtask]");
@@ -3119,17 +3253,51 @@
         if (e.target.closest("button, a, input, select, textarea, label, [data-no-fold]")) return;
         const id = foldRow.getAttribute("data-toggle-project-fold");
         if (id) toggleProjectFold(id);
+      } else if (addChildS) {
+        const projectId = addChildS.getAttribute("data-add-child-subtask");
+        const parentId = addChildS.getAttribute("data-parent-subtask-id");
+        if (!projectId || !parentId) return;
+        const p = state.projects.find((x) => x.id === projectId);
+        const depthOf = (list, id, depth = 1) => {
+          for (const node of list || []) {
+            if (!node || !node.id) continue;
+            if (node.id === id) return depth;
+            const nested = depthOf(node.children, id, depth + 1);
+            if (nested) return nested;
+          }
+          return 0;
+        };
+        const depth = depthOf(projectSubtasks(p), parentId);
+        if (!depth || depth >= 3) return;
+        const typed = prompt("添加子任务", "");
+        if (typed == null) return;
+        const text = typed.trim();
+        if (!text) return;
+        const stamp = nowStamp();
+        const child = { id: newId("s"), text, done: false, updatedAt: stamp };
+        updateProjectById(projectId, (proj) => ({
+          ...proj,
+          subtasks: updateSubtaskInTree(projectSubtasks(proj), parentId, (node) => {
+            const children = subtaskChildren(node);
+            children.push(child);
+            return { ...node, children, updatedAt: stamp };
+          })
+        }));
       } else if (toggleS) {
         const projectId = toggleS.getAttribute("data-toggle-subtask");
         const subId = toggleS.getAttribute("data-subtask-id");
         const stamp = nowStamp();
         const touched = updateProjectById(projectId, (p) => ({
           ...p,
-          subtasks: projectSubtasks(p).map((s) => s.id === subId ? { ...s, done: !s.done, updatedAt: stamp } : s)
+          subtasks: updateSubtaskInTree(projectSubtasks(p), subId, (node) => ({
+            ...node,
+            done: !node.done,
+            updatedAt: stamp
+          }))
         }));
         if (touched) {
-          const subs = projectSubtasks(touched);
-          if (subs.length && subs.every((s) => s.done) && openBlockersFor({ projectId }).length) {
+          const stats = countSubtaskTree(projectSubtasks(touched));
+          if (stats.total && stats.done === stats.total && openBlockersFor({ projectId }).length) {
             beginPendingComplete({ kind: "project-subtasks", id: projectId });
           }
         }
@@ -3137,7 +3305,7 @@
         const projectId = editS.getAttribute("data-edit-subtask");
         const subId = editS.getAttribute("data-subtask-id");
         const p = state.projects.find((x) => x.id === projectId);
-        const sub = projectSubtasks(p).find((s) => s.id === subId);
+        const sub = findSubtaskInTree(projectSubtasks(p), subId);
         if (!sub) return;
         const next = prompt("编辑子任务", sub.text || "");
         if (next == null) return;
@@ -3146,17 +3314,25 @@
         const stamp = nowStamp();
         updateProjectById(projectId, (proj) => ({
           ...proj,
-          subtasks: projectSubtasks(proj).map((s) => s.id === subId ? { ...s, text, updatedAt: stamp } : s)
+          subtasks: updateSubtaskInTree(projectSubtasks(proj), subId, (node) => ({
+            ...node,
+            text,
+            updatedAt: stamp
+          }))
         }));
       } else if (delS) {
         if (!confirm("确定删除这条子任务？")) return;
         const projectId = delS.getAttribute("data-del-subtask");
         const subId = delS.getAttribute("data-subtask-id");
-        if (subId && !state.deletedIds.includes(subId)) state.deletedIds.push(subId);
-        updateProjectById(projectId, (p) => ({
-          ...p,
-          subtasks: projectSubtasks(p).filter((s) => s.id !== subId)
-        }));
+        const p = state.projects.find((x) => x.id === projectId);
+        const target = findSubtaskInTree(projectSubtasks(p), subId);
+        for (const id of collectSubtaskIds(target)) {
+          if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+        }
+        updateProjectById(projectId, (proj) => {
+          const result = removeSubtaskFromTree(projectSubtasks(proj), subId);
+          return { ...proj, subtasks: result.list };
+        });
       } else if (editE) {
         const ev = state.events.find((x) => x.id === editE.getAttribute("data-edit-event"));
         if (!ev) return;
