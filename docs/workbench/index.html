@@ -52,6 +52,145 @@
       margin: 0 auto;
       padding: 28px 24px 64px;
     }
+    .memo-clip {
+      position: fixed;
+      left: 0;
+      top: 42%;
+      transform: translateY(-50%);
+      z-index: 90;
+      width: 34px;
+      height: 88px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      filter: drop-shadow(3px 4px 8px rgba(40, 30, 18, 0.22));
+    }
+    .memo-clip:hover { transform: translateY(-50%) translateX(2px); }
+    .memo-clip:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 3px;
+    }
+    .memo-clip-metal {
+      width: 22px;
+      height: 34px;
+      border-radius: 11px 11px 4px 4px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.35), transparent 40%, transparent 60%, rgba(0,0,0,0.12)),
+        linear-gradient(180deg, #d8d0c2 0%, #a89a84 45%, #8a7c66 100%);
+      border: 1px solid #6f6454;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .memo-clip-metal::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: 7px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(60, 50, 38, 0.55);
+      background: linear-gradient(180deg, rgba(255,255,255,0.25), transparent);
+    }
+    .memo-clip-tab {
+      margin-top: -6px;
+      width: 28px;
+      min-height: 58px;
+      padding: 10px 4px 12px;
+      border-radius: 0 10px 10px 0;
+      border: 1px solid var(--line-strong);
+      border-left: 0;
+      background:
+        linear-gradient(180deg, #fffdf8 0%, #f3ebe0 100%);
+      color: var(--teal-deep);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.memo-open .memo-clip-tab {
+      background: linear-gradient(180deg, var(--teal-soft) 0%, #d7ebe4 100%);
+      color: var(--teal-deep);
+      border-color: #9dbdb4;
+    }
+    body.memo-open .memo-clip { left: 2px; }
+    .memo-form {
+      padding: 8px 22px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .memo-form input,
+    .memo-form textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .memo-form textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .memo-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .memo-list {
+      padding: 0 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .memo-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+    }
+    .memo-item h3 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .memo-item-body {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .memo-item-meta {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .memo-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 700px) {
+      .wrap { padding-left: 40px; }
+      .memo-clip { top: 48%; }
+    }
     header.app-header {
       display: flex;
       align-items: flex-end;
@@ -786,11 +925,16 @@
   </style>
 </head>
 <body>
+  <button type="button" class="memo-clip" id="memoClip" aria-pressed="false" aria-label="切换备忘录" title="备忘录">
+    <span class="memo-clip-metal" aria-hidden="true"></span>
+    <span class="memo-clip-tab">备忘</span>
+  </button>
+
   <div class="wrap">
     <header class="app-header">
       <div>
-        <p class="brand-kicker">小飞 · 工作与日程</p>
-        <h1>个人工作台</h1>
+        <p class="brand-kicker" id="brandKicker">小飞 · 工作与日程</p>
+        <h1 id="appTitle">个人工作台</h1>
       </div>
       <div class="header-date">
         <strong id="todayLabel"></strong>
@@ -799,6 +943,7 @@
       </div>
     </header>
 
+    <div id="workbenchView">
     <section class="card" id="projectCard">
       <div class="section-head">
         <div>
@@ -894,6 +1039,28 @@
     </section>
 
     <footer class="note">填写 GitHub 令牌后，网页上的增删改会直接写回云端。令牌只保存在这台电脑的浏览器里，请不要发到聊天中。</footer>
+    </div>
+
+    <div id="memoView" hidden>
+      <section class="card" id="memoCard">
+        <div class="section-head">
+          <div>
+            <h2>备忘录</h2>
+            <p id="memoSummary">随手记下想法、提醒与零碎事项</p>
+          </div>
+        </div>
+        <form class="memo-form" id="memoForm">
+          <input id="memoTitle" placeholder="标题（可选）" autocomplete="off" />
+          <textarea id="memoBody" placeholder="写点什么…" required></textarea>
+          <div class="memo-form-actions">
+            <button class="btn ghost" type="button" id="cancelMemoEdit" hidden>取消编辑</button>
+            <button class="btn primary" type="submit" id="memoSubmitBtn">添加备忘</button>
+          </div>
+          <div class="error" id="memoFormError"></div>
+        </form>
+        <div class="memo-list" id="memoList"></div>
+      </section>
+    </div>
   </div>
 
   <div class="hovercard" id="hovercard"></div>
@@ -1138,7 +1305,8 @@
         { id: "t-20261117-7", date: "2026-11-17", text: "刷高校教资课程", done: false }
       ],
       deletedIds: [],
-      blockers: []
+      blockers: [],
+      memos: []
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1298,6 +1466,7 @@
         events: s.events,
         todos: s.todos,
         blockers: s.blockers || [],
+        memos: s.memos || [],
         deletedIds: s.deletedIds || []
       };
     }
@@ -1646,6 +1815,7 @@
         if ((merged.date == null || merged.date === "") && other.date) merged.date = other.date;
         if ((merged.workTitle == null || merged.workTitle === "") && other.workTitle) merged.workTitle = other.workTitle;
         if ((merged.detail == null || merged.detail === "") && other.detail) merged.detail = other.detail;
+        if ((merged.body == null || merged.body === "") && other.body) merged.body = other.body;
         // Keep todo order; prefer the side with the newer orderAt.
         if ((other.orderAt || "") > (merged.orderAt || "")) {
           if (other.order != null) {
@@ -1721,12 +1891,14 @@
       const first = cloudFirst ? cloud : local;
       const second = cloudFirst ? local : cloud;
       const blockers = mergeList(first?.blockers || [], second?.blockers || []);
+      const memos = mergeList(first?.memos || [], second?.memos || []);
       return {
         updatedAt: cloudTime >= localTime ? cloudTime : localTime,
         projects: mergeList(first?.projects, second?.projects).map((p) => syncProjectFromSubtasks(p, { blockers })),
         events: mergeList(first?.events, second?.events),
         todos: mergeList(first?.todos, second?.todos),
         blockers,
+        memos,
         deletedIds: [...deleted]
       };
     }
@@ -1756,6 +1928,7 @@
       state.events = next.events;
       state.todos = next.todos;
       state.blockers = Array.isArray(next.blockers) ? next.blockers : [];
+      state.memos = Array.isArray(next.memos) ? next.memos : [];
       state.deletedIds = next.deletedIds;
       saveStore(null, { keepStamp: true, silent: options.silent !== false });
     }
@@ -1800,8 +1973,89 @@
     let blockerListContext = null; // { projectId?, todoId?, gate }
     let resolvingBlockerId = null;
     let pendingComplete = null; // { kind: 'todo'|'project-status'|'project-subtasks', id, draft? }
+    let currentView = "workbench";
+    let editingMemoId = null;
 
     const isArchived = (p) => !!p && p.archived === true;
+    function ensureMemosArray() {
+      if (!Array.isArray(state.memos)) state.memos = [];
+      return state.memos;
+    }
+    function sortMemos(list) {
+      return (list || []).slice().sort((a, b) => String(b.updatedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.createdAt || "")));
+    }
+    function formatMemoTime(stamp) {
+      if (!stamp) return "";
+      return String(stamp).replace("T", " ").replace(/\+\d{2}:\d{2}$/, "").replace(/Z$/, "");
+    }
+    function resetMemoForm() {
+      editingMemoId = null;
+      $("memoTitle").value = "";
+      $("memoBody").value = "";
+      $("memoFormError").textContent = "";
+      $("memoSubmitBtn").textContent = "添加备忘";
+      $("cancelMemoEdit").hidden = true;
+    }
+    function openMemoEditor(memo) {
+      if (!memo) return;
+      editingMemoId = memo.id;
+      $("memoTitle").value = memo.title || "";
+      $("memoBody").value = memo.body || "";
+      $("memoFormError").textContent = "";
+      $("memoSubmitBtn").textContent = "保存修改";
+      $("cancelMemoEdit").hidden = false;
+      $("memoBody").focus();
+    }
+    function renderMemos() {
+      const listEl = $("memoList");
+      const summary = $("memoSummary");
+      if (!listEl || !summary) return;
+      const memos = sortMemos(ensureMemosArray());
+      summary.textContent = memos.length
+        ? `共 ${memos.length} 条备忘 · 最近更新优先`
+        : "随手记下想法、提醒与零碎事项";
+      listEl.innerHTML = memos.length ? memos.map((m) => `
+        <article class="memo-item" data-memo-id="${m.id}">
+          ${m.title ? `<h3>${escapeHtml(m.title)}</h3>` : `<h3 style="color:var(--ink-3);font-weight:600;">无标题备忘</h3>`}
+          <p class="memo-item-body">${escapeHtml(m.body || "")}</p>
+          <div class="memo-item-meta">更新于 ${escapeHtml(formatMemoTime(m.updatedAt || m.createdAt) || "—")}</div>
+          <div class="memo-item-actions">
+            <button class="btn tiny" type="button" data-edit-memo="${m.id}">编辑</button>
+            <button class="btn tiny danger" type="button" data-del-memo="${m.id}">删除</button>
+          </div>
+        </article>
+      `).join("") : `<div class="list-empty" style="margin:0;">还没有备忘，在上方写下第一条吧。</div>`;
+    }
+    function setView(view, options = {}) {
+      currentView = view === "memo" ? "memo" : "workbench";
+      const isMemo = currentView === "memo";
+      const workbench = $("workbenchView");
+      const memo = $("memoView");
+      if (workbench) workbench.hidden = isMemo;
+      if (memo) memo.hidden = !isMemo;
+      document.body.classList.toggle("memo-open", isMemo);
+      const clip = $("memoClip");
+      if (clip) {
+        clip.setAttribute("aria-pressed", isMemo ? "true" : "false");
+        clip.title = isMemo ? "返回工作台" : "备忘录";
+        clip.setAttribute("aria-label", isMemo ? "返回工作台" : "切换到备忘录");
+      }
+      if ($("appTitle")) $("appTitle").textContent = isMemo ? "备忘录" : "个人工作台";
+      if ($("brandKicker")) $("brandKicker").textContent = isMemo ? "小飞 · 随手记" : "小飞 · 工作与日程";
+      if (!options.skipHash) {
+        const target = isMemo ? "#memo" : "#workbench";
+        if (location.hash !== target) history.replaceState(null, "", target);
+      }
+      if (isMemo) {
+        renderMemos();
+        if (!editingMemoId) resetMemoForm();
+      } else if (editingMemoId) {
+        resetMemoForm();
+      }
+    }
+    function toggleMemoView() {
+      setView(currentView === "memo" ? "workbench" : "memo");
+    }
     const sortProjects = (list) => list.slice().sort((a, b) => a.start === b.start ? a.name.localeCompare(b.name, "zh-Hans") : a.start < b.start ? -1 : 1);
     function activeProjects() {
       return sortProjects(state.projects.filter((p) => !isArchived(p)));
@@ -2553,10 +2807,14 @@
     }
     function renderAll() {
       renderHeader();
-      renderProjects();
-      renderCalendar();
-      renderDayPanels();
-      renderBlockersArchive();
+      if (currentView === "workbench") {
+        renderProjects();
+        renderCalendar();
+        renderDayPanels();
+        renderBlockersArchive();
+      } else {
+        renderMemos();
+      }
       if (subtaskDialogProjectId && $("subtaskDialog")?.open) {
         if (!fillSubtaskDialog(subtaskDialogProjectId)) closeSubtaskDialog();
       }
@@ -3425,8 +3683,70 @@
       renderRecords();
     };
 
+    $("memoClip").onclick = () => toggleMemoView();
+    $("cancelMemoEdit").onclick = () => resetMemoForm();
+    $("memoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = ($("memoTitle").value || "").trim();
+      const body = ($("memoBody").value || "").trim();
+      if (!body) {
+        $("memoFormError").textContent = "请填写备忘内容。";
+        return;
+      }
+      $("memoFormError").textContent = "";
+      const stamp = nowStamp();
+      if (editingMemoId) {
+        let touched = null;
+        state.memos = ensureMemosArray().map((m) => {
+          if (m.id !== editingMemoId) return m;
+          touched = { ...m, title, body, updatedAt: stamp };
+          if (!touched.title) delete touched.title;
+          return touched;
+        });
+        if (!touched) {
+          resetMemoForm();
+          return;
+        }
+        state.updatedAt = stamp;
+        saveStore(touched, { keepStamp: true });
+      } else {
+        const item = {
+          id: newId("m"),
+          body,
+          createdAt: stamp,
+          updatedAt: stamp
+        };
+        if (title) item.title = title;
+        ensureMemosArray().push(item);
+        saveStore(item);
+      }
+      resetMemoForm();
+      renderMemos();
+    });
+    document.body.addEventListener("click", (e) => {
+      const editM = e.target.closest("[data-edit-memo]");
+      const delM = e.target.closest("[data-del-memo]");
+      if (editM) {
+        const memo = ensureMemosArray().find((m) => m.id === editM.getAttribute("data-edit-memo"));
+        if (!memo) return;
+        if (currentView !== "memo") setView("memo");
+        openMemoEditor(memo);
+        return;
+      }
+      if (delM) {
+        if (!confirm("确定删除这条备忘？")) return;
+        removeItem("memos", delM.getAttribute("data-del-memo"));
+        if (editingMemoId === delM.getAttribute("data-del-memo")) resetMemoForm();
+      }
+    }, true);
+
+    window.addEventListener("hashchange", () => {
+      setView(location.hash === "#memo" ? "memo" : "workbench", { skipHash: true });
+    });
+
+    setView(location.hash === "#memo" ? "memo" : "workbench", { skipHash: true });
     renderAll();
-    renderRecords();
+    if (currentView === "workbench") renderRecords();
     refreshFromCloud();
   </script>
 </body>
