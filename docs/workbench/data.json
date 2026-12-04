@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:07:38+08:00",
+  "updatedAt": "2026-12-04T12:33:34+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -881,12 +881,12 @@
       "id": "t-mx7a0zbw-rw2kx4",
       "date": "2026-12-04",
       "text": "[宣传工作] 通讯稿发布",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-04T10:01:22+08:00",
       "workTitle": "宣传工作",
       "detail": "通讯稿发布",
-      "updatedAt": "2026-12-04T10:01:22+08:00"
+      "updatedAt": "2026-12-04T12:33:34+08:00"
     },
     {
       "id": "t-mx8c21by-b9pa2k",
@@ -912,10 +912,16 @@
     {
       "id": "b-mx8c76p6-fwatm5",
       "title": "陈书记返稿",
-      "status": "open",
+      "status": "resolved",
       "createdAt": "2026-12-04T10:00:47+08:00",
-      "updatedAt": "2026-12-04T10:00:47+08:00",
-      "todoId": "t-mx7a0zbw-rw2kx4"
+      "updatedAt": "2026-12-04T12:33:34+08:00",
+      "todoId": "t-mx7a0zbw-rw2kx4",
+      "resolvedAt": "2026-12-04T12:33:00+08:00",
+      "resolution": {
+        "note": "完成",
+        "resolvedAt": "2026-12-04T12:33:00+08:00",
+        "updatedAt": "2026-12-04T12:33:34+08:00"
+      }
     },
     {
       "id": "b-mx8c7lb9-ysftc9",
