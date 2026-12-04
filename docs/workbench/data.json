@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:06:29+08:00",
+  "updatedAt": "2026-12-04T10:06:38+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -239,7 +239,15 @@
       "end": "2026-12-15",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-04T10:06:29+08:00"
+      "updatedAt": "2026-12-04T10:06:38+08:00",
+      "subtasks": [
+        {
+          "id": "s-mx8cepuv-gwodsu",
+          "text": "6天区域推广方案",
+          "done": false,
+          "updatedAt": "2026-12-04T10:06:38+08:00"
+        }
+      ]
     }
   ],
   "events": [
