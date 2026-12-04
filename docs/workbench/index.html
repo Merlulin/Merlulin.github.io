@@ -440,26 +440,49 @@
     @media (max-width: 700px) {
       .composer.titled { grid-template-columns: 1fr; }
     }
-    .blocker-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 999px;
-      padding: 1px 8px;
-      font-size: 11px;
-      font-weight: 700;
+    .todo-block {
+      margin-bottom: 8px;
+    }
+    .todo-block .todo-row {
+      margin-bottom: 0;
+    }
+    .blocker-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 0 2px 2px 40px;
+    }
+    .project-card > .blocker-highlights {
+      padding: 0 14px 12px;
+      margin-top: 0;
+    }
+    .blocker-highlight {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px 10px;
+      border-radius: 10px;
       background: var(--amber-soft);
+      border: 1px solid #e7d0b0;
+      border-left: 3px solid var(--amber);
+    }
+    .blocker-highlight-title {
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--amber);
-      white-space: nowrap;
+      line-height: 1.4;
     }
-    .blocker-chip.resolved {
-      background: var(--green-soft);
-      color: var(--green);
+    .blocker-highlight-desc {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.45;
     }
-    .blocker-chip.zero {
-      background: #eeeae3;
-      color: var(--ink-3);
-      font-weight: 600;
+    .blocker-highlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
     }
     .blocker-panel {
       margin-top: 10px;
@@ -1418,15 +1441,27 @@
       if (b.todoId) parts.push(`待办：${todoLabel(b.todoId)}`);
       return parts.join(" · ") || "未关联项目 / 待办";
     }
-    function blockerChipHtml(ref, attrs = "") {
-      const open = openBlockersFor(ref).length;
-      const all = blockersFor(ref).length;
-      if (!all && !attrs) {
-        return `<button class="blocker-chip zero" type="button" ${attrs}>堵点</button>`;
+    function renderBlockerHighlight(b, options = {}) {
+      if (!isBlockerOpen(b)) return "";
+      const actions = [];
+      if (options.showResolve !== false) {
+        actions.push(`<button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button>`);
       }
-      if (open) return `<button class="blocker-chip" type="button" ${attrs}>堵点 ${open}</button>`;
-      if (all) return `<button class="blocker-chip resolved" type="button" ${attrs}>已解 ${all}</button>`;
-      return `<button class="blocker-chip zero" type="button" ${attrs}>堵点</button>`;
+      if (options.allowDelete) {
+        actions.push(`<button class="btn tiny danger" type="button" data-del-blocker="${b.id}">删除</button>`);
+      }
+      return `
+        <div class="blocker-highlight" data-blocker-id="${b.id}">
+          <div class="blocker-highlight-title">堵点 · ${escapeHtml(b.title || "未命名堵点")}</div>
+          ${b.description ? `<div class="blocker-highlight-desc">${escapeHtml(b.description)}</div>` : ""}
+          ${actions.length ? `<div class="blocker-highlight-actions">${actions.join("")}</div>` : ""}
+        </div>
+      `;
+    }
+    function renderOpenBlockerHighlights(ref, options = {}) {
+      const list = openBlockersFor(ref);
+      if (!list.length) return "";
+      return `<div class="blocker-highlights">${list.map((b) => renderBlockerHighlight(b, options)).join("")}</div>`;
     }
     function renderBlockerItem(b, options = {}) {
       const open = isBlockerOpen(b);
@@ -1450,21 +1485,16 @@
       `;
     }
     function renderBlockerPanel(projectId) {
-      const list = blockersFor({ projectId });
-      const open = list.filter(isBlockerOpen).length;
-      const rows = list.length
-        ? list.map((b) => renderBlockerItem(b, { allowDelete: true })).join("")
-        : `<div class="list-empty" style="margin:0;padding:10px;font-size:12px;">暂无卡点。可记录项目当前堵点。</div>`;
+      // Open blockers render as always-visible highlights on the card.
+      // Expanded panel only keeps resolved records for in-place review.
+      const resolved = blockersFor({ projectId }).filter((b) => !isBlockerOpen(b));
+      if (!resolved.length) return "";
       return `
         <div class="blocker-panel">
           <div class="blocker-panel-head">
-            <span>卡点${open ? ` · 未解决 ${open}` : list.length ? " · 均已解决" : ""}</span>
-            <span style="display:inline-flex;gap:6px;">
-              <button class="btn tiny" type="button" data-view-project-blockers="${projectId}">明细</button>
-              <button class="btn tiny" type="button" data-add-project-blocker="${projectId}">添加堵点</button>
-            </span>
+            <span>已解决卡点 · ${resolved.length}</span>
           </div>
-          ${rows}
+          ${resolved.map((b) => renderBlockerItem(b)).join("")}
         </div>
       `;
     }
@@ -1787,8 +1817,7 @@
               ${foldHint}
               <span class="status ${statusClass(p.status)}">${p.status}</span>
               <span data-no-fold style="display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                ${!archivedView ? blockerChipHtml({ projectId: p.id }, `data-view-project-blockers="${p.id}"`) : ""}
-                ${!archivedView ? `<button class="btn tiny" data-add-project-blocker="${p.id}" type="button">堵点</button>` : ""}
+                ${!archivedView ? `<button class="btn tiny" data-add-project-blocker="${p.id}" type="button">添加堵点</button>` : ""}
                 ${!archivedView && p.status === "已完成" ? `<button class="btn tiny" data-archive-project="${p.id}" type="button">归档</button>` : ""}
                 ${archivedView ? `<button class="btn tiny" data-unarchive-project="${p.id}" type="button">取消归档</button>` : ""}
                 <button class="btn tiny" data-edit-project="${p.id}" type="button">编辑</button>
@@ -1796,6 +1825,7 @@
               </span>
             </div>
           </div>
+          ${!archivedView ? renderOpenBlockerHighlights({ projectId: p.id }, { allowDelete: true }) : ""}
           ${expanded ? `${renderSubtaskPanel(p)}${renderBlockerPanel(p.id)}` : ""}
         </div>
       `;
@@ -1976,25 +2006,26 @@
         </div>
       `).join("") : `<div class="list-empty" style="margin:0 0 10px;">这一天还没有日程。</div>`;
       $("todoList").innerHTML = todos.length ? todos.map((t) => {
-        const openBlockers = openBlockersFor({ todoId: t.id }).length;
-        const viewLabel = openBlockers ? `查看堵点（${openBlockers}）` : "查看堵点";
+        const highlights = renderOpenBlockerHighlights({ todoId: t.id }, { allowDelete: true });
         return `
-        <div class="todo-row ${t.done ? "done" : "draggable"}" data-todo-id="${t.id}" ${t.done ? "" : 'data-todo-open="1"'}>
-          ${t.done ? "" : `<button class="todo-drag" type="button" data-todo-drag-handle="${t.id}" aria-label="拖动调整顺序" title="拖动调整顺序">⋮⋮</button>`}
-          <button class="check ${t.done ? "on" : ""}" data-toggle-todo="${t.id}" type="button" aria-label="标记完成">${t.done ? "✓" : ""}</button>
-          <div class="todo-text">${renderWorkHtml(t.text, t, { allowEmptyDetail: true })}</div>
-          <div class="todo-actions">
-            <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
-            <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
-            <div class="todo-more">
-              <button class="btn tiny todo-more-btn" type="button" data-todo-more="${t.id}" aria-haspopup="menu" aria-expanded="false" aria-label="更多" title="更多">⋯</button>
-              <div class="todo-more-menu" role="menu" hidden>
-                <button type="button" role="menuitem" data-view-todo-blockers="${t.id}">${viewLabel}</button>
-                <button type="button" role="menuitem" data-add-todo-blocker="${t.id}">添加堵点</button>
-                <button type="button" role="menuitem" class="danger" data-del-todo="${t.id}">删除</button>
+        <div class="todo-block">
+          <div class="todo-row ${t.done ? "done" : "draggable"}" data-todo-id="${t.id}" ${t.done ? "" : 'data-todo-open="1"'}>
+            ${t.done ? "" : `<button class="todo-drag" type="button" data-todo-drag-handle="${t.id}" aria-label="拖动调整顺序" title="拖动调整顺序">⋮⋮</button>`}
+            <button class="check ${t.done ? "on" : ""}" data-toggle-todo="${t.id}" type="button" aria-label="标记完成">${t.done ? "✓" : ""}</button>
+            <div class="todo-text">${renderWorkHtml(t.text, t, { allowEmptyDetail: true })}</div>
+            <div class="todo-actions">
+              <button class="btn tiny" data-carry-todo="${t.id}" type="button" title="延续到下一天">延续</button>
+              <button class="btn tiny" data-edit-todo="${t.id}" type="button">编辑</button>
+              <div class="todo-more">
+                <button class="btn tiny todo-more-btn" type="button" data-todo-more="${t.id}" aria-haspopup="menu" aria-expanded="false" aria-label="更多" title="更多">⋯</button>
+                <div class="todo-more-menu" role="menu" hidden>
+                  <button type="button" role="menuitem" data-add-todo-blocker="${t.id}">添加堵点</button>
+                  <button type="button" role="menuitem" class="danger" data-del-todo="${t.id}">删除</button>
+                </div>
               </div>
             </div>
           </div>
+          ${highlights}
         </div>
       `;
       }).join("") : `<div class="list-empty" style="margin:0 0 10px;">这一天还没有待办。</div>`;
@@ -2231,10 +2262,11 @@
       }
     }
     function openBlockerList(ctx = {}) {
+      // Only used for complete-gating; browsing 堵点 is inline highlights, not a view dialog.
       blockerListContext = {
         projectId: ctx.projectId || "",
         todoId: ctx.todoId || "",
-        gate: !!ctx.gate
+        gate: true
       };
       refreshBlockerListDialog();
       $("blockerListDialog").showModal();
@@ -2394,10 +2426,7 @@
             <div class="blocker-item-meta">${escapeHtml(blockerLinkLabel(b))}</div>
             <div class="blocker-item-meta">创建于 ${escapeHtml(formatBlockerTime(b.createdAt) || "—")}${b.resolvedAt ? ` · 解决于 ${escapeHtml(formatBlockerTime(b.resolvedAt))}` : ""}</div>
             ${res ? `<div class="blocker-item-meta">解决说明：${escapeHtml(res.note || "—")}${res.result ? ` · 备注：${escapeHtml(res.result)}` : ""}</div>` : ""}
-            <div class="blocker-item-actions" style="margin-top:8px;">
-              ${open ? `<button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button>` : ""}
-              <button class="btn tiny" type="button" data-view-blocker="${b.id}">查看</button>
-            </div>
+            ${open ? `<div class="blocker-item-actions" style="margin-top:8px;"><button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button></div>` : ""}
           </div>
         `;
       }).join("") : `<div class="list-empty" style="margin:0;">没有匹配的堵点记录。</div>`;
@@ -3045,16 +3074,10 @@
         closeTodoMoreMenus();
       }
       const addProjectBlocker = e.target.closest("[data-add-project-blocker]");
-      const viewProjectBlockers = e.target.closest("[data-view-project-blockers]");
       const resolveBlockerBtn = e.target.closest("[data-resolve-blocker]");
       const delBlockerBtn = e.target.closest("[data-del-blocker]");
-      const viewBlockerBtn = e.target.closest("[data-view-blocker]");
       if (addProjectBlocker) {
         openBlockerForm({ projectId: addProjectBlocker.getAttribute("data-add-project-blocker") });
-        return;
-      }
-      if (viewProjectBlockers) {
-        openBlockerList({ projectId: viewProjectBlockers.getAttribute("data-view-project-blockers") });
         return;
       }
       if (resolveBlockerBtn) {
@@ -3064,13 +3087,6 @@
       if (delBlockerBtn) {
         if (!confirm("确定删除这条堵点？")) return;
         removeItem("blockers", delBlockerBtn.getAttribute("data-del-blocker"));
-        return;
-      }
-      if (viewBlockerBtn) {
-        const id = viewBlockerBtn.getAttribute("data-view-blocker");
-        const b = ensureBlockersArray().find((x) => x.id === id);
-        if (!b) return;
-        openBlockerList({ projectId: b.projectId || "", todoId: b.todoId || "" });
         return;
       }
       const editP = e.target.closest("[data-edit-project]");
@@ -3188,11 +3204,6 @@
         const id = e.target.closest("[data-add-todo-blocker]").getAttribute("data-add-todo-blocker");
         closeTodoMoreMenus();
         openBlockerForm({ todoId: id, showProjectSelect: true });
-      } else if (e.target.closest("[data-view-todo-blockers]")) {
-        if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
-        const id = e.target.closest("[data-view-todo-blockers]").getAttribute("data-view-todo-blockers");
-        closeTodoMoreMenus();
-        openBlockerList({ todoId: id });
       } else if (e.target.closest("[data-carry-todo]")) {
         if (todoDrag.active || Date.now() < suppressTodoClickUntil) return;
         closeTodoMoreMenus();
