@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:08:02+08:00",
+  "updatedAt": "2026-12-08T16:08:07+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1070,6 +1070,16 @@
       "orderAt": "2026-12-08T16:08:02+08:00",
       "workTitle": "方案",
       "detail": "英语学科"
+    },
+    {
+      "id": "t-mxef2zu8-3fqzg4",
+      "date": "2026-12-08",
+      "text": "[方案] 科学学科",
+      "done": false,
+      "order": 5,
+      "orderAt": "2026-12-08T16:08:07+08:00",
+      "workTitle": "方案",
+      "detail": "科学学科"
     }
   ],
   "blockers": [
