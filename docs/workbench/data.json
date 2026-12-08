@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:24:24+08:00",
+  "updatedAt": "2026-12-08T16:24:44+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1015,10 +1015,11 @@
       "date": "2026-12-08",
       "text": "[报销] 军休造册",
       "done": false,
-      "order": 2,
-      "orderAt": "2026-12-08T08:29:16+08:00",
+      "order": 1,
+      "orderAt": "2026-12-08T16:24:44+08:00",
       "workTitle": "报销",
-      "detail": "军休造册"
+      "detail": "军休造册",
+      "updatedAt": "2026-12-08T16:24:44+08:00"
     },
     {
       "id": "t-mxdyqrxo-xcj9g4",
@@ -1058,30 +1059,33 @@
       "date": "2026-12-08",
       "text": "[方案] 全省应用场景建设示范场景",
       "done": false,
-      "order": 3,
-      "orderAt": "2026-12-08T16:07:07+08:00",
+      "order": 0,
+      "orderAt": "2026-12-08T16:24:44+08:00",
       "workTitle": "方案",
-      "detail": "全省应用场景建设示范场景"
+      "detail": "全省应用场景建设示范场景",
+      "updatedAt": "2026-12-08T16:24:44+08:00"
     },
     {
       "id": "t-mxef2vk8-9xoaog",
       "date": "2026-12-08",
       "text": "[方案] 英语学科",
       "done": false,
-      "order": 4,
-      "orderAt": "2026-12-08T16:08:02+08:00",
+      "order": 2,
+      "orderAt": "2026-12-08T16:24:44+08:00",
       "workTitle": "方案",
-      "detail": "英语学科"
+      "detail": "英语学科",
+      "updatedAt": "2026-12-08T16:24:44+08:00"
     },
     {
       "id": "t-mxef2zu8-3fqzg4",
       "date": "2026-12-08",
       "text": "[方案] 科学学科",
       "done": false,
-      "order": 5,
-      "orderAt": "2026-12-08T16:08:07+08:00",
+      "order": 3,
+      "orderAt": "2026-12-08T16:24:44+08:00",
       "workTitle": "方案",
-      "detail": "科学学科"
+      "detail": "科学学科",
+      "updatedAt": "2026-12-08T16:24:44+08:00"
     }
   ],
   "blockers": [
