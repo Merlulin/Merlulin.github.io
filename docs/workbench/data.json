@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:45:52+08:00",
+  "updatedAt": "2026-12-08T14:56:03+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1042,11 +1042,12 @@
       "id": "t-mxdyr2bw-hte3tr",
       "date": "2026-12-08",
       "text": "[方案] 龙湾学科方案（信息技术）",
-      "done": false,
+      "done": true,
       "order": 5,
       "orderAt": "2026-12-08T08:30:57+08:00",
       "workTitle": "方案",
-      "detail": "龙湾学科方案（信息技术）"
+      "detail": "龙湾学科方案（信息技术）",
+      "updatedAt": "2026-12-08T14:56:03+08:00"
     }
   ],
   "blockers": [
