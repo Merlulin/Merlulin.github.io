@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:08:07+08:00",
+  "updatedAt": "2026-12-08T16:08:16+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -51,7 +51,7 @@
       "detail": "龙湾师资培训27年春季方案（分学科）",
       "start": "2026-11-17",
       "end": "2026-12-20",
-      "progress": 43,
+      "progress": 57,
       "status": "进行中",
       "subtasks": [
         {
@@ -83,8 +83,9 @@
         {
           "id": "s-mwxglz0e-uppvo0",
           "text": "信息技术",
-          "done": false,
-          "updatedAt": "2026-11-29T08:57:38+08:00"
+          "done": true,
+          "updatedAt": "2026-12-08T16:08:16+08:00",
+          "children": []
         },
         {
           "id": "s-mwxgm0z9-xab9rn",
@@ -99,7 +100,7 @@
           "updatedAt": "2026-11-27T16:30:57+08:00"
         }
       ],
-      "updatedAt": "2026-12-07T08:20:31+08:00"
+      "updatedAt": "2026-12-08T16:08:16+08:00"
     },
     {
       "id": "p-huang-ppt-202611",
