@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:29:16+08:00",
+  "updatedAt": "2026-12-08T08:29:31+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -41,7 +41,9 @@
           "children": []
         }
       ],
-      "updatedAt": "2026-12-07T08:20:42+08:00"
+      "updatedAt": "2026-12-08T08:29:31+08:00",
+      "archived": true,
+      "archivedAt": "2026-12-08T08:29:31+08:00"
     },
     {
       "id": "p-longwan-2027-spring",
