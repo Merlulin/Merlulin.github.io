@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T14:56:05+08:00",
+  "updatedAt": "2026-12-08T14:56:11+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1001,11 +1001,12 @@
       "id": "t-mxdyonms-0xaexu",
       "date": "2026-12-08",
       "text": "[报销] 军休合同盖章",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-08T08:29:04+08:00",
       "workTitle": "报销",
-      "detail": "军休合同盖章"
+      "detail": "军休合同盖章",
+      "updatedAt": "2026-12-08T14:56:11+08:00"
     },
     {
       "id": "t-mxdyowz3-s9uz73",
