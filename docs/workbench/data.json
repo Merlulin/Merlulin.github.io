@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T10:43:46+08:00",
+  "updatedAt": "2026-12-08T10:45:46+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -990,11 +990,12 @@
       "id": "t-mxdyo7ix-qevk0r",
       "date": "2026-12-08",
       "text": "[报销] 龙湾师资用友流程",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-08T08:28:43+08:00",
       "workTitle": "报销",
-      "detail": "龙湾师资用友流程"
+      "detail": "龙湾师资用友流程",
+      "updatedAt": "2026-12-08T10:45:46+08:00"
     },
     {
       "id": "t-mxdyonms-0xaexu",
