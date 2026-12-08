@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:07:07+08:00",
+  "updatedAt": "2026-12-08T16:08:02+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1060,6 +1060,16 @@
       "orderAt": "2026-12-08T16:07:07+08:00",
       "workTitle": "方案",
       "detail": "全省应用场景建设示范场景"
+    },
+    {
+      "id": "t-mxef2vk8-9xoaog",
+      "date": "2026-12-08",
+      "text": "[方案] 英语学科",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-08T16:08:02+08:00",
+      "workTitle": "方案",
+      "detail": "英语学科"
     }
   ],
   "blockers": [
