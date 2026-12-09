@@ -395,6 +395,141 @@
       color: var(--amber);
       font-weight: 700;
     }
+    .ledger-warn {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #e5c9a0;
+      color: var(--amber);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .ledger-section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+      align-items: center;
+    }
+    .ledger-work-list,
+    .ledger-file-list,
+    .ledger-link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ledger-work-day {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper-2);
+      padding: 12px 14px;
+    }
+    .ledger-work-day h5 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+    .ledger-work-item {
+      padding: 10px 0;
+      border-top: 1px dashed var(--line);
+    }
+    .ledger-work-item:first-of-type { border-top: 0; padding-top: 0; }
+    .ledger-work-item .ledger-work-text {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink-2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .ledger-work-item textarea {
+      width: 100%;
+      min-height: 72px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      resize: vertical;
+      background: #fff;
+    }
+    .ledger-work-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .ledger-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #efe8dc;
+      color: var(--ink-2);
+    }
+    .ledger-badge.manual {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .ledger-file-item,
+    .ledger-link-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper-2);
+    }
+    .ledger-file-item h5,
+    .ledger-link-item h5 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .ledger-file-item p,
+    .ledger-link-item p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .ledger-file-item a,
+    .ledger-link-item a {
+      color: var(--teal);
+      word-break: break-all;
+    }
+    .ledger-notes-box textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+      background: #fff;
+      color: var(--ink);
+    }
+    .ledger-inline-form {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .ledger-inline-form .fields { margin: 0; }
+    .ledger-inline-form[hidden] { display: none !important; }
     .ledger-filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -1014,6 +1149,30 @@
     }
     #blockerListDialog, #resolveBlockerDialog, #blockerFormDialog { width: min(560px, 94vw); }
     .records-card { margin-top: 20px; }
+    .records-dialog {
+      width: min(920px, 96vw);
+      max-height: min(92vh, 920px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow-hover);
+    }
+    .records-dialog .records-dialog-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: min(92vh, 920px);
+    }
+    .records-dialog .section-head {
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .records-dialog .records-body {
+      overflow: auto;
+      flex: 1;
+      min-height: 0;
+      -webkit-overflow-scrolling: touch;
+    }
     .records-nav {
       display: flex;
       align-items: center;
@@ -1221,11 +1380,21 @@
       .grid-main, .project-row, .fields, .ledger-layout { grid-template-columns: 1fr; }
       .ledger-kv { grid-template-columns: 96px 1fr; }
       .ledger-list { max-height: 280px; }
+      .ledger-file-item,
+      .ledger-link-item { grid-template-columns: 1fr; }
       .board-tabs { width: 100%; }
       .board-tab { flex: 1 1 auto; text-align: center; padding: 10px 12px; }
       header.app-header { align-items: flex-start; flex-direction: column; }
       .header-date { text-align: left; }
       h1 { font-size: 28px; }
+      .records-dialog { width: 96vw; max-height: 94vh; }
+      .records-dialog .records-dialog-inner { max-height: 94vh; }
+      .records-dialog .section-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .records-dialog .records-nav { width: 100%; }
+      #openRecordsBtn { width: 100%; }
     }
   </style>
 </head>
@@ -1340,6 +1509,7 @@
             <h2>项目台账</h2>
             <p id="ledgerSummary">已归档项目的基本信息与后续台账资料</p>
           </div>
+          <button class="btn" type="button" id="openRecordsBtn">查看月度工作记录</button>
         </div>
         <div class="ledger-layout">
           <aside class="ledger-list-pane">
@@ -1353,24 +1523,6 @@
           <div class="ledger-detail-pane" id="ledgerDetail">
             <div class="ledger-detail-empty">从左侧选择一个已归档项目查看详情</div>
           </div>
-        </div>
-      </section>
-
-      <section class="card records-card" id="recordsCard">
-        <div class="section-head">
-          <div>
-            <h2>月度工作记录</h2>
-            <p id="recordsSummary">按月汇总的工作内容与进度文档</p>
-          </div>
-          <div class="records-nav">
-            <button class="btn tiny" id="prevRecordMonth" type="button">上一月</button>
-            <div class="cal-title" id="recordsMonthTitle" style="min-width:120px;"></div>
-            <button class="btn tiny" id="nextRecordMonth" type="button">下一月</button>
-            <button class="btn tiny" id="toCurrentRecordMonth" type="button">本月</button>
-          </div>
-        </div>
-        <div class="records-body" id="recordsBody">
-          <div class="records-empty">正在加载月度工作记录…</div>
         </div>
       </section>
     </div>
@@ -1592,6 +1744,27 @@
     </form>
   </dialog>
 
+  <dialog id="recordsDialog" class="records-dialog">
+    <div class="records-dialog-inner">
+      <div class="section-head">
+        <div>
+          <h2>月度工作记录</h2>
+          <p id="recordsSummary">按月汇总的工作内容与进度文档</p>
+        </div>
+        <div class="records-nav">
+          <button class="btn tiny" id="prevRecordMonth" type="button">上一月</button>
+          <div class="cal-title" id="recordsMonthTitle" style="min-width:120px;"></div>
+          <button class="btn tiny" id="nextRecordMonth" type="button">下一月</button>
+          <button class="btn tiny" id="toCurrentRecordMonth" type="button">本月</button>
+          <button class="btn tiny" id="closeRecordsDialog" type="button">返回台账</button>
+        </div>
+      </div>
+      <div class="records-body" id="recordsBody">
+        <div class="records-empty">正在加载月度工作记录…</div>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="ledgerTagsDialog">
     <div class="modal">
       <h3>管理台账标签</h3>
@@ -1664,7 +1837,8 @@
       deletedIds: [],
       blockers: [],
       memos: [],
-      ledgerTags: []
+      ledgerTags: [],
+      ledger: {}
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1826,8 +2000,85 @@
         blockers: s.blockers || [],
         memos: s.memos || [],
         ledgerTags: s.ledgerTags || [],
+        ledger: s.ledger && typeof s.ledger === "object" ? s.ledger : {},
         deletedIds: s.deletedIds || []
       };
+    }
+    function ghContentsUrl(path) {
+      const clean = String(path || "").replace(/^\/+/, "");
+      return `https://api.github.com/repos/${GH_REPO}/contents/${clean.split("/").map(encodeURIComponent).join("/")}`;
+    }
+    function bytesToBase64(bytes) {
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+    async function putRepoFile({ path, contentBase64, message, sha }) {
+      const token = getToken();
+      if (!token) {
+        const err = new Error("needtoken");
+        err.code = "needtoken";
+        throw err;
+      }
+      const body = {
+        message: message || ("upload " + path),
+        content: contentBase64,
+        branch: GH_BRANCH
+      };
+      if (sha) body.sha = sha;
+      const res = await fetch(ghContentsUrl(path), {
+        method: "PUT",
+        headers: { ...ghHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (res.status === 401 || res.status === 403) {
+        const err = new Error("auth");
+        err.code = "auth";
+        throw err;
+      }
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json())?.message || ""; } catch {}
+        const err = new Error(detail || ("http " + res.status));
+        err.code = "http";
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    }
+    async function deleteRepoFile({ path, sha, message }) {
+      const token = getToken();
+      if (!token) {
+        const err = new Error("needtoken");
+        err.code = "needtoken";
+        throw err;
+      }
+      const res = await fetch(ghContentsUrl(path), {
+        method: "DELETE",
+        headers: { ...ghHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: message || ("delete " + path),
+          sha,
+          branch: GH_BRANCH
+        })
+      });
+      if (res.status === 401 || res.status === 403) {
+        const err = new Error("auth");
+        err.code = "auth";
+        throw err;
+      }
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json())?.message || ""; } catch {}
+        const err = new Error(detail || ("http " + res.status));
+        err.code = "http";
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
     }
     async function fetchCloudViaApi(token) {
       const res = await fetch(GH_API + "?ref=" + encodeURIComponent(GH_BRANCH) + "&t=" + Date.now(), {
@@ -2175,6 +2426,28 @@
         if ((merged.workTitle == null || merged.workTitle === "") && other.workTitle) merged.workTitle = other.workTitle;
         if ((merged.detail == null || merged.detail === "") && other.detail) merged.detail = other.detail;
         if ((merged.body == null || merged.body === "") && other.body) merged.body = other.body;
+        // Protect manually edited ledger work-record text from auto/AI overwrites.
+        if (winner.manualEdited || other.manualEdited) {
+          const editedSide = winner.manualEdited && other.manualEdited
+            ? (((winner.editedAt || winner.updatedAt || "") >= (other.editedAt || other.updatedAt || "")) ? winner : other)
+            : (winner.manualEdited ? winner : other);
+          merged.manualEdited = true;
+          merged.text = editedSide.text;
+          if (editedSide.editedAt) merged.editedAt = editedSide.editedAt;
+        }
+        if ((other.autoSyncedAt || "") > (merged.autoSyncedAt || "")) {
+          if (other.autoText != null) merged.autoText = other.autoText;
+          merged.autoSyncedAt = other.autoSyncedAt;
+          if (other.sourceKey) merged.sourceKey = other.sourceKey;
+        } else if (merged.autoText == null && other.autoText != null) {
+          merged.autoText = other.autoText;
+          if (other.autoSyncedAt) merged.autoSyncedAt = other.autoSyncedAt;
+        }
+        if ((merged.note == null || merged.note === "") && other.note) merged.note = other.note;
+        if ((merged.url == null || merged.url === "") && other.url) merged.url = other.url;
+        if ((merged.path == null || merged.path === "") && other.path) merged.path = other.path;
+        if ((merged.sha == null || merged.sha === "") && other.sha) merged.sha = other.sha;
+        if (merged.size == null && other.size != null) merged.size = other.size;
         // Keep todo order; prefer the side with the newer orderAt.
         if ((other.orderAt || "") > (merged.orderAt || "")) {
           if (other.order != null) {
@@ -2258,6 +2531,31 @@
       const blockers = mergeList(first?.blockers || [], second?.blockers || []);
       const memos = mergeList(first?.memos || [], second?.memos || []);
       const ledgerTags = mergeList(first?.ledgerTags || [], second?.ledgerTags || []);
+      const mergeLedgerMap = (leftMap, rightMap) => {
+        const out = {};
+        const keys = new Set([
+          ...Object.keys(leftMap && typeof leftMap === "object" ? leftMap : {}),
+          ...Object.keys(rightMap && typeof rightMap === "object" ? rightMap : {})
+        ]);
+        for (const key of keys) {
+          const left = leftMap?.[key];
+          const right = rightMap?.[key];
+          if (!left) { out[key] = right; continue; }
+          if (!right) { out[key] = left; continue; }
+          const notesSide = ((right.notesUpdatedAt || "") > (left.notesUpdatedAt || "")) ? right : left;
+          const stamp = ((left.updatedAt || "") >= (right.updatedAt || "")) ? (left.updatedAt || right.updatedAt) : (right.updatedAt || left.updatedAt);
+          out[key] = {
+            ...(((right.updatedAt || "") > (left.updatedAt || "")) ? right : left),
+            notes: notesSide.notes ?? "",
+            notesUpdatedAt: notesSide.notesUpdatedAt || "",
+            workRecords: mergeList(left.workRecords || [], right.workRecords || []),
+            files: mergeList(left.files || [], right.files || []),
+            links: mergeList(left.links || [], right.links || []),
+            updatedAt: stamp || nowStamp()
+          };
+        }
+        return out;
+      };
       return {
         updatedAt: cloudTime >= localTime ? cloudTime : localTime,
         projects: mergeList(first?.projects, second?.projects).map((p) => syncProjectFromSubtasks(p, { blockers })),
@@ -2266,6 +2564,7 @@
         blockers,
         memos,
         ledgerTags,
+        ledger: mergeLedgerMap(first?.ledger, second?.ledger),
         deletedIds: [...deleted]
       };
     }
@@ -2297,6 +2596,7 @@
       state.blockers = Array.isArray(next.blockers) ? next.blockers : [];
       state.memos = Array.isArray(next.memos) ? next.memos : [];
       state.ledgerTags = Array.isArray(next.ledgerTags) ? next.ledgerTags : [];
+      state.ledger = next.ledger && typeof next.ledger === "object" ? next.ledger : {};
       state.deletedIds = next.deletedIds;
       saveStore(null, { keepStamp: true, silent: options.silent !== false });
     }
@@ -2491,8 +2791,20 @@
       if (editingMemoId) resetMemoForm();
       if (!options.skipRender) {
         renderAll();
-        if (next === "ledger") renderRecords();
       }
+    }
+    function openRecordsDialog() {
+      const dialog = $("recordsDialog");
+      if (!dialog) return;
+      renderRecords();
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    function closeRecordsDialog() {
+      const dialog = $("recordsDialog");
+      if (!dialog) return;
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
     }
     function setView(view, options = {}) {
       if (view === "memo") {
@@ -2853,6 +3165,411 @@
         `;
       }).join("");
     }
+    function ensureLedgerMap() {
+      if (!state.ledger || typeof state.ledger !== "object") state.ledger = {};
+      return state.ledger;
+    }
+    function ensureProjectLedger(projectId) {
+      const map = ensureLedgerMap();
+      if (!map[projectId] || typeof map[projectId] !== "object") {
+        map[projectId] = {
+          updatedAt: nowStamp(),
+          notes: "",
+          notesUpdatedAt: "",
+          workRecords: [],
+          files: [],
+          links: []
+        };
+      } else {
+        if (!Array.isArray(map[projectId].workRecords)) map[projectId].workRecords = [];
+        if (!Array.isArray(map[projectId].files)) map[projectId].files = [];
+        if (!Array.isArray(map[projectId].links)) map[projectId].links = [];
+        if (map[projectId].notes == null) map[projectId].notes = "";
+      }
+      return map[projectId];
+    }
+    function touchProjectLedger(projectId) {
+      const entry = ensureProjectLedger(projectId);
+      entry.updatedAt = nowStamp();
+      state.updatedAt = entry.updatedAt;
+      return entry;
+    }
+    function saveProjectLedger(projectId, options = {}) {
+      touchProjectLedger(projectId);
+      saveStore(null, { keepStamp: true, silent: !!options.silent });
+    }
+    function projectMatchTokens(project) {
+      const tokens = [];
+      const push = (v) => {
+        const s = String(v || "").trim();
+        if (!s) return;
+        if (!tokens.includes(s)) tokens.push(s);
+      };
+      push(project.name);
+      push(project.workTitle);
+      push(project.detail);
+      const parsed = parseWorkLabel(project.name, project);
+      push(parsed.workTitle);
+      push(parsed.detail);
+      const full = renderWorkPlain(project.name, project);
+      push(full);
+      const paren = String(project.name || "").match(/^(.+?)[（(](.+?)[）)]$/);
+      if (paren) {
+        push(paren[1]);
+        push(paren[2]);
+      }
+      // Prefer longer tokens first for matching.
+      return tokens.sort((a, b) => b.length - a.length);
+    }
+    function textMatchesProject(text, project) {
+      const hay = String(text || "");
+      if (!hay) return false;
+      for (const token of projectMatchTokens(project)) {
+        let from = 0;
+        while (from <= hay.length) {
+          const idx = hay.indexOf(token, from);
+          if (idx < 0) break;
+          const after = hay.slice(idx + token.length);
+          // Avoid "龙湾师资培训" / "龙湾师资培训 27年…" matching the spring-plan project.
+          if (/^\s*[0-9]/.test(after) || /^[0-9A-Za-z\u4e00-\u9fff]/.test(after)) {
+            from = idx + 1;
+            continue;
+          }
+          return true;
+        }
+      }
+      return false;
+    }
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+    function parseDayHeading(line, ym) {
+      const m = String(line || "").match(/^###\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+      if (!m) return null;
+      const [y, mo] = ym.split("-").map(Number);
+      const month = Number(m[1]);
+      const day = Number(m[2]);
+      if (month !== mo) return `${y}-${pad2(month)}-${pad2(day)}`;
+      return `${y}-${pad2(mo)}-${pad2(day)}`;
+    }
+    function extractAutoWorkSnippets(md, ym, project) {
+      const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let section = "";
+      let currentDate = null;
+      let inProgressTable = false;
+      for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const line = raw.trim();
+        if (/^##\s+/.test(line)) {
+          section = line.replace(/^##\s+/, "");
+          currentDate = null;
+          inProgressTable = section.includes("主要工作");
+          continue;
+        }
+        if (/^###\s+/.test(line)) {
+          const dayIso = parseDayHeading(line, ym);
+          currentDate = dayIso;
+          continue;
+        }
+        if (inProgressTable && /^\|/.test(line) && !/^\|?\s*-+/.test(line)) {
+          const cells = line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+          if (cells.length >= 2 && cells[0] !== "项目" && textMatchesProject(cells[0], project)) {
+            const text = `【主要工作与进度】${cells[0]} · 起止 ${cells[1] || "—"} · 进度 ${cells[2] || "—"} · 状态 ${cells[3] || "—"}${cells[4] ? ` · ${cells[4]}` : ""}`;
+            out.push({
+              date: `${ym}-01`,
+              text,
+              sourceKey: `${ym}|table|${simpleHash(cells[0] + "|" + (cells[4] || ""))}`
+            });
+          }
+          continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+          // Prefer dated completed items and thematic ongoing notes; skip noisy month overview bullets.
+          if (section.includes("本月概览")) continue;
+          const bullet = line.replace(/^[-*]\s+/, "").trim();
+          if (!bullet || !textMatchesProject(bullet, project)) continue;
+          const date = currentDate || `${ym}-01`;
+          const kind = section.includes("已完成") ? "done" : (section.includes("进行中") ? "ongoing" : "note");
+          out.push({
+            date,
+            text: bullet,
+            sourceKey: `${ym}|${kind}|${date}|${simpleHash(bullet)}`
+          });
+        }
+      }
+      // Deduplicate by sourceKey.
+      const seen = new Set();
+      return out.filter((item) => {
+        if (seen.has(item.sourceKey)) return false;
+        seen.add(item.sourceKey);
+        return true;
+      });
+    }
+    const monthlyMdCache = new Map();
+    async function fetchMonthlyMd(ym) {
+      if (monthlyMdCache.has(ym)) return monthlyMdCache.get(ym);
+      try {
+        const res = await fetch(`records/${ym}.md?t=${Date.now()}`, { cache: "no-store" });
+        if (res.status === 404) {
+          monthlyMdCache.set(ym, null);
+          return null;
+        }
+        if (!res.ok) throw new Error("http " + res.status);
+        const md = await res.text();
+        monthlyMdCache.set(ym, md);
+        return md;
+      } catch {
+        monthlyMdCache.set(ym, null);
+        return null;
+      }
+    }
+    function monthsForProject(project) {
+      const months = [];
+      const start = (project.start || "").slice(0, 7);
+      const end = (project.archivedAt || project.end || shanghaiTodayIso()).slice(0, 7);
+      let cur = start && /^\d{4}-\d{2}$/.test(start) ? start : "2026-11";
+      const stop = end && /^\d{4}-\d{2}$/.test(end) ? end : shanghaiTodayIso().slice(0, 7);
+      for (let i = 0; i < 24; i++) {
+        months.push(cur);
+        if (cur >= stop) break;
+        cur = shiftRecordMonth(cur, 1);
+      }
+      // Always try current month too.
+      const nowYm = shanghaiTodayIso().slice(0, 7);
+      if (!months.includes(nowYm)) months.push(nowYm);
+      return months;
+    }
+    async function syncAutoWorkRecords(project) {
+      if (!project?.id) return false;
+      const entry = ensureProjectLedger(project.id);
+      const existing = entry.workRecords || [];
+      const bySource = new Map(existing.filter((r) => r.sourceKey).map((r) => [r.sourceKey, r]));
+      let changed = false;
+      const stamp = nowStamp();
+      for (const ym of monthsForProject(project)) {
+        const md = await fetchMonthlyMd(ym);
+        if (!md) continue;
+        const snippets = extractAutoWorkSnippets(md, ym, project);
+        for (const snip of snippets) {
+          const prev = bySource.get(snip.sourceKey);
+          if (!prev) {
+            const item = {
+              id: newId("lr"),
+              date: snip.date,
+              text: snip.text,
+              autoText: snip.text,
+              source: "auto",
+              sourceKey: snip.sourceKey,
+              manualEdited: false,
+              autoSyncedAt: stamp,
+              createdAt: stamp,
+              updatedAt: stamp
+            };
+            existing.push(item);
+            bySource.set(snip.sourceKey, item);
+            changed = true;
+            continue;
+          }
+          prev.autoText = snip.text;
+          prev.autoSyncedAt = stamp;
+          prev.date = snip.date || prev.date;
+          if (!prev.manualEdited) {
+            if (prev.text !== snip.text) {
+              prev.text = snip.text;
+              prev.updatedAt = stamp;
+              changed = true;
+            }
+          } else if (prev.autoText !== snip.text) {
+            // Keep user text; only refresh autoText snapshot for later reference.
+            changed = true;
+          }
+        }
+      }
+      if (changed) {
+        entry.workRecords = existing;
+        entry.updatedAt = stamp;
+        state.updatedAt = stamp;
+        saveStore(null, { keepStamp: true });
+      }
+      return changed;
+    }
+    function sortedWorkRecords(projectId) {
+      const entry = ensureProjectLedger(projectId);
+      return (entry.workRecords || []).slice().sort((a, b) => {
+        const da = a.date || "";
+        const db = b.date || "";
+        if (da !== db) return da < db ? -1 : 1;
+        return String(a.createdAt || "").localeCompare(String(b.createdAt || ""));
+      });
+    }
+    function formatWorkDateLabel(date) {
+      if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return "未标日期";
+      if (date.endsWith("-01") && date.slice(8) === "01") {
+        // month-level summaries often pinned to day 01; still show concrete date.
+      }
+      const [y, m, d] = date.split("-").map(Number);
+      return `${y}年${m}月${d}日`;
+    }
+    function publicFileUrl(path) {
+      return `https://raw.githubusercontent.com/${GH_REPO}/${GH_BRANCH}/${String(path || "").replace(/^\/+/, "")}`;
+    }
+    function formatFileSize(n) {
+      const num = Number(n) || 0;
+      if (num < 1024) return `${num} B`;
+      if (num < 1024 * 1024) return `${(num / 1024).toFixed(1)} KB`;
+      return `${(num / (1024 * 1024)).toFixed(1)} MB`;
+    }
+    function safeUploadFileName(name) {
+      const base = String(name || "file").replace(/[\\\/:*?"<>|]+/g, "_").trim() || "file";
+      return base.slice(0, 120);
+    }
+    function renderWorkRecordsSection(project) {
+      const rows = sortedWorkRecords(project.id);
+      const byDate = new Map();
+      for (const r of rows) {
+        const key = r.date || "undated";
+        if (!byDate.has(key)) byDate.set(key, []);
+        byDate.get(key).push(r);
+      }
+      const days = [...byDate.keys()].sort();
+      const body = days.length ? days.map((date) => {
+        const items = byDate.get(date).map((r) => {
+          const badge = r.manualEdited
+            ? `<span class="ledger-badge manual">已手改 · 不受月度文档覆盖</span>`
+            : (r.source === "manual"
+              ? `<span class="ledger-badge">手动添加</span>`
+              : `<span class="ledger-badge">自动摘录</span>`);
+          return `
+            <div class="ledger-work-item" data-work-record-id="${r.id}">
+              <p class="ledger-work-text">${escapeHtml(r.text || "")}</p>
+              <div class="ledger-work-meta">
+                ${badge}
+                <button class="btn tiny" type="button" data-edit-work-record="${project.id}" data-record-id="${r.id}">编辑</button>
+                <button class="btn tiny danger" type="button" data-del-work-record="${project.id}" data-record-id="${r.id}">删除</button>
+              </div>
+              <div class="ledger-inline-form" data-work-edit-form="${r.id}" hidden>
+                <textarea data-work-edit-text="${r.id}">${escapeHtml(r.text || "")}</textarea>
+                <div class="ledger-section-actions">
+                  <button class="btn tiny primary" type="button" data-save-work-record="${project.id}" data-record-id="${r.id}">保存修改</button>
+                  <button class="btn tiny ghost" type="button" data-cancel-work-edit="${r.id}">取消</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return `<div class="ledger-work-day"><h5>${escapeHtml(formatWorkDateLabel(date === "undated" ? "" : date))}</h5>${items}</div>`;
+      }).join("") : `<p class="ledger-placeholder" style="border-style:solid;">暂无相关工作记录。可点「从月度记录刷新」，或手动添加一条。</p>`;
+      return `
+        <div class="ledger-section-actions">
+          <button class="btn tiny" type="button" data-refresh-work-records="${project.id}">从月度记录刷新</button>
+          <button class="btn tiny primary" type="button" data-toggle-add-work="${project.id}">添加记录</button>
+          <span class="ledger-item-meta" id="workRecordsStatus-${project.id}"></span>
+        </div>
+        <div class="ledger-inline-form" id="addWorkForm-${project.id}" hidden>
+          <div class="fields">
+            <div class="field">
+              <label>日期</label>
+              <input type="date" id="addWorkDate-${project.id}" value="${escapeHtml(todayIso())}" />
+            </div>
+            <div class="field span-2">
+              <label>内容</label>
+              <textarea id="addWorkText-${project.id}" placeholder="补充一条与本项目相关的工作记录"></textarea>
+            </div>
+          </div>
+          <div class="ledger-section-actions">
+            <button class="btn tiny primary" type="button" data-add-work-record="${project.id}">保存</button>
+            <button class="btn tiny ghost" type="button" data-toggle-add-work="${project.id}">取消</button>
+          </div>
+        </div>
+        <div class="ledger-work-list">${body}</div>
+      `;
+    }
+    function renderFilesSection(project) {
+      const entry = ensureProjectLedger(project.id);
+      const files = (entry.files || []).slice().sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+      const links = (entry.links || []).slice().sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+      const fileRows = files.length ? files.map((f) => `
+        <div class="ledger-file-item" data-ledger-file-id="${f.id}">
+          <div>
+            <h5>${escapeHtml(f.name || "未命名文件")}</h5>
+            <p><a href="${escapeHtml(publicFileUrl(f.path))}" target="_blank" rel="noopener">打开文件</a> · ${escapeHtml(formatFileSize(f.size))}</p>
+            ${f.note ? `<p>${escapeHtml(f.note)}</p>` : `<p>暂无备注</p>`}
+          </div>
+          <div class="ledger-section-actions" style="margin:0;justify-content:flex-end;">
+            <button class="btn tiny" type="button" data-rename-ledger-file="${project.id}" data-file-id="${f.id}">重命名</button>
+            <button class="btn tiny" type="button" data-note-ledger-file="${project.id}" data-file-id="${f.id}">备注</button>
+            <button class="btn tiny" type="button" data-replace-ledger-file="${project.id}" data-file-id="${f.id}">替换</button>
+            <button class="btn tiny danger" type="button" data-del-ledger-file="${project.id}" data-file-id="${f.id}">删除</button>
+          </div>
+        </div>
+      `).join("") : `<p class="ledger-placeholder" style="border-style:solid;">还没有上传文件。</p>`;
+      const linkRows = links.length ? links.map((l) => `
+        <div class="ledger-link-item" data-ledger-link-id="${l.id}">
+          <div>
+            <h5>${escapeHtml(l.title || "未命名链接")}</h5>
+            <p><a href="${escapeHtml(l.url || "#")}" target="_blank" rel="noopener">${escapeHtml(l.url || "")}</a></p>
+            ${l.note ? `<p>${escapeHtml(l.note)}</p>` : ""}
+          </div>
+          <div class="ledger-section-actions" style="margin:0;justify-content:flex-end;">
+            <button class="btn tiny" type="button" data-edit-ledger-link="${project.id}" data-link-id="${l.id}">编辑</button>
+            <button class="btn tiny danger" type="button" data-del-ledger-link="${project.id}" data-link-id="${l.id}">删除</button>
+          </div>
+        </div>
+      `).join("") : `<p class="ledger-placeholder" style="border-style:solid;">还没有外部链接。</p>`;
+      return `
+        <p class="ledger-warn">仓库为公开仓库：上传的文件可通过链接被他人访问。合同、报销凭证等敏感材料请只记录名称/存放位置，不要上传原文。</p>
+        <div class="ledger-section-actions">
+          <button class="btn tiny primary" type="button" data-upload-ledger-file="${project.id}">上传文件</button>
+          <button class="btn tiny" type="button" data-toggle-add-link="${project.id}">添加外部链接</button>
+          <input type="file" id="ledgerFileInput-${project.id}" hidden />
+          <input type="file" id="ledgerFileReplaceInput-${project.id}" hidden />
+          <span class="ledger-item-meta" id="ledgerFileStatus-${project.id}"></span>
+        </div>
+        <div class="ledger-inline-form" id="addLinkForm-${project.id}" hidden>
+          <div class="fields">
+            <div class="field">
+              <label>标题</label>
+              <input id="addLinkTitle-${project.id}" placeholder="例如：课程方案云文档" />
+            </div>
+            <div class="field span-2">
+              <label>链接</label>
+              <input id="addLinkUrl-${project.id}" placeholder="https://" />
+            </div>
+            <div class="field span-2">
+              <label>备注（可选）</label>
+              <input id="addLinkNote-${project.id}" placeholder="可选说明" />
+            </div>
+          </div>
+          <div class="ledger-section-actions">
+            <button class="btn tiny primary" type="button" data-add-ledger-link="${project.id}">保存链接</button>
+            <button class="btn tiny ghost" type="button" data-toggle-add-link="${project.id}">取消</button>
+          </div>
+        </div>
+        <h4 style="margin:14px 0 8px;font-size:13px;">已上传文件</h4>
+        <div class="ledger-file-list">${fileRows}</div>
+        <h4 style="margin:14px 0 8px;font-size:13px;">外部链接</h4>
+        <div class="ledger-link-list">${linkRows}</div>
+      `;
+    }
+    function renderNotesSection(project) {
+      const entry = ensureProjectLedger(project.id);
+      const updated = entry.notesUpdatedAt ? `最近保存 ${escapeHtml(formatArchiveStamp(entry.notesUpdatedAt))}` : "尚未保存过备注";
+      return `
+        <div class="ledger-notes-box">
+          <textarea id="ledgerNotes-${project.id}" placeholder="项目总结、经验教训、后续提醒…">${escapeHtml(entry.notes || "")}</textarea>
+        </div>
+        <div class="ledger-section-actions" style="margin-top:10px;">
+          <button class="btn tiny primary" type="button" data-save-ledger-notes="${project.id}">保存备注</button>
+          <span class="ledger-item-meta" id="ledgerNotesStatus-${project.id}">${updated}</span>
+        </div>
+      `;
+    }
     function renderLedgerDetail() {
       const detail = $("ledgerDetail");
       if (!detail) return;
@@ -2862,6 +3579,7 @@
         detail.innerHTML = `<div class="ledger-detail-empty">${archived.length ? "从左侧选择一个已归档项目查看详情" : "归档项目会出现在左侧列表，选中后可查看基本信息。"}</div>`;
         return;
       }
+      ensureProjectLedger(project.id);
       const subs = projectSubtasks(project);
       const stats = countSubtaskTree(subs);
       const subtaskText = stats.total
@@ -2923,19 +3641,43 @@
             ${blockersHtml}
           </div>
         </section>
-        <section class="ledger-section">
+        <section class="ledger-section" id="ledgerWorkSection">
           <h4>工作记录</h4>
-          <p class="ledger-placeholder"><strong>第二步完善</strong>：将从月度工作记录中摘录与本项目相关的内容，并支持后续编辑。</p>
+          ${renderWorkRecordsSection(project)}
         </section>
-        <section class="ledger-section">
+        <section class="ledger-section" id="ledgerFilesSection">
           <h4>文件与材料</h4>
-          <p class="ledger-placeholder"><strong>第二步完善</strong>：支持上传并管理项目相关文件（仓库为公开仓库，后续会注意存放路径与可见性）。</p>
+          ${renderFilesSection(project)}
         </section>
-        <section class="ledger-section">
+        <section class="ledger-section" id="ledgerNotesSection">
           <h4>台账备注</h4>
-          <p class="ledger-placeholder"><strong>第二步完善</strong>：自由文本备注，保存在台账数据中。</p>
+          ${renderNotesSection(project)}
         </section>
       `;
+      // Auto-pull monthly excerpts once per project selection (non-blocking).
+      queueAutoWorkSync(project);
+    }
+    let autoWorkSyncToken = 0;
+    const autoWorkSynced = new Set();
+    function queueAutoWorkSync(project) {
+      if (!project?.id) return;
+      if (autoWorkSynced.has(project.id)) return;
+      const token = ++autoWorkSyncToken;
+      const status = $(`workRecordsStatus-${project.id}`);
+      if (status) status.textContent = "正在从月度记录摘录…";
+      syncAutoWorkRecords(project).then((changed) => {
+        if (token !== autoWorkSyncToken) return;
+        autoWorkSynced.add(project.id);
+        if (selectedLedgerProjectId === project.id && activeBoard === "ledger" && currentView !== "memo") {
+          renderLedgerDetail();
+          const el = $(`workRecordsStatus-${project.id}`);
+          if (el) el.textContent = changed ? "已根据月度记录更新摘录" : "月度摘录已是最新";
+        }
+      }).catch(() => {
+        if (token !== autoWorkSyncToken) return;
+        const el = $(`workRecordsStatus-${project.id}`);
+        if (el) el.textContent = "月度摘录加载失败，可稍后重试";
+      });
     }
     function renderLedger() {
       renderLedgerList();
@@ -3869,7 +4611,6 @@
       }
       saveStore(touched, { keepStamp: true });
       renderAll();
-      if (activeBoard === "ledger" && currentView !== "memo") renderRecords();
     }
 
     function updateProjectById(id, updater) {
@@ -4413,6 +5154,8 @@
       if (id) toggleProjectFold(id);
     });
 
+    $("openRecordsBtn")?.addEventListener("click", () => openRecordsDialog());
+    $("closeRecordsDialog")?.addEventListener("click", () => closeRecordsDialog());
     $("prevRecordMonth").onclick = () => {
       recordsMonth = shiftRecordMonth(recordsMonth, -1);
       renderRecords();
@@ -4481,6 +5224,363 @@
       if (next === ledgerTagFilter) return;
       ledgerTagFilter = next;
       renderLedger();
+    });
+
+    let pendingReplaceFile = null; // { projectId, fileId }
+    const GH_FILE_MAX_BYTES = 20 * 1024 * 1024; // Contents API practical limit with base64 overhead
+    function setLedgerFileStatus(projectId, text) {
+      const el = $(`ledgerFileStatus-${projectId}`);
+      if (el) el.textContent = text || "";
+    }
+    async function uploadLedgerBinary({ projectId, file, replaceFileId }) {
+      if (!file) return;
+      if (!getToken()) {
+        setLedgerFileStatus(projectId, "请先在「云端设置」填写 GitHub 令牌后再上传。");
+        openSyncSettings();
+        return;
+      }
+      if (file.size > GH_FILE_MAX_BYTES) {
+        setLedgerFileStatus(projectId, `文件过大（${formatFileSize(file.size)}）。GitHub Contents API 建议不超过约 20MB，请压缩后再传，或只记录文件名/存放位置。`);
+        return;
+      }
+      setLedgerFileStatus(projectId, "正在上传…");
+      try {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const contentBase64 = bytesToBase64(buf);
+        const entry = ensureProjectLedger(projectId);
+        const stamp = nowStamp();
+        let target = replaceFileId ? (entry.files || []).find((f) => f.id === replaceFileId) : null;
+        const displayName = safeUploadFileName(target?.name || file.name);
+        const unique = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}-${safeUploadFileName(file.name)}`;
+        const path = target?.path || `docs/workbench/files/${projectId}/${unique}`;
+        const saved = await putRepoFile({
+          path,
+          contentBase64,
+          message: `workbench file ${replaceFileId ? "replace" : "upload"} ${displayName}`,
+          sha: target?.sha || undefined
+        });
+        const sha = saved.content?.sha || saved.sha || "";
+        if (target) {
+          target.name = displayName;
+          target.path = path;
+          target.sha = sha;
+          target.size = file.size;
+          target.updatedAt = stamp;
+        } else {
+          entry.files.push({
+            id: newId("lf"),
+            name: displayName,
+            path,
+            sha,
+            size: file.size,
+            note: "",
+            createdAt: stamp,
+            updatedAt: stamp
+          });
+        }
+        entry.updatedAt = stamp;
+        state.updatedAt = stamp;
+        saveStore(null, { keepStamp: true });
+        setLedgerFileStatus(projectId, "上传成功（公开可访问，请注意敏感信息）");
+        renderLedgerDetail();
+      } catch (err) {
+        if (err?.code === "needtoken") {
+          setLedgerFileStatus(projectId, "请先在「云端设置」填写 GitHub 令牌后再上传。");
+          openSyncSettings();
+        } else if (err?.code === "auth") {
+          setLedgerFileStatus(projectId, "令牌无效或权限不足，请重新设置。");
+          setSyncStatus("auth");
+        } else if (err?.status === 413 || /too large|size limit/i.test(String(err?.message || ""))) {
+          setLedgerFileStatus(projectId, "GitHub 拒绝了该文件（可能超过 Contents API 体积限制）。请缩小文件或只记录存放位置。");
+        } else {
+          setLedgerFileStatus(projectId, `上传失败：${err?.message || "未知错误"}`);
+        }
+      }
+    }
+
+    document.body.addEventListener("click", (e) => {
+      const refreshWork = e.target.closest("[data-refresh-work-records]");
+      const toggleAddWork = e.target.closest("[data-toggle-add-work]");
+      const addWork = e.target.closest("[data-add-work-record]");
+      const editWork = e.target.closest("[data-edit-work-record]");
+      const saveWork = e.target.closest("[data-save-work-record]");
+      const cancelWork = e.target.closest("[data-cancel-work-edit]");
+      const delWork = e.target.closest("[data-del-work-record]");
+      const saveNotes = e.target.closest("[data-save-ledger-notes]");
+      const uploadFile = e.target.closest("[data-upload-ledger-file]");
+      const renameFile = e.target.closest("[data-rename-ledger-file]");
+      const noteFile = e.target.closest("[data-note-ledger-file]");
+      const replaceFile = e.target.closest("[data-replace-ledger-file]");
+      const delFile = e.target.closest("[data-del-ledger-file]");
+      const toggleAddLink = e.target.closest("[data-toggle-add-link]");
+      const addLink = e.target.closest("[data-add-ledger-link]");
+      const editLink = e.target.closest("[data-edit-ledger-link]");
+      const delLink = e.target.closest("[data-del-ledger-link]");
+
+      if (refreshWork) {
+        const projectId = refreshWork.getAttribute("data-refresh-work-records");
+        const project = state.projects.find((p) => p.id === projectId);
+        if (!project) return;
+        autoWorkSynced.delete(projectId);
+        monthlyMdCache.clear();
+        const status = $(`workRecordsStatus-${projectId}`);
+        if (status) status.textContent = "正在刷新月度摘录…";
+        syncAutoWorkRecords(project).then(() => {
+          autoWorkSynced.add(projectId);
+          if (selectedLedgerProjectId === projectId) renderLedgerDetail();
+          const el = $(`workRecordsStatus-${projectId}`);
+          if (el) el.textContent = "已刷新月度摘录（手改条目未覆盖）";
+        }).catch(() => {
+          const el = $(`workRecordsStatus-${projectId}`);
+          if (el) el.textContent = "刷新失败";
+        });
+        return;
+      }
+      if (toggleAddWork) {
+        const projectId = toggleAddWork.getAttribute("data-toggle-add-work");
+        const form = $(`addWorkForm-${projectId}`);
+        if (form) form.hidden = !form.hidden;
+        return;
+      }
+      if (addWork) {
+        const projectId = addWork.getAttribute("data-add-work-record");
+        const date = ($(`addWorkDate-${projectId}`)?.value || "").trim();
+        const text = ($(`addWorkText-${projectId}`)?.value || "").trim();
+        if (!date || !text) {
+          const el = $(`workRecordsStatus-${projectId}`);
+          if (el) el.textContent = "请填写日期和内容";
+          return;
+        }
+        const stamp = nowStamp();
+        const entry = ensureProjectLedger(projectId);
+        entry.workRecords.push({
+          id: newId("lr"),
+          date,
+          text,
+          source: "manual",
+          manualEdited: true,
+          editedAt: stamp,
+          createdAt: stamp,
+          updatedAt: stamp
+        });
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (editWork) {
+        const id = editWork.getAttribute("data-record-id");
+        const form = document.querySelector(`[data-work-edit-form="${id}"]`);
+        const text = form?.previousElementSibling?.previousElementSibling;
+        if (form) form.hidden = false;
+        if (text && text.classList?.contains("ledger-work-text")) text.hidden = true;
+        return;
+      }
+      if (cancelWork) {
+        const id = cancelWork.getAttribute("data-cancel-work-edit");
+        const form = document.querySelector(`[data-work-edit-form="${id}"]`);
+        const item = form?.closest(".ledger-work-item");
+        if (form) form.hidden = true;
+        const text = item?.querySelector(".ledger-work-text");
+        if (text) text.hidden = false;
+        return;
+      }
+      if (saveWork) {
+        const projectId = saveWork.getAttribute("data-save-work-record");
+        const recordId = saveWork.getAttribute("data-record-id");
+        const text = (document.querySelector(`[data-work-edit-text="${recordId}"]`)?.value || "").trim();
+        if (!text) return;
+        const stamp = nowStamp();
+        const entry = ensureProjectLedger(projectId);
+        entry.workRecords = (entry.workRecords || []).map((r) => {
+          if (r.id !== recordId) return r;
+          return {
+            ...r,
+            text,
+            manualEdited: true,
+            editedAt: stamp,
+            updatedAt: stamp
+          };
+        });
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (delWork) {
+        const projectId = delWork.getAttribute("data-del-work-record");
+        const recordId = delWork.getAttribute("data-record-id");
+        if (!confirm("确定删除这条工作记录？")) return;
+        const entry = ensureProjectLedger(projectId);
+        entry.workRecords = (entry.workRecords || []).filter((r) => r.id !== recordId);
+        if (!state.deletedIds.includes(recordId)) state.deletedIds.push(recordId);
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (saveNotes) {
+        const projectId = saveNotes.getAttribute("data-save-ledger-notes");
+        const notes = $(`ledgerNotes-${projectId}`)?.value || "";
+        const entry = ensureProjectLedger(projectId);
+        const stamp = nowStamp();
+        entry.notes = notes;
+        entry.notesUpdatedAt = stamp;
+        saveProjectLedger(projectId);
+        const el = $(`ledgerNotesStatus-${projectId}`);
+        if (el) el.textContent = `已保存 ${formatArchiveStamp(stamp)}`;
+        return;
+      }
+      if (uploadFile) {
+        const projectId = uploadFile.getAttribute("data-upload-ledger-file");
+        pendingReplaceFile = null;
+        $(`ledgerFileInput-${projectId}`)?.click();
+        return;
+      }
+      if (replaceFile) {
+        const projectId = replaceFile.getAttribute("data-replace-ledger-file");
+        const fileId = replaceFile.getAttribute("data-file-id");
+        pendingReplaceFile = { projectId, fileId };
+        $(`ledgerFileReplaceInput-${projectId}`)?.click();
+        return;
+      }
+      if (renameFile) {
+        const projectId = renameFile.getAttribute("data-rename-ledger-file");
+        const fileId = renameFile.getAttribute("data-file-id");
+        const entry = ensureProjectLedger(projectId);
+        const file = (entry.files || []).find((f) => f.id === fileId);
+        if (!file) return;
+        const next = prompt("重命名文件（仅改显示名称，不改仓库路径）", file.name || "");
+        if (next == null) return;
+        const name = safeUploadFileName(next.trim());
+        if (!name) return;
+        file.name = name;
+        file.updatedAt = nowStamp();
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (noteFile) {
+        const projectId = noteFile.getAttribute("data-note-ledger-file");
+        const fileId = noteFile.getAttribute("data-file-id");
+        const entry = ensureProjectLedger(projectId);
+        const file = (entry.files || []).find((f) => f.id === fileId);
+        if (!file) return;
+        const next = prompt("文件备注", file.note || "");
+        if (next == null) return;
+        file.note = next.trim();
+        file.updatedAt = nowStamp();
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (delFile) {
+        const projectId = delFile.getAttribute("data-del-ledger-file");
+        const fileId = delFile.getAttribute("data-file-id");
+        const entry = ensureProjectLedger(projectId);
+        const file = (entry.files || []).find((f) => f.id === fileId);
+        if (!file) return;
+        if (!confirm(`确定删除文件「${file.name || ""}」？会同时尝试从仓库删除。`)) return;
+        (async () => {
+          try {
+            if (file.path && file.sha && getToken()) {
+              setLedgerFileStatus(projectId, "正在从仓库删除…");
+              await deleteRepoFile({ path: file.path, sha: file.sha, message: `workbench delete file ${file.name || fileId}` });
+            }
+          } catch (err) {
+            setLedgerFileStatus(projectId, `仓库删除失败（已先从台账移除元数据）：${err?.message || "未知错误"}`);
+          }
+          entry.files = (entry.files || []).filter((f) => f.id !== fileId);
+          if (!state.deletedIds.includes(fileId)) state.deletedIds.push(fileId);
+          saveProjectLedger(projectId);
+          renderLedgerDetail();
+        })();
+        return;
+      }
+      if (toggleAddLink) {
+        const projectId = toggleAddLink.getAttribute("data-toggle-add-link");
+        const form = $(`addLinkForm-${projectId}`);
+        if (form) form.hidden = !form.hidden;
+        return;
+      }
+      if (addLink) {
+        const projectId = addLink.getAttribute("data-add-ledger-link");
+        const title = ($(`addLinkTitle-${projectId}`)?.value || "").trim();
+        const url = ($(`addLinkUrl-${projectId}`)?.value || "").trim();
+        const note = ($(`addLinkNote-${projectId}`)?.value || "").trim();
+        if (!title || !url) {
+          setLedgerFileStatus(projectId, "请填写链接标题和 URL");
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          setLedgerFileStatus(projectId, "链接请以 http:// 或 https:// 开头");
+          return;
+        }
+        const stamp = nowStamp();
+        const entry = ensureProjectLedger(projectId);
+        entry.links.push({
+          id: newId("ll"),
+          title,
+          url,
+          note,
+          createdAt: stamp,
+          updatedAt: stamp
+        });
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (editLink) {
+        const projectId = editLink.getAttribute("data-edit-ledger-link");
+        const linkId = editLink.getAttribute("data-link-id");
+        const entry = ensureProjectLedger(projectId);
+        const link = (entry.links || []).find((l) => l.id === linkId);
+        if (!link) return;
+        const title = prompt("链接标题", link.title || "");
+        if (title == null) return;
+        const url = prompt("链接 URL", link.url || "");
+        if (url == null) return;
+        const note = prompt("备注（可空）", link.note || "");
+        if (note == null) return;
+        if (!title.trim() || !/^https?:\/\//i.test(url.trim())) {
+          alert("标题不能为空，且 URL 需以 http:// 或 https:// 开头");
+          return;
+        }
+        link.title = title.trim();
+        link.url = url.trim();
+        link.note = note.trim();
+        link.updatedAt = nowStamp();
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+        return;
+      }
+      if (delLink) {
+        const projectId = delLink.getAttribute("data-del-ledger-link");
+        const linkId = delLink.getAttribute("data-link-id");
+        if (!confirm("确定删除这条外部链接？")) return;
+        const entry = ensureProjectLedger(projectId);
+        entry.links = (entry.links || []).filter((l) => l.id !== linkId);
+        if (!state.deletedIds.includes(linkId)) state.deletedIds.push(linkId);
+        saveProjectLedger(projectId);
+        renderLedgerDetail();
+      }
+    });
+
+    document.body.addEventListener("change", (e) => {
+      const uploadInput = e.target.closest("input[id^='ledgerFileInput-']");
+      const replaceInput = e.target.closest("input[id^='ledgerFileReplaceInput-']");
+      if (uploadInput) {
+        const projectId = uploadInput.id.replace("ledgerFileInput-", "");
+        const file = uploadInput.files?.[0];
+        uploadInput.value = "";
+        uploadLedgerBinary({ projectId, file });
+        return;
+      }
+      if (replaceInput) {
+        const projectId = replaceInput.id.replace("ledgerFileReplaceInput-", "");
+        const file = replaceInput.files?.[0];
+        replaceInput.value = "";
+        const replaceFileId = pendingReplaceFile?.projectId === projectId ? pendingReplaceFile.fileId : null;
+        pendingReplaceFile = null;
+        uploadLedgerBinary({ projectId, file, replaceFileId });
+      }
     });
 
     $("memoClip").onclick = () => toggleMemoView();
@@ -4553,7 +5653,6 @@
       setView(resolved.view, { skipRender: true });
     }
     renderAll();
-    if (currentView !== "memo" && activeBoard === "ledger") renderRecords();
     refreshFromCloud();
   </script>
 </body>
