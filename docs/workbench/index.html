@@ -730,7 +730,11 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .wiki-detail-copy {
+      min-width: 0;
+      flex: 1 1 auto;
     }
     .wiki-detail-head h3 {
       margin: 0;
@@ -743,9 +747,10 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
+      flex: 0 0 auto;
     }
     .wiki-detail-meta {
-      margin: 0 0 14px;
+      margin: 6px 0 0;
       font-size: 12px;
       color: var(--ink-3);
     }
@@ -1544,6 +1549,30 @@
       #wikiCard > .section-head .wiki-head-actions {
         justify-content: flex-start;
         width: 100%;
+      }
+      /* Wiki reading head: stack title/meta above edit/delete. */
+      .wiki-detail-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .wiki-detail-head > .wiki-detail-copy {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      .wiki-detail-head h3,
+      .wiki-detail-head .wiki-detail-meta {
+        word-break: keep-all;
+        line-break: strict;
+        overflow-wrap: break-word;
+      }
+      .wiki-detail-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
+      .wiki-page-item-title {
+        word-break: keep-all;
+        line-break: strict;
       }
     }
   </style>
@@ -4729,15 +4758,15 @@
       detail.innerHTML = `
         <button class="btn tiny wiki-mobile-back" type="button" data-wiki-back-list>← 返回目录</button>
         <div class="wiki-detail-head">
-          <div>
+          <div class="wiki-detail-copy">
             <h3>${escapeHtml(page.title || "无标题指南")}</h3>
+            <p class="wiki-detail-meta">分类 ${escapeHtml(wikiCategoryName(page.categoryId))} · 更新于 ${escapeHtml(formatArchiveStamp(page.updatedAt || page.createdAt) || "—")}${page.source ? ` · 来源 ${escapeHtml(page.source === "chat" ? "对话" : page.source === "manual" ? "手动" : page.source)}` : ""}</p>
           </div>
           <div class="wiki-detail-actions">
             <button class="btn tiny" type="button" data-edit-wiki-page="${page.id}">编辑</button>
             <button class="btn tiny danger" type="button" data-del-wiki-page="${page.id}">删除</button>
           </div>
         </div>
-        <p class="wiki-detail-meta">分类 ${escapeHtml(wikiCategoryName(page.categoryId))} · 更新于 ${escapeHtml(formatArchiveStamp(page.updatedAt || page.createdAt) || "—")}${page.source ? ` · 来源 ${escapeHtml(page.source === "chat" ? "对话" : page.source === "manual" ? "手动" : page.source)}` : ""}</p>
         <div class="wiki-body">${bodyHtml || `<div class="list-empty" style="margin:0;">这篇指南还没有正文。</div>`}</div>
       `;
     }
