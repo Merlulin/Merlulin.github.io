@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:57:46+08:00",
+  "updatedAt": "2026-12-09T15:58:00+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1034,12 +1034,12 @@
       "id": "t-mxdyowz3-s9uz73",
       "date": "2026-12-09",
       "text": "[报销] 军休造册",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-09T08:24:03+08:00",
       "workTitle": "报销",
       "detail": "军休造册",
-      "updatedAt": "2026-12-09T08:24:03+08:00"
+      "updatedAt": "2026-12-09T15:58:00+08:00"
     },
     {
       "id": "t-mxdyqrxo-xcj9g4",
