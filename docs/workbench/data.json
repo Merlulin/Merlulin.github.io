@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:58:36+08:00",
+  "updatedAt": "2026-12-09T16:17:28+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1116,6 +1116,16 @@
       "orderAt": "2026-12-09T15:58:36+08:00",
       "workTitle": "项目申报",
       "detail": "AI应用服务商"
+    },
+    {
+      "id": "t-mxfuuvea-h0nuot",
+      "date": "2026-12-09",
+      "text": "[激励方案] 人工智能工作激励方案",
+      "done": false,
+      "order": 1,
+      "orderAt": "2026-12-09T16:17:28+08:00",
+      "workTitle": "激励方案",
+      "detail": "人工智能工作激励方案"
     }
   ],
   "blockers": [
