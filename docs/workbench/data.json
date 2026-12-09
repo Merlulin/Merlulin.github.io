@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T15:58:00+08:00",
+  "updatedAt": "2026-12-09T15:58:01+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1089,23 +1089,23 @@
       "id": "t-mxef2vk8-9xoaog",
       "date": "2026-12-09",
       "text": "[方案] 英语学科",
-      "done": false,
+      "done": true,
       "order": 2,
       "orderAt": "2026-12-09T08:24:08+08:00",
       "workTitle": "方案",
       "detail": "英语学科",
-      "updatedAt": "2026-12-09T08:24:08+08:00"
+      "updatedAt": "2026-12-09T15:58:01+08:00"
     },
     {
       "id": "t-mxef2zu8-3fqzg4",
       "date": "2026-12-09",
       "text": "[方案] 科学学科",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-12-09T08:24:10+08:00",
       "workTitle": "方案",
       "detail": "科学学科",
-      "updatedAt": "2026-12-09T08:24:10+08:00"
+      "updatedAt": "2026-12-09T15:58:01+08:00"
     }
   ],
   "blockers": [
