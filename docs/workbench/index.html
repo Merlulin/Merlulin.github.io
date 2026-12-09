@@ -1525,6 +1525,26 @@
       body.wiki-reading .wiki-detail-pane { display: block; }
       body:not(.wiki-reading) .wiki-detail-pane { display: none; }
       .wiki-mobile-back { display: inline-flex; }
+      /* Wiki card header only: stack title above actions so Chinese titles don't break mid-word. */
+      #wikiCard > .section-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      #wikiCard > .section-head > .wiki-head-copy {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+      #wikiCard > .section-head h2,
+      #wikiCard > .section-head p {
+        word-break: keep-all;
+        line-break: strict;
+        overflow-wrap: break-word;
+      }
+      #wikiCard > .section-head .wiki-head-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -1660,11 +1680,11 @@
     <div id="wikiView" hidden>
       <section class="card" id="wikiCard">
         <div class="section-head">
-          <div>
+          <div class="wiki-head-copy">
             <h2>工作 Wiki 指南</h2>
             <p id="wikiSummary">流程目录、分类检索与页内编辑</p>
           </div>
-          <div class="ledger-detail-actions">
+          <div class="ledger-detail-actions wiki-head-actions">
             <button class="btn tiny" type="button" id="manageWikiCategoriesBtn">管理分类</button>
             <button class="btn primary" type="button" id="addWikiPageBtn">新增指南</button>
           </div>
