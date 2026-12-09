@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T08:24:10+08:00",
+  "updatedAt": "2026-12-09T08:24:39+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1076,12 +1076,12 @@
       "id": "t-mxef1psf-7rv38m",
       "date": "2026-12-09",
       "text": "[方案] 全省应用场景建设示范场景",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-09T08:24:00+08:00",
       "workTitle": "方案",
       "detail": "全省应用场景建设示范场景",
-      "updatedAt": "2026-12-09T08:24:00+08:00"
+      "updatedAt": "2026-12-09T08:24:39+08:00"
     },
     {
       "id": "t-mxef2vk8-9xoaog",
