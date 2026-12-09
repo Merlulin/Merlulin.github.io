@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:21:52+08:00",
+  "updatedAt": "2026-12-09T19:04:18+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1137,6 +1137,16 @@
       "workTitle": "龙湾",
       "detail": "领航学校循校交流方案",
       "updatedAt": "2026-12-09T16:21:52+08:00"
+    },
+    {
+      "id": "t-mxg0teou-au241o",
+      "date": "2026-12-09",
+      "text": "[教学] 高职大数据备课",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-09T19:04:18+08:00",
+      "workTitle": "教学",
+      "detail": "高职大数据备课"
     }
   ],
   "blockers": [
@@ -1201,6 +1211,7 @@
       "title": "AI代码视频创作SKill"
     }
   ],
+  "ledgerTags": [],
   "deletedIds": [
     "t-20261119-chuangbangdai",
     "t-20261122-huang-ppt",
