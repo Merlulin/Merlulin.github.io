@@ -277,6 +277,8 @@
       min-width: 0;
     }
     .ledger-search {
+      flex: 1;
+      min-width: 0;
       width: 100%;
       border: 1px solid var(--line-strong);
       border-radius: 12px;
@@ -392,6 +394,124 @@
     .ledger-placeholder strong {
       color: var(--amber);
       font-weight: 700;
+    }
+    .ledger-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ledger-filter-chip {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .ledger-filter-chip:hover { border-color: #9dbdb4; color: var(--teal-deep); }
+    .ledger-filter-chip.active {
+      background: var(--teal-soft);
+      border-color: #9dbdb4;
+      color: var(--teal-deep);
+    }
+    .ledger-tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .ledger-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      background: #efe8dc;
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .ledger-tag-chip.muted {
+      background: var(--paper-2);
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .ledger-tag-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      padding: 0;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ledger-tag-chip button:hover { color: var(--rose); }
+    .ledger-tag-editor {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ledger-tag-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ledger-tag-pick {
+      border: 1px dashed var(--line-strong);
+      background: #fff;
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ledger-tag-pick:hover {
+      border-style: solid;
+      border-color: #9dbdb4;
+      color: var(--teal-deep);
+      background: var(--teal-soft);
+    }
+    .ledger-tag-pick:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .tag-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: min(50vh, 360px);
+      overflow: auto;
+      margin: 0 0 12px;
+    }
+    .tag-manage-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-2);
+    }
+    .tag-manage-row input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .tag-manage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .wiki-placeholder-card {
       padding: 48px 28px;
@@ -1223,7 +1343,11 @@
         </div>
         <div class="ledger-layout">
           <aside class="ledger-list-pane">
-            <input class="ledger-search" id="ledgerSearch" type="search" placeholder="搜索已归档项目" autocomplete="off" />
+            <div class="ledger-filter-row" id="ledgerTagFilters" aria-label="按标签筛选"></div>
+            <div class="ledger-filter-row">
+              <input class="ledger-search" id="ledgerSearch" type="search" placeholder="搜索已归档项目" autocomplete="off" />
+              <button class="btn tiny" type="button" id="manageLedgerTagsBtn">管理标签</button>
+            </div>
             <div class="ledger-list" id="ledgerList"></div>
           </aside>
           <div class="ledger-detail-pane" id="ledgerDetail">
@@ -1468,6 +1592,22 @@
     </form>
   </dialog>
 
+  <dialog id="ledgerTagsDialog">
+    <div class="modal">
+      <h3>管理台账标签</h3>
+      <p class="hint" style="margin-top:0;">自定义分类标签（如财务类、教学类），可重命名或删除。删除后会从所有归档项目上移除。</p>
+      <div class="tag-manage-list" id="ledgerTagsManageList"></div>
+      <form class="composer" id="ledgerTagCreateForm" style="margin:0;">
+        <input id="ledgerTagCreateName" placeholder="新标签名称，例如：财务类" autocomplete="off" maxlength="24" />
+        <button class="btn tiny primary" type="submit">添加</button>
+      </form>
+      <div class="error" id="ledgerTagsError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="closeLedgerTagsDialog">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="syncDialog">
     <form class="modal" id="syncForm">
       <h3>云端写回设置</h3>
@@ -1523,7 +1663,8 @@
       ],
       deletedIds: [],
       blockers: [],
-      memos: []
+      memos: [],
+      ledgerTags: []
     };
 
     const $ = (id) => document.getElementById(id);
@@ -1684,6 +1825,7 @@
         todos: s.todos,
         blockers: s.blockers || [],
         memos: s.memos || [],
+        ledgerTags: s.ledgerTags || [],
         deletedIds: s.deletedIds || []
       };
     }
@@ -2053,6 +2195,12 @@
           merged.archived = other.archived;
           if (other.archivedAt != null) merged.archivedAt = other.archivedAt;
         }
+        // Keep ledger tag assignments on projects; prefer the winning revision's tags.
+        if (Array.isArray(winner.tags)) {
+          merged.tags = winner.tags.filter((id) => id && !deleted.has(id));
+        } else if (Array.isArray(other.tags)) {
+          merged.tags = other.tags.filter((id) => id && !deleted.has(id));
+        }
         // Merge nested project subtasks by id; preserve done flags on conflict.
         if (Array.isArray(winner.subtasks) || Array.isArray(other.subtasks)) {
           merged.subtasks = mergeList(winner.subtasks || [], other.subtasks || []);
@@ -2109,6 +2257,7 @@
       const second = cloudFirst ? local : cloud;
       const blockers = mergeList(first?.blockers || [], second?.blockers || []);
       const memos = mergeList(first?.memos || [], second?.memos || []);
+      const ledgerTags = mergeList(first?.ledgerTags || [], second?.ledgerTags || []);
       return {
         updatedAt: cloudTime >= localTime ? cloudTime : localTime,
         projects: mergeList(first?.projects, second?.projects).map((p) => syncProjectFromSubtasks(p, { blockers })),
@@ -2116,6 +2265,7 @@
         todos: mergeList(first?.todos, second?.todos),
         blockers,
         memos,
+        ledgerTags,
         deletedIds: [...deleted]
       };
     }
@@ -2146,6 +2296,7 @@
       state.todos = next.todos;
       state.blockers = Array.isArray(next.blockers) ? next.blockers : [];
       state.memos = Array.isArray(next.memos) ? next.memos : [];
+      state.ledgerTags = Array.isArray(next.ledgerTags) ? next.ledgerTags : [];
       state.deletedIds = next.deletedIds;
       saveStore(null, { keepStamp: true, silent: options.silent !== false });
     }
@@ -2197,6 +2348,7 @@
     let currentView = "workbench"; // board id, or "memo"
     let selectedLedgerProjectId = null;
     let ledgerSearchQuery = "";
+    let ledgerTagFilter = "all"; // all | untagged | tag id
     let editingMemoId = null;
 
     const isArchived = (p) => !!p && p.archived === true;
@@ -2371,6 +2523,136 @@
     function archivedProjects() {
       return sortArchivedByTime(state.projects.filter(isArchived));
     }
+    function ensureLedgerTagsArray() {
+      if (!Array.isArray(state.ledgerTags)) state.ledgerTags = [];
+      return state.ledgerTags;
+    }
+    function sortLedgerTags(list) {
+      return (list || []).slice().sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "zh-Hans"));
+    }
+    function projectTagIds(p) {
+      if (!p || !Array.isArray(p.tags)) return [];
+      const known = new Set(ensureLedgerTagsArray().map((t) => t.id));
+      return [...new Set(p.tags.filter((id) => id && known.has(id)))];
+    }
+    function resolveLedgerTags(ids) {
+      const map = new Map(ensureLedgerTagsArray().map((t) => [t.id, t]));
+      return (ids || []).map((id) => map.get(id)).filter(Boolean);
+    }
+    function renderTagChipsHtml(tags, options = {}) {
+      if (!tags || !tags.length) {
+        return options.empty
+          ? `<span class="ledger-tag-chip muted">${escapeHtml(options.empty)}</span>`
+          : "";
+      }
+      return tags.map((t) => {
+        const removeBtn = options.removableProjectId
+          ? `<button type="button" data-remove-project-tag="${escapeHtml(options.removableProjectId)}" data-tag-id="${escapeHtml(t.id)}" aria-label="移除标签 ${escapeHtml(t.name)}">×</button>`
+          : "";
+        return `<span class="ledger-tag-chip">${escapeHtml(t.name || "未命名")}${removeBtn}</span>`;
+      }).join("");
+    }
+    function createLedgerTag(name) {
+      const trimmed = String(name || "").trim();
+      if (!trimmed) return { error: "请填写标签名称。" };
+      if (trimmed.length > 24) return { error: "标签名称请控制在 24 字以内。" };
+      const exists = ensureLedgerTagsArray().some((t) => String(t.name || "").trim() === trimmed);
+      if (exists) return { error: "已有同名标签。" };
+      const stamp = nowStamp();
+      const tag = { id: newId("lt"), name: trimmed, createdAt: stamp, updatedAt: stamp };
+      ensureLedgerTagsArray().push(tag);
+      state.updatedAt = stamp;
+      saveStore(tag, { keepStamp: true });
+      return { tag };
+    }
+    function renameLedgerTag(id, name) {
+      const trimmed = String(name || "").trim();
+      if (!trimmed) return { error: "请填写标签名称。" };
+      if (trimmed.length > 24) return { error: "标签名称请控制在 24 字以内。" };
+      const dup = ensureLedgerTagsArray().some((t) => t.id !== id && String(t.name || "").trim() === trimmed);
+      if (dup) return { error: "已有同名标签。" };
+      let touched = null;
+      state.ledgerTags = ensureLedgerTagsArray().map((t) => {
+        if (t.id !== id) return t;
+        touched = { ...t, name: trimmed, updatedAt: nowStamp() };
+        return touched;
+      });
+      if (!touched) return { error: "找不到该标签。" };
+      state.updatedAt = touched.updatedAt;
+      saveStore(touched, { keepStamp: true });
+      return { tag: touched };
+    }
+    function deleteLedgerTag(id) {
+      const exists = ensureLedgerTagsArray().some((t) => t.id === id);
+      if (!exists) return false;
+      state.ledgerTags = ensureLedgerTagsArray().filter((t) => t.id !== id);
+      if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+      const stamp = nowStamp();
+      state.projects = state.projects.map((p) => {
+        if (!Array.isArray(p.tags) || !p.tags.includes(id)) return p;
+        const tags = p.tags.filter((tid) => tid !== id);
+        return { ...p, tags, updatedAt: stamp };
+      });
+      state.updatedAt = stamp;
+      if (ledgerTagFilter === id) ledgerTagFilter = "all";
+      saveStore(null, { keepStamp: true });
+      return true;
+    }
+    function setProjectTags(projectId, nextTagIds) {
+      const known = new Set(ensureLedgerTagsArray().map((t) => t.id));
+      const tags = [...new Set((nextTagIds || []).filter((id) => id && known.has(id)))];
+      let touched = null;
+      state.projects = state.projects.map((p) => {
+        if (p.id !== projectId) return p;
+        touched = { ...p, tags };
+        return touched;
+      });
+      if (!touched) return null;
+      saveStore(touched);
+      return touched;
+    }
+    function toggleProjectTag(projectId, tagId, enabled) {
+      const p = state.projects.find((x) => x.id === projectId);
+      if (!p) return null;
+      const current = projectTagIds(p);
+      const next = enabled
+        ? (current.includes(tagId) ? current : [...current, tagId])
+        : current.filter((id) => id !== tagId);
+      return setProjectTags(projectId, next);
+    }
+    function renderLedgerTagFilters() {
+      const el = $("ledgerTagFilters");
+      if (!el) return;
+      const tags = sortLedgerTags(ensureLedgerTagsArray());
+      const chips = [
+        { id: "all", label: "全部" },
+        { id: "untagged", label: "未分类" },
+        ...tags.map((t) => ({ id: t.id, label: t.name || "未命名" }))
+      ];
+      el.innerHTML = chips.map((c) => `
+        <button type="button" class="ledger-filter-chip${ledgerTagFilter === c.id ? " active" : ""}" data-ledger-tag-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>
+      `).join("");
+    }
+    function renderLedgerTagsManager() {
+      const list = $("ledgerTagsManageList");
+      if (!list) return;
+      const tags = sortLedgerTags(ensureLedgerTagsArray());
+      list.innerHTML = tags.length ? tags.map((t) => `
+        <div class="tag-manage-row" data-tag-row="${t.id}">
+          <input value="${escapeHtml(t.name || "")}" data-tag-name-input="${t.id}" maxlength="24" aria-label="标签名称" />
+          <div class="tag-manage-actions">
+            <button class="btn tiny" type="button" data-rename-ledger-tag="${t.id}">保存</button>
+            <button class="btn tiny danger" type="button" data-delete-ledger-tag="${t.id}">删除</button>
+          </div>
+        </div>
+      `).join("") : `<div class="list-empty" style="margin:0;">还没有标签，在下方添加第一个。</div>`;
+    }
+    function openLedgerTagsDialog() {
+      if ($("ledgerTagsError")) $("ledgerTagsError").textContent = "";
+      if ($("ledgerTagCreateName")) $("ledgerTagCreateName").value = "";
+      renderLedgerTagsManager();
+      $("ledgerTagsDialog")?.showModal();
+    }
 
     function sortTodosForDay(list) {
       const indexed = list.map((t, i) => ({ t, i }));
@@ -2514,12 +2796,19 @@
 
     function filteredArchivedProjects() {
       const q = ledgerSearchQuery.trim().toLowerCase();
-      const items = archivedProjects();
+      let items = archivedProjects();
+      if (ledgerTagFilter === "untagged") {
+        items = items.filter((p) => projectTagIds(p).length === 0);
+      } else if (ledgerTagFilter !== "all") {
+        items = items.filter((p) => projectTagIds(p).includes(ledgerTagFilter));
+      }
       if (!q) return items;
       return items.filter((p) => {
+        const tagNames = resolveLedgerTags(projectTagIds(p)).map((t) => t.name || "");
         const hay = [
           p.name, p.workTitle, p.detail, p.status,
-          p.start, p.end, formatArchiveStamp(p.archivedAt)
+          p.start, p.end, formatArchiveStamp(p.archivedAt),
+          ...tagNames
         ].filter(Boolean).join(" ").toLowerCase();
         return hay.includes(q);
       });
@@ -2533,12 +2822,14 @@
       const listEl = $("ledgerList");
       const summary = $("ledgerSummary");
       if (!listEl) return;
+      renderLedgerTagFilters();
       const allArchived = archivedProjects();
       const items = filteredArchivedProjects();
       ensureLedgerSelection(items.length ? items : allArchived);
+      const filterActive = ledgerTagFilter !== "all" || !!ledgerSearchQuery.trim();
       if (summary) {
         summary.textContent = allArchived.length
-          ? `共 ${allArchived.length} 个已归档项目${ledgerSearchQuery.trim() ? ` · 当前显示 ${items.length} 个` : " · 按归档时间排序"}`
+          ? `共 ${allArchived.length} 个已归档项目${filterActive ? ` · 当前显示 ${items.length} 个` : " · 按归档时间排序"}`
           : "还没有已归档项目。在工作台将已完成项目归档后会出现在这里。";
       }
       if (!items.length) {
@@ -2549,10 +2840,15 @@
         const active = p.id === selectedLedgerProjectId;
         const title = renderWorkPlain(p.name, p);
         const archivedLabel = formatArchiveStamp(p.archivedAt) || "—";
+        const tags = resolveLedgerTags(projectTagIds(p));
+        const chips = tags.length
+          ? `<div class="ledger-tag-chips">${renderTagChipsHtml(tags)}</div>`
+          : `<div class="ledger-tag-chips"><span class="ledger-tag-chip muted">未分类</span></div>`;
         return `
           <button type="button" class="ledger-item${active ? " active" : ""}" data-select-ledger="${p.id}" aria-pressed="${active ? "true" : "false"}">
             <div class="ledger-item-title">${escapeHtml(title)}</div>
             <p class="ledger-item-meta">归档于 ${escapeHtml(archivedLabel)} · ${escapeHtml(p.status || "—")}</p>
+            ${chips}
           </button>
         `;
       }).join("");
@@ -2571,6 +2867,21 @@
       const subtaskText = stats.total
         ? `${stats.done}/${stats.total} 已完成`
         : "无子任务";
+      const assignedIds = projectTagIds(project);
+      const assignedTags = resolveLedgerTags(assignedIds);
+      const availableTags = sortLedgerTags(ensureLedgerTagsArray()).filter((t) => !assignedIds.includes(t.id));
+      const tagsHtml = `
+        <div class="ledger-tag-editor">
+          <div class="ledger-tag-chips">
+            ${renderTagChipsHtml(assignedTags, { empty: "未分类", removableProjectId: project.id })}
+          </div>
+          <div class="ledger-tag-picker">
+            ${availableTags.length
+              ? availableTags.map((t) => `<button type="button" class="ledger-tag-pick" data-add-project-tag="${project.id}" data-tag-id="${t.id}">+ ${escapeHtml(t.name || "未命名")}</button>`).join("")
+              : `<span class="ledger-item-meta">${ensureLedgerTagsArray().length ? "已添加全部标签" : "还没有标签，可点「管理标签」创建"}</span>`}
+          </div>
+        </div>
+      `;
       const related = blockersFor({ projectId: project.id });
       const blockersHtml = related.length
         ? `<div class="ledger-blocker-list">${related.map((b) => {
@@ -2605,6 +2916,7 @@
             <dt>归档时间</dt><dd>${escapeHtml(formatArchiveStamp(project.archivedAt) || "—")}</dd>
             <dt>进度</dt><dd>${escapeHtml(String(project.progress ?? 0))}%</dd>
             <dt>子任务完成</dt><dd>${escapeHtml(subtaskText)}</dd>
+            <dt>分类标签</dt><dd>${tagsHtml}</dd>
           </dl>
           <div style="margin-top:12px;">
             <div class="ledger-item-meta" style="margin-bottom:6px;">关联堵点与解决记录</div>
@@ -2628,6 +2940,7 @@
     function renderLedger() {
       renderLedgerList();
       renderLedgerDetail();
+      if ($("ledgerTagsDialog")?.open) renderLedgerTagsManager();
     }
 
     function renderGantt(projects) {
@@ -3363,6 +3676,7 @@
       if (!next.detail) delete next.detail;
       if (prev && prev.archived != null) next.archived = prev.archived;
       if (prev && prev.archivedAt) next.archivedAt = prev.archivedAt;
+      if (prev && Array.isArray(prev.tags)) next.tags = prev.tags.slice();
       if (prev && Array.isArray(prev.subtasks)) next.subtasks = cloneSubtaskList(prev.subtasks);
       const completing = requestedStatus === "已完成" && (!prev || prev.status !== "已完成");
       const openBlockers = completing && next.id ? openBlockersFor({ projectId: next.id }) : [];
@@ -3921,6 +4235,16 @@
         setProjectArchived(id, true);
       } else if (unarchiveP) {
         setProjectArchived(unarchiveP.getAttribute("data-unarchive-project"), false);
+      } else if (e.target.closest("[data-add-project-tag]")) {
+        const btn = e.target.closest("[data-add-project-tag]");
+        toggleProjectTag(btn.getAttribute("data-add-project-tag"), btn.getAttribute("data-tag-id"), true);
+        renderLedger();
+      } else if (e.target.closest("[data-remove-project-tag]")) {
+        e.preventDefault();
+        e.stopPropagation();
+        const btn = e.target.closest("[data-remove-project-tag]");
+        toggleProjectTag(btn.getAttribute("data-remove-project-tag"), btn.getAttribute("data-tag-id"), false);
+        renderLedger();
       } else if (e.target.closest("[data-select-ledger]")) {
         const id = e.target.closest("[data-select-ledger]").getAttribute("data-select-ledger");
         if (!id || id === selectedLedgerProjectId) return;
@@ -4111,6 +4435,51 @@
     });
     $("ledgerSearch")?.addEventListener("input", (e) => {
       ledgerSearchQuery = e.target.value || "";
+      renderLedger();
+    });
+    $("manageLedgerTagsBtn")?.addEventListener("click", () => openLedgerTagsDialog());
+    $("closeLedgerTagsDialog")?.addEventListener("click", () => $("ledgerTagsDialog")?.close());
+    $("ledgerTagCreateForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const result = createLedgerTag($("ledgerTagCreateName")?.value || "");
+      if (result.error) {
+        if ($("ledgerTagsError")) $("ledgerTagsError").textContent = result.error;
+        return;
+      }
+      if ($("ledgerTagsError")) $("ledgerTagsError").textContent = "";
+      if ($("ledgerTagCreateName")) $("ledgerTagCreateName").value = "";
+      renderLedger();
+    });
+    $("ledgerTagsManageList")?.addEventListener("click", (e) => {
+      const renameBtn = e.target.closest("[data-rename-ledger-tag]");
+      const deleteBtn = e.target.closest("[data-delete-ledger-tag]");
+      if (renameBtn) {
+        const id = renameBtn.getAttribute("data-rename-ledger-tag");
+        const input = $("ledgerTagsManageList")?.querySelector(`[data-tag-name-input="${id}"]`);
+        const result = renameLedgerTag(id, input?.value || "");
+        if (result.error) {
+          if ($("ledgerTagsError")) $("ledgerTagsError").textContent = result.error;
+          return;
+        }
+        if ($("ledgerTagsError")) $("ledgerTagsError").textContent = "";
+        renderLedger();
+        return;
+      }
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute("data-delete-ledger-tag");
+        const tag = ensureLedgerTagsArray().find((t) => t.id === id);
+        if (!confirm(`确定删除标签「${tag?.name || ""}」？相关项目将去掉该标签。`)) return;
+        deleteLedgerTag(id);
+        if ($("ledgerTagsError")) $("ledgerTagsError").textContent = "";
+        renderLedger();
+      }
+    });
+    $("ledgerTagFilters")?.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-ledger-tag-filter]");
+      if (!chip) return;
+      const next = chip.getAttribute("data-ledger-tag-filter") || "all";
+      if (next === ledgerTagFilter) return;
+      ledgerTagFilter = next;
       renderLedger();
     });
 
