@@ -1149,6 +1149,30 @@
     }
     #blockerListDialog, #resolveBlockerDialog, #blockerFormDialog { width: min(560px, 94vw); }
     .records-card { margin-top: 20px; }
+    .records-dialog {
+      width: min(920px, 96vw);
+      max-height: min(92vh, 920px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow-hover);
+    }
+    .records-dialog .records-dialog-inner {
+      display: flex;
+      flex-direction: column;
+      max-height: min(92vh, 920px);
+    }
+    .records-dialog .section-head {
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .records-dialog .records-body {
+      overflow: auto;
+      flex: 1;
+      min-height: 0;
+      -webkit-overflow-scrolling: touch;
+    }
     .records-nav {
       display: flex;
       align-items: center;
@@ -1363,6 +1387,14 @@
       header.app-header { align-items: flex-start; flex-direction: column; }
       .header-date { text-align: left; }
       h1 { font-size: 28px; }
+      .records-dialog { width: 96vw; max-height: 94vh; }
+      .records-dialog .records-dialog-inner { max-height: 94vh; }
+      .records-dialog .section-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .records-dialog .records-nav { width: 100%; }
+      #openRecordsBtn { width: 100%; }
     }
   </style>
 </head>
@@ -1477,6 +1509,7 @@
             <h2>项目台账</h2>
             <p id="ledgerSummary">已归档项目的基本信息与后续台账资料</p>
           </div>
+          <button class="btn" type="button" id="openRecordsBtn">查看月度工作记录</button>
         </div>
         <div class="ledger-layout">
           <aside class="ledger-list-pane">
@@ -1490,24 +1523,6 @@
           <div class="ledger-detail-pane" id="ledgerDetail">
             <div class="ledger-detail-empty">从左侧选择一个已归档项目查看详情</div>
           </div>
-        </div>
-      </section>
-
-      <section class="card records-card" id="recordsCard">
-        <div class="section-head">
-          <div>
-            <h2>月度工作记录</h2>
-            <p id="recordsSummary">按月汇总的工作内容与进度文档</p>
-          </div>
-          <div class="records-nav">
-            <button class="btn tiny" id="prevRecordMonth" type="button">上一月</button>
-            <div class="cal-title" id="recordsMonthTitle" style="min-width:120px;"></div>
-            <button class="btn tiny" id="nextRecordMonth" type="button">下一月</button>
-            <button class="btn tiny" id="toCurrentRecordMonth" type="button">本月</button>
-          </div>
-        </div>
-        <div class="records-body" id="recordsBody">
-          <div class="records-empty">正在加载月度工作记录…</div>
         </div>
       </section>
     </div>
@@ -1727,6 +1742,27 @@
         <button class="btn primary" type="submit">保存</button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="recordsDialog" class="records-dialog">
+    <div class="records-dialog-inner">
+      <div class="section-head">
+        <div>
+          <h2>月度工作记录</h2>
+          <p id="recordsSummary">按月汇总的工作内容与进度文档</p>
+        </div>
+        <div class="records-nav">
+          <button class="btn tiny" id="prevRecordMonth" type="button">上一月</button>
+          <div class="cal-title" id="recordsMonthTitle" style="min-width:120px;"></div>
+          <button class="btn tiny" id="nextRecordMonth" type="button">下一月</button>
+          <button class="btn tiny" id="toCurrentRecordMonth" type="button">本月</button>
+          <button class="btn tiny" id="closeRecordsDialog" type="button">返回台账</button>
+        </div>
+      </div>
+      <div class="records-body" id="recordsBody">
+        <div class="records-empty">正在加载月度工作记录…</div>
+      </div>
+    </div>
   </dialog>
 
   <dialog id="ledgerTagsDialog">
@@ -2755,8 +2791,20 @@
       if (editingMemoId) resetMemoForm();
       if (!options.skipRender) {
         renderAll();
-        if (next === "ledger") renderRecords();
       }
+    }
+    function openRecordsDialog() {
+      const dialog = $("recordsDialog");
+      if (!dialog) return;
+      renderRecords();
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    }
+    function closeRecordsDialog() {
+      const dialog = $("recordsDialog");
+      if (!dialog) return;
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
     }
     function setView(view, options = {}) {
       if (view === "memo") {
@@ -4563,7 +4611,6 @@
       }
       saveStore(touched, { keepStamp: true });
       renderAll();
-      if (activeBoard === "ledger" && currentView !== "memo") renderRecords();
     }
 
     function updateProjectById(id, updater) {
@@ -5107,6 +5154,8 @@
       if (id) toggleProjectFold(id);
     });
 
+    $("openRecordsBtn")?.addEventListener("click", () => openRecordsDialog());
+    $("closeRecordsDialog")?.addEventListener("click", () => closeRecordsDialog());
     $("prevRecordMonth").onclick = () => {
       recordsMonth = shiftRecordMonth(recordsMonth, -1);
       renderRecords();
@@ -5604,7 +5653,6 @@
       setView(resolved.view, { skipRender: true });
     }
     renderAll();
-    if (currentView !== "memo" && activeBoard === "ledger") renderRecords();
     refreshFromCloud();
   </script>
 </body>
