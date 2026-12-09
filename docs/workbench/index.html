@@ -648,21 +648,145 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    .wiki-placeholder-card {
-      padding: 48px 28px;
-      text-align: center;
+    .wiki-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) 1fr;
+      gap: 16px;
+      padding: 16px 22px 22px;
+      min-height: 420px;
     }
-    .wiki-placeholder-card h2 {
-      margin: 0 0 10px;
+    .wiki-list-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .wiki-search {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .wiki-catalog {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: min(68vh, 640px);
+      overflow: auto;
+      padding-right: 2px;
+    }
+    .wiki-cat-group h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+    }
+    .wiki-page-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-2);
+      padding: 10px 12px;
+      color: inherit;
+      margin-bottom: 6px;
+    }
+    .wiki-page-item:hover { border-color: var(--line-strong); background: #fff; }
+    .wiki-page-item.active {
+      border-color: #9dbdb4;
+      background: var(--teal-soft);
+    }
+    .wiki-page-item-title {
+      margin: 0;
       font-family: var(--serif);
-      font-size: 28px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
     }
-    .wiki-placeholder-card p {
-      margin: 0 auto;
-      max-width: 420px;
+    .wiki-page-item-meta {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .wiki-detail-pane {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 16px 18px 18px;
+    }
+    .wiki-detail-empty {
       color: var(--ink-3);
       font-size: 14px;
-      line-height: 1.7;
+      padding: 36px 8px;
+      text-align: center;
+    }
+    .wiki-detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .wiki-detail-head h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .wiki-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .wiki-detail-meta {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .wiki-body {
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .wiki-body .md-h1,
+    .wiki-body .md-h2,
+    .wiki-body .md-h3 {
+      font-family: var(--serif);
+      color: var(--ink);
+      margin: 16px 0 8px;
+      line-height: 1.35;
+    }
+    .wiki-body .md-h1 { font-size: 22px; margin-top: 4px; }
+    .wiki-body .md-h2 { font-size: 18px; }
+    .wiki-body .md-h3 { font-size: 16px; }
+    .wiki-body p { margin: 0 0 10px; }
+    .wiki-body ul, .wiki-body ol { margin: 0 0 12px; padding-left: 1.3em; }
+    .wiki-body li { margin: 4px 0; }
+    .wiki-body a { color: var(--teal); }
+    .wiki-preview {
+      min-height: 180px;
+      max-height: 42vh;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--paper-2);
+    }
+    .wiki-edit-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+    .wiki-mobile-back {
+      display: none;
+      margin-bottom: 10px;
     }
     .hint { color: var(--ink-3); font-size: 13px; line-height: 1.65; margin: 0 0 14px; }
     .hint a { color: var(--teal); }
@@ -1148,6 +1272,8 @@
       font-size: 13px;
     }
     #blockerListDialog, #resolveBlockerDialog, #blockerFormDialog { width: min(560px, 94vw); }
+    #wikiPageDialog { width: min(720px, 94vw); }
+    #wikiCategoriesDialog { width: min(560px, 94vw); }
     .records-card { margin-top: 20px; }
     .records-dialog {
       width: min(920px, 96vw);
@@ -1377,9 +1503,9 @@
       text-align: center;
     }
     @media (max-width: 900px) {
-      .grid-main, .project-row, .fields, .ledger-layout { grid-template-columns: 1fr; }
+      .grid-main, .project-row, .fields, .ledger-layout, .wiki-layout { grid-template-columns: 1fr; }
       .ledger-kv { grid-template-columns: 96px 1fr; }
-      .ledger-list { max-height: 280px; }
+      .ledger-list, .wiki-catalog { max-height: 280px; }
       .ledger-file-item,
       .ledger-link-item { grid-template-columns: 1fr; }
       .board-tabs { width: 100%; }
@@ -1395,6 +1521,10 @@
       }
       .records-dialog .records-nav { width: 100%; }
       #openRecordsBtn { width: 100%; }
+      body.wiki-reading .wiki-list-pane { display: none; }
+      body.wiki-reading .wiki-detail-pane { display: block; }
+      body:not(.wiki-reading) .wiki-detail-pane { display: none; }
+      .wiki-mobile-back { display: inline-flex; }
     }
   </style>
 </head>
@@ -1528,9 +1658,26 @@
     </div>
 
     <div id="wikiView" hidden>
-      <section class="card wiki-placeholder-card" id="wikiCard">
-        <h2>工作 Wiki 指南</h2>
-        <p>流程指南目录、分类检索与页内编辑将在<strong>第三步</strong>实现。当前仅为占位，不影响现有工作台与台账数据。</p>
+      <section class="card" id="wikiCard">
+        <div class="section-head">
+          <div>
+            <h2>工作 Wiki 指南</h2>
+            <p id="wikiSummary">流程目录、分类检索与页内编辑</p>
+          </div>
+          <div class="ledger-detail-actions">
+            <button class="btn tiny" type="button" id="manageWikiCategoriesBtn">管理分类</button>
+            <button class="btn primary" type="button" id="addWikiPageBtn">新增指南</button>
+          </div>
+        </div>
+        <div class="wiki-layout">
+          <aside class="wiki-list-pane">
+            <input class="wiki-search" id="wikiSearch" type="search" placeholder="搜索标题或正文" autocomplete="off" />
+            <div class="wiki-catalog" id="wikiCatalog"></div>
+          </aside>
+          <div class="wiki-detail-pane" id="wikiDetail">
+            <div class="wiki-detail-empty">从左侧选择一篇流程指南开始阅读</div>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -1765,6 +1912,51 @@
     </div>
   </dialog>
 
+  <dialog id="wikiPageDialog">
+    <form class="modal" id="wikiPageForm" style="width:min(720px,92vw);max-width:100%;">
+      <h3 id="wikiPageDialogTitle">新增指南</h3>
+      <div class="fields">
+        <div class="field span-2">
+          <label for="wikiPageTitle">标题</label>
+          <input id="wikiPageTitle" required maxlength="80" placeholder="例如：报销材料提交流程" />
+        </div>
+        <div class="field span-2">
+          <label for="wikiPageCategory">分类</label>
+          <select id="wikiPageCategory"></select>
+        </div>
+        <div class="field span-2">
+          <label for="wikiPageBody">正文（Markdown：标题、列表、链接、加粗）</label>
+          <div class="wiki-edit-toolbar">
+            <button class="btn tiny" type="button" id="wikiPreviewToggle" aria-pressed="false">预览</button>
+          </div>
+          <textarea id="wikiPageBody" rows="12" placeholder="## 步骤&#10;1. …&#10;2. …&#10;&#10;**注意**：…" style="width:100%;border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55;resize:vertical;"></textarea>
+          <div class="wiki-preview wiki-body" id="wikiPagePreview" hidden></div>
+        </div>
+      </div>
+      <div class="error" id="wikiPageError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="cancelWikiPage">取消</button>
+        <button class="btn primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="wikiCategoriesDialog">
+    <div class="modal">
+      <h3>管理 Wiki 分类</h3>
+      <p class="hint" style="margin-top:0;">分类可新建、改名、删除。删除分类后，其下指南会移到「未分类」，不会删除指南本身。</p>
+      <div class="tag-manage-list" id="wikiCategoriesManageList"></div>
+      <form class="composer" id="wikiCategoryCreateForm" style="margin:0;">
+        <input id="wikiCategoryCreateName" placeholder="新分类名称，例如：财务流程" autocomplete="off" maxlength="24" />
+        <button class="btn tiny primary" type="submit">添加</button>
+      </form>
+      <div class="error" id="wikiCategoriesError"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="closeWikiCategoriesDialog">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="ledgerTagsDialog">
     <div class="modal">
       <h3>管理台账标签</h3>
@@ -1838,7 +2030,8 @@
       blockers: [],
       memos: [],
       ledgerTags: [],
-      ledger: {}
+      ledger: {},
+      wiki: { categories: [], pages: [] }
     };
 
     const $ = (id) => document.getElementById(id);
@@ -2001,7 +2194,15 @@
         memos: s.memos || [],
         ledgerTags: s.ledgerTags || [],
         ledger: s.ledger && typeof s.ledger === "object" ? s.ledger : {},
+        wiki: normalizeWiki(s.wiki),
         deletedIds: s.deletedIds || []
+      };
+    }
+    function normalizeWiki(raw) {
+      const wiki = raw && typeof raw === "object" ? raw : {};
+      return {
+        categories: Array.isArray(wiki.categories) ? wiki.categories : [],
+        pages: Array.isArray(wiki.pages) ? wiki.pages : []
       };
     }
     function ghContentsUrl(path) {
@@ -2426,6 +2627,8 @@
         if ((merged.workTitle == null || merged.workTitle === "") && other.workTitle) merged.workTitle = other.workTitle;
         if ((merged.detail == null || merged.detail === "") && other.detail) merged.detail = other.detail;
         if ((merged.body == null || merged.body === "") && other.body) merged.body = other.body;
+        if ((merged.categoryId == null || merged.categoryId === "") && other.categoryId) merged.categoryId = other.categoryId;
+        if ((merged.source == null || merged.source === "") && other.source) merged.source = other.source;
         // Protect manually edited ledger work-record text from auto/AI overwrites.
         if (winner.manualEdited || other.manualEdited) {
           const editedSide = winner.manualEdited && other.manualEdited
@@ -2565,6 +2768,10 @@
         memos,
         ledgerTags,
         ledger: mergeLedgerMap(first?.ledger, second?.ledger),
+        wiki: {
+          categories: mergeList(first?.wiki?.categories || [], second?.wiki?.categories || []),
+          pages: mergeList(first?.wiki?.pages || [], second?.wiki?.pages || [])
+        },
         deletedIds: [...deleted]
       };
     }
@@ -2597,6 +2804,7 @@
       state.memos = Array.isArray(next.memos) ? next.memos : [];
       state.ledgerTags = Array.isArray(next.ledgerTags) ? next.ledgerTags : [];
       state.ledger = next.ledger && typeof next.ledger === "object" ? next.ledger : {};
+      state.wiki = normalizeWiki(next.wiki);
       state.deletedIds = next.deletedIds;
       saveStore(null, { keepStamp: true, silent: options.silent !== false });
     }
@@ -2644,11 +2852,16 @@
     const BOARD_IDS = ["workbench", "ledger", "wiki"];
     const BOARD_STORAGE_KEY = "workbench.activeBoard";
     const LEDGER_SELECTION_KEY = "workbench.ledgerProjectId";
+    const WIKI_SELECTION_KEY = "workbench.wikiPageId";
     let activeBoard = "workbench";
     let currentView = "workbench"; // board id, or "memo"
     let selectedLedgerProjectId = null;
     let ledgerSearchQuery = "";
     let ledgerTagFilter = "all"; // all | untagged | tag id
+    let selectedWikiPageId = null;
+    let wikiSearchQuery = "";
+    let editingWikiPageId = null;
+    let wikiPreviewOn = false;
     let editingMemoId = null;
 
     const isArchived = (p) => !!p && p.archived === true;
@@ -3929,9 +4142,27 @@
       return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
     }
     function inlineMarkdown(text) {
-      return escapeHtml(text)
+      const raw = String(text || "");
+      const chunks = [];
+      const re = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(raw))) {
+        if (m.index > last) chunks.push({ type: "text", value: raw.slice(last, m.index) });
+        chunks.push({ type: "link", label: m[1], href: m[2] });
+        last = m.index + m[0].length;
+      }
+      if (last < raw.length) chunks.push({ type: "text", value: raw.slice(last) });
+      if (!chunks.length) chunks.push({ type: "text", value: raw });
+      const styleInline = (s) => escapeHtml(s)
         .replace(/`([^`]+)`/g, "<code>$1</code>")
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return chunks.map((c) => {
+        if (c.type === "link") {
+          return `<a href="${escapeHtml(c.href)}" target="_blank" rel="noopener">${styleInline(c.label)}</a>`;
+        }
+        return styleInline(c.value);
+      }).join("");
     }
     function renderMarkdown(md) {
       const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
@@ -4264,19 +4495,256 @@
         `;
       }).join("") : `<div class="list-empty" style="margin:0;">没有匹配的堵点记录。</div>`;
     }
+    function ensureWiki() {
+      state.wiki = normalizeWiki(state.wiki);
+      return state.wiki;
+    }
+    function persistWikiSelection(id) {
+      selectedWikiPageId = id || null;
+      try {
+        if (selectedWikiPageId) localStorage.setItem(WIKI_SELECTION_KEY, selectedWikiPageId);
+        else localStorage.removeItem(WIKI_SELECTION_KEY);
+      } catch {}
+      document.body.classList.toggle("wiki-reading", !!(selectedWikiPageId && activeBoard === "wiki" && currentView !== "memo"));
+    }
+    function loadStoredWikiSelection() {
+      try {
+        return (localStorage.getItem(WIKI_SELECTION_KEY) || "").trim() || null;
+      } catch {
+        return null;
+      }
+    }
+    function sortWikiCategories(list) {
+      return (list || []).slice().sort((a, b) => {
+        const oa = Number.isFinite(a.order) ? a.order : 1e9;
+        const ob = Number.isFinite(b.order) ? b.order : 1e9;
+        if (oa !== ob) return oa - ob;
+        return String(a.name || "").localeCompare(String(b.name || ""), "zh-Hans");
+      });
+    }
+    function sortWikiPages(list) {
+      return (list || []).slice().sort((a, b) => {
+        const ta = String(b.updatedAt || b.createdAt || "");
+        const tb = String(a.updatedAt || a.createdAt || "");
+        if (ta !== tb) return ta.localeCompare(tb);
+        return String(a.title || "").localeCompare(String(b.title || ""), "zh-Hans");
+      });
+    }
+    function wikiCategoryName(id) {
+      if (!id) return "未分类";
+      const cat = ensureWiki().categories.find((c) => c.id === id);
+      return cat ? (cat.name || "未命名分类") : "未分类";
+    }
+    function filteredWikiPages() {
+      const q = wikiSearchQuery.trim().toLowerCase();
+      const pages = sortWikiPages(ensureWiki().pages);
+      if (!q) return pages;
+      return pages.filter((p) => {
+        const hay = [p.title, p.body, wikiCategoryName(p.categoryId)].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    function ensureWikiSelection(pages) {
+      if (selectedWikiPageId && pages.some((p) => p.id === selectedWikiPageId)) {
+        persistWikiSelection(selectedWikiPageId);
+        return;
+      }
+      if (selectedWikiPageId && ensureWiki().pages.some((p) => p.id === selectedWikiPageId) && wikiSearchQuery.trim()) {
+        // Keep selection even if filtered out of current list; detail can still show it.
+        persistWikiSelection(selectedWikiPageId);
+        return;
+      }
+      persistWikiSelection(pages[0]?.id || null);
+    }
+    function nextWikiCategoryOrder() {
+      const orders = ensureWiki().categories.map((c) => c.order).filter((n) => Number.isFinite(n));
+      return orders.length ? Math.max(...orders) + 1 : 1;
+    }
+    function createWikiCategory(name) {
+      const trimmed = String(name || "").trim();
+      if (!trimmed) return { error: "请填写分类名称。" };
+      if (trimmed.length > 24) return { error: "分类名称请控制在 24 字以内。" };
+      if (ensureWiki().categories.some((c) => String(c.name || "").trim() === trimmed)) {
+        return { error: "已有同名分类。" };
+      }
+      const stamp = nowStamp();
+      const item = {
+        id: newId("wc"),
+        name: trimmed,
+        order: nextWikiCategoryOrder(),
+        createdAt: stamp,
+        updatedAt: stamp
+      };
+      ensureWiki().categories.push(item);
+      state.updatedAt = stamp;
+      saveStore(item, { keepStamp: true });
+      return { category: item };
+    }
+    function renameWikiCategory(id, name) {
+      const trimmed = String(name || "").trim();
+      if (!trimmed) return { error: "请填写分类名称。" };
+      if (trimmed.length > 24) return { error: "分类名称请控制在 24 字以内。" };
+      if (ensureWiki().categories.some((c) => c.id !== id && String(c.name || "").trim() === trimmed)) {
+        return { error: "已有同名分类。" };
+      }
+      let touched = null;
+      ensureWiki().categories = ensureWiki().categories.map((c) => {
+        if (c.id !== id) return c;
+        touched = { ...c, name: trimmed, updatedAt: nowStamp() };
+        return touched;
+      });
+      if (!touched) return { error: "找不到该分类。" };
+      state.updatedAt = touched.updatedAt;
+      saveStore(touched, { keepStamp: true });
+      return { category: touched };
+    }
+    function deleteWikiCategory(id) {
+      if (!ensureWiki().categories.some((c) => c.id === id)) return false;
+      const stamp = nowStamp();
+      ensureWiki().categories = ensureWiki().categories.filter((c) => c.id !== id);
+      if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+      ensureWiki().pages = ensureWiki().pages.map((p) => {
+        if (p.categoryId !== id) return p;
+        return { ...p, categoryId: "", updatedAt: stamp };
+      });
+      state.updatedAt = stamp;
+      saveStore(null, { keepStamp: true });
+      return true;
+    }
+    function fillWikiCategoryOptions(selectedId = "") {
+      const sel = $("wikiPageCategory");
+      if (!sel) return;
+      const cats = sortWikiCategories(ensureWiki().categories);
+      sel.innerHTML = [`<option value="">未分类</option>`]
+        .concat(cats.map((c) => {
+          const selected = c.id === selectedId ? " selected" : "";
+          return `<option value="${escapeHtml(c.id)}"${selected}>${escapeHtml(c.name || "未命名分类")}</option>`;
+        }))
+        .join("");
+    }
+    function openWikiPageDialog(page) {
+      editingWikiPageId = page ? page.id : null;
+      wikiPreviewOn = false;
+      $("wikiPageDialogTitle").textContent = page ? "编辑指南" : "新增指南";
+      $("wikiPageTitle").value = page ? (page.title || "") : "";
+      $("wikiPageBody").value = page ? (page.body || "") : "";
+      $("wikiPageError").textContent = "";
+      fillWikiCategoryOptions(page ? (page.categoryId || "") : "");
+      $("wikiPageBody").hidden = false;
+      $("wikiPagePreview").hidden = true;
+      $("wikiPreviewToggle").textContent = "预览";
+      $("wikiPreviewToggle").setAttribute("aria-pressed", "false");
+      $("wikiPageDialog").showModal();
+      $("wikiPageTitle").focus();
+    }
+    function renderWikiCategoriesManager() {
+      const list = $("wikiCategoriesManageList");
+      if (!list) return;
+      const cats = sortWikiCategories(ensureWiki().categories);
+      list.innerHTML = cats.length ? cats.map((c) => `
+        <div class="tag-manage-row" data-wiki-cat-row="${c.id}">
+          <input value="${escapeHtml(c.name || "")}" data-wiki-cat-name-input="${c.id}" maxlength="24" aria-label="分类名称" />
+          <div class="tag-manage-actions">
+            <button class="btn tiny" type="button" data-rename-wiki-cat="${c.id}">保存</button>
+            <button class="btn tiny danger" type="button" data-delete-wiki-cat="${c.id}">删除</button>
+          </div>
+        </div>
+      `).join("") : `<div class="list-empty" style="margin:0;">还没有分类，在下方添加第一个。</div>`;
+    }
+    function openWikiCategoriesDialog() {
+      if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = "";
+      if ($("wikiCategoryCreateName")) $("wikiCategoryCreateName").value = "";
+      renderWikiCategoriesManager();
+      $("wikiCategoriesDialog")?.showModal();
+    }
+    function renderWikiCatalog() {
+      const catalog = $("wikiCatalog");
+      const summary = $("wikiSummary");
+      if (!catalog) return;
+      const allPages = sortWikiPages(ensureWiki().pages);
+      const pages = filteredWikiPages();
+      ensureWikiSelection(pages.length ? pages : allPages);
+      if (summary) {
+        summary.textContent = allPages.length
+          ? `共 ${allPages.length} 篇指南 · ${ensureWiki().categories.length} 个分类${wikiSearchQuery.trim() ? ` · 当前显示 ${pages.length} 篇` : ""}`
+          : "还没有指南。可新增，或由对话确认后写入云端数据。";
+      }
+      if (!pages.length) {
+        catalog.innerHTML = `<div class="list-empty" style="margin:0;">${allPages.length ? "没有匹配的指南。" : "暂无指南。"}</div>`;
+        return;
+      }
+      const cats = sortWikiCategories(ensureWiki().categories);
+      const groups = [];
+      const used = new Set();
+      for (const cat of cats) {
+        const items = pages.filter((p) => p.categoryId === cat.id);
+        if (!items.length) continue;
+        items.forEach((p) => used.add(p.id));
+        groups.push({ id: cat.id, name: cat.name || "未命名分类", items });
+      }
+      const uncategorized = pages.filter((p) => !p.categoryId || !cats.some((c) => c.id === p.categoryId));
+      if (uncategorized.length) groups.push({ id: "", name: "未分类", items: uncategorized });
+      catalog.innerHTML = groups.map((g) => `
+        <div class="wiki-cat-group">
+          <h4>${escapeHtml(g.name)} · ${g.items.length}</h4>
+          ${g.items.map((p) => `
+            <button type="button" class="wiki-page-item${p.id === selectedWikiPageId ? " active" : ""}" data-select-wiki-page="${p.id}" aria-pressed="${p.id === selectedWikiPageId ? "true" : "false"}">
+              <p class="wiki-page-item-title">${escapeHtml(p.title || "无标题指南")}</p>
+              <p class="wiki-page-item-meta">更新于 ${escapeHtml(formatArchiveStamp(p.updatedAt || p.createdAt) || "—")}${p.source === "chat" ? " · 对话录入" : ""}</p>
+            </button>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+    function renderWikiDetail() {
+      const detail = $("wikiDetail");
+      if (!detail) return;
+      const page = ensureWiki().pages.find((p) => p.id === selectedWikiPageId) || null;
+      detail.classList.toggle("wiki-has-selection", !!page);
+      if (!page) {
+        detail.innerHTML = `<div class="wiki-detail-empty">${ensureWiki().pages.length ? "从左侧选择一篇流程指南开始阅读" : "还没有指南，点击右上角「新增指南」开始。"}</div>`;
+        return;
+      }
+      const bodyHtml = (page.body || "").trim() ? renderMarkdown(page.body) : "";
+      detail.innerHTML = `
+        <button class="btn tiny wiki-mobile-back" type="button" data-wiki-back-list>← 返回目录</button>
+        <div class="wiki-detail-head">
+          <div>
+            <h3>${escapeHtml(page.title || "无标题指南")}</h3>
+          </div>
+          <div class="wiki-detail-actions">
+            <button class="btn tiny" type="button" data-edit-wiki-page="${page.id}">编辑</button>
+            <button class="btn tiny danger" type="button" data-del-wiki-page="${page.id}">删除</button>
+          </div>
+        </div>
+        <p class="wiki-detail-meta">分类 ${escapeHtml(wikiCategoryName(page.categoryId))} · 更新于 ${escapeHtml(formatArchiveStamp(page.updatedAt || page.createdAt) || "—")}${page.source ? ` · 来源 ${escapeHtml(page.source === "chat" ? "对话" : page.source === "manual" ? "手动" : page.source)}` : ""}</p>
+        <div class="wiki-body">${bodyHtml || `<div class="list-empty" style="margin:0;">这篇指南还没有正文。</div>`}</div>
+      `;
+    }
+    function renderWiki() {
+      ensureWiki();
+      renderWikiCatalog();
+      renderWikiDetail();
+      if ($("wikiCategoriesDialog")?.open) renderWikiCategoriesManager();
+      document.body.classList.toggle("wiki-reading", !!(selectedWikiPageId && activeBoard === "wiki" && currentView !== "memo"));
+    }
+
     function renderAll() {
       renderHeader();
       if (currentView === "memo") {
         renderMemos();
+        document.body.classList.remove("wiki-reading");
       } else if (activeBoard === "ledger") {
         renderLedger();
+        document.body.classList.remove("wiki-reading");
       } else if (activeBoard === "wiki") {
-        // Placeholder board — no dynamic content yet.
+        renderWiki();
       } else {
         renderProjects();
         renderCalendar();
         renderDayPanels();
         renderBlockersArchive();
+        document.body.classList.remove("wiki-reading");
       }
       if (subtaskDialogProjectId && $("subtaskDialog")?.open) {
         if (!fillSubtaskDialog(subtaskDialogProjectId)) closeSubtaskDialog();
@@ -5182,6 +5650,143 @@
     });
     $("manageLedgerTagsBtn")?.addEventListener("click", () => openLedgerTagsDialog());
     $("closeLedgerTagsDialog")?.addEventListener("click", () => $("ledgerTagsDialog")?.close());
+    $("addWikiPageBtn")?.addEventListener("click", () => openWikiPageDialog(null));
+    $("manageWikiCategoriesBtn")?.addEventListener("click", () => openWikiCategoriesDialog());
+    $("closeWikiCategoriesDialog")?.addEventListener("click", () => $("wikiCategoriesDialog")?.close());
+    $("cancelWikiPage")?.addEventListener("click", () => $("wikiPageDialog")?.close());
+    $("wikiSearch")?.addEventListener("input", (e) => {
+      wikiSearchQuery = e.target.value || "";
+      renderWiki();
+    });
+    $("wikiPreviewToggle")?.addEventListener("click", () => {
+      wikiPreviewOn = !wikiPreviewOn;
+      $("wikiPageBody").hidden = wikiPreviewOn;
+      $("wikiPagePreview").hidden = !wikiPreviewOn;
+      if (wikiPreviewOn) {
+        const md = $("wikiPageBody").value || "";
+        $("wikiPagePreview").innerHTML = md.trim() ? renderMarkdown(md) : `<div class="list-empty" style="margin:0;">暂无正文可预览</div>`;
+      }
+      $("wikiPreviewToggle").textContent = wikiPreviewOn ? "继续编辑" : "预览";
+      $("wikiPreviewToggle").setAttribute("aria-pressed", wikiPreviewOn ? "true" : "false");
+    });
+    $("wikiPageForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = ($("wikiPageTitle").value || "").trim();
+      const body = ($("wikiPageBody").value || "").trim();
+      const categoryId = ($("wikiPageCategory").value || "").trim();
+      if (!title) {
+        $("wikiPageError").textContent = "请填写标题。";
+        return;
+      }
+      $("wikiPageError").textContent = "";
+      const stamp = nowStamp();
+      if (editingWikiPageId) {
+        let touched = null;
+        ensureWiki().pages = ensureWiki().pages.map((p) => {
+          if (p.id !== editingWikiPageId) return p;
+          touched = {
+            ...p,
+            title,
+            body,
+            categoryId,
+            updatedAt: stamp,
+            source: p.source || "manual"
+          };
+          if (!touched.categoryId) delete touched.categoryId;
+          return touched;
+        });
+        if (!touched) return;
+        state.updatedAt = stamp;
+        saveStore(touched, { keepStamp: true });
+        persistWikiSelection(touched.id);
+      } else {
+        const item = {
+          id: newId("wp"),
+          title,
+          body,
+          createdAt: stamp,
+          updatedAt: stamp,
+          source: "manual"
+        };
+        if (categoryId) item.categoryId = categoryId;
+        ensureWiki().pages.push(item);
+        state.updatedAt = stamp;
+        saveStore(item, { keepStamp: true });
+        persistWikiSelection(item.id);
+      }
+      $("wikiPageDialog")?.close();
+      renderWiki();
+    });
+    $("wikiCategoryCreateForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const result = createWikiCategory($("wikiCategoryCreateName")?.value || "");
+      if (result.error) {
+        if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = result.error;
+        return;
+      }
+      if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = "";
+      if ($("wikiCategoryCreateName")) $("wikiCategoryCreateName").value = "";
+      renderWiki();
+    });
+    $("wikiCategoriesManageList")?.addEventListener("click", (e) => {
+      const renameBtn = e.target.closest("[data-rename-wiki-cat]");
+      const deleteBtn = e.target.closest("[data-delete-wiki-cat]");
+      if (renameBtn) {
+        const id = renameBtn.getAttribute("data-rename-wiki-cat");
+        const input = $("wikiCategoriesManageList")?.querySelector(`[data-wiki-cat-name-input="${id}"]`);
+        const result = renameWikiCategory(id, input?.value || "");
+        if (result.error) {
+          if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = result.error;
+          return;
+        }
+        if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = "";
+        renderWiki();
+        return;
+      }
+      if (deleteBtn) {
+        const id = deleteBtn.getAttribute("data-delete-wiki-cat");
+        const cat = ensureWiki().categories.find((c) => c.id === id);
+        if (!confirm(`确定删除分类「${cat?.name || ""}」？其下指南会移到「未分类」。`)) return;
+        deleteWikiCategory(id);
+        if ($("wikiCategoriesError")) $("wikiCategoriesError").textContent = "";
+        renderWiki();
+      }
+    });
+    document.body.addEventListener("click", (e) => {
+      const selectPage = e.target.closest("[data-select-wiki-page]");
+      const editPage = e.target.closest("[data-edit-wiki-page]");
+      const delPage = e.target.closest("[data-del-wiki-page]");
+      const backList = e.target.closest("[data-wiki-back-list]");
+      if (selectPage) {
+        const id = selectPage.getAttribute("data-select-wiki-page");
+        if (!id) return;
+        persistWikiSelection(id);
+        renderWiki();
+        return;
+      }
+      if (editPage) {
+        const page = ensureWiki().pages.find((p) => p.id === editPage.getAttribute("data-edit-wiki-page"));
+        if (page) openWikiPageDialog(page);
+        return;
+      }
+      if (delPage) {
+        const id = delPage.getAttribute("data-del-wiki-page");
+        const page = ensureWiki().pages.find((p) => p.id === id);
+        if (!page) return;
+        if (!confirm(`确定删除指南「${page.title || ""}」？`)) return;
+        ensureWiki().pages = ensureWiki().pages.filter((p) => p.id !== id);
+        if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+        if (selectedWikiPageId === id) persistWikiSelection(null);
+        state.updatedAt = nowStamp();
+        saveStore(null, { keepStamp: true });
+        renderWiki();
+        return;
+      }
+      if (backList) {
+        persistWikiSelection(null);
+        renderWiki();
+      }
+    });
     $("ledgerTagCreateForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const result = createLedgerTag($("ledgerTagCreateName")?.value || "");
@@ -5647,6 +6252,7 @@
     });
 
     selectedLedgerProjectId = loadStoredLedgerSelection();
+    selectedWikiPageId = loadStoredWikiSelection();
     {
       const resolved = resolveViewFromHash();
       activeBoard = resolved.board;
