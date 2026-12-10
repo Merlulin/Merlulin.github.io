@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:14:10+08:00",
+  "updatedAt": "2026-12-10T23:14:34+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1500,10 +1500,22 @@
             "tip": ""
           }
         ],
-        "materials": [],
+        "materials": [
+          {
+            "id": "wm-mxhp73ru-n6mg24",
+            "type": "file",
+            "name": "hero_idle.png",
+            "path": "docs/workbench/wiki-files/wp-longwan-training-process/mxhp722q-um47v-hero_idle.png",
+            "sha": "f6eadd43d7b422baedf8e5107b20d0c0ae7a1f01",
+            "size": 139826,
+            "note": "",
+            "createdAt": "2026-12-10T23:14:34+08:00",
+            "updatedAt": "2026-12-10T23:14:34+08:00"
+          }
+        ],
         "body": "协议文本后续上传后，补入「常用材料与模板」。",
         "createdAt": "2026-12-10T23:15:00+08:00",
-        "updatedAt": "2026-12-10T23:14:10+08:00"
+        "updatedAt": "2026-12-10T23:14:34+08:00"
       }
     ]
   },
