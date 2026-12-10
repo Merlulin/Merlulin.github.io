@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:59:28+08:00",
+  "updatedAt": "2026-12-10T08:59:30+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1144,12 +1144,12 @@
       "id": "t-mxg0teou-au241o",
       "date": "2026-12-09",
       "text": "[教学] 高职大数据备课",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-09T19:04:26+08:00",
       "workTitle": "教学",
       "detail": "高职大数据备课",
-      "updatedAt": "2026-12-09T19:04:26+08:00"
+      "updatedAt": "2026-12-10T08:59:30+08:00"
     }
   ],
   "blockers": [
