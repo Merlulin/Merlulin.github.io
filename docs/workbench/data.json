@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:46:01+08:00",
+  "updatedAt": "2026-12-10T17:46:19+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -332,7 +332,7 @@
       "end": "2026-12-10",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-10T17:46:01+08:00",
+      "updatedAt": "2026-12-10T17:46:19+08:00",
       "subtasks": [
         {
           "id": "s-mxhd8mzs-zcs5ut",
@@ -352,7 +352,15 @@
           "id": "s-mxhd8mzs-ossece",
           "text": "领航学校培训",
           "done": false,
-          "updatedAt": "2026-12-10T17:39:50+08:00"
+          "updatedAt": "2026-12-10T17:46:19+08:00",
+          "children": [
+            {
+              "id": "s-mxhdgzp4-flr1s5",
+              "text": "巡校调研问卷",
+              "done": false,
+              "updatedAt": "2026-12-10T17:46:19+08:00"
+            }
+          ]
         },
         {
           "id": "s-mxhd8mzs-e64qcg",
