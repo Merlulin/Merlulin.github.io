@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:11:05+08:00",
+  "updatedAt": "2026-12-10T14:13:37+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -299,6 +299,25 @@
           "text": "给省开上报",
           "done": false,
           "updatedAt": "2026-12-08T16:08:57+08:00"
+        }
+      ]
+    },
+    {
+      "id": "p-mxh5vg2n-leprkh",
+      "name": "[激励方案] 人工智能工作激励方案",
+      "workTitle": "激励方案",
+      "detail": "人工智能工作激励方案",
+      "start": "2026-12-10",
+      "end": "2026-12-31",
+      "progress": 0,
+      "status": "进行中",
+      "updatedAt": "2026-12-10T14:13:37+08:00",
+      "subtasks": [
+        {
+          "id": "s-mxh5vg2n-rybvn1",
+          "text": "初版审核",
+          "done": false,
+          "updatedAt": "2026-12-10T14:13:37+08:00"
         }
       ]
     }
