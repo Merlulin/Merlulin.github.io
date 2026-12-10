@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:59:59+08:00",
+  "updatedAt": "2026-12-10T12:57:20+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1127,12 +1127,12 @@
       "id": "t-mxfv0383-es9w52",
       "date": "2026-12-10",
       "text": "[龙湾] 领航学校循校交流方案",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-10T08:59:48+08:00",
       "workTitle": "龙湾",
       "detail": "领航学校循校交流方案",
-      "updatedAt": "2026-12-10T08:59:48+08:00"
+      "updatedAt": "2026-12-10T12:57:20+08:00"
     },
     {
       "id": "t-mxg0teou-au241o",
