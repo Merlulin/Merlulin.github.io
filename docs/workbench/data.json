@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:46:39+08:00",
+  "updatedAt": "2026-12-10T19:47:01+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -507,13 +507,15 @@
       "id": "t-20261117-5",
       "date": "2026-11-17",
       "text": "周四视频剪辑备课",
-      "done": false
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:58+08:00"
     },
     {
       "id": "t-20261117-6",
       "date": "2026-11-17",
       "text": "和夏老师分工后面的课程怎么上",
-      "done": false
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:57+08:00"
     },
     {
       "id": "t-20261117-7",
@@ -607,8 +609,8 @@
       "id": "t-20261119-songjiao",
       "date": "2026-11-19",
       "text": "送教课程的备课",
-      "done": false,
-      "updatedAt": "2026-11-19T09:16:21+08:00"
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:58+08:00"
     },
     {
       "id": "t-20261206-jiaozikao",
@@ -672,8 +674,8 @@
       "id": "t-20261123-huang-ppt-optimize",
       "date": "2026-11-23",
       "text": "黄书记ppt点对点优化",
-      "done": false,
-      "updatedAt": "2026-11-23T08:25:55+08:00"
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:58+08:00"
     },
     {
       "id": "t-20261124-tongxun-send",
@@ -686,15 +688,15 @@
       "id": "t-20261124-media-draft",
       "date": "2026-11-24",
       "text": "媒体稿撰写",
-      "done": false,
-      "updatedAt": "2026-11-24T09:44:50+08:00"
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-20261124-thu-ai-prep",
       "date": "2026-11-25",
       "text": "周四备课",
-      "done": false,
-      "updatedAt": "2026-11-25T08:17:53+08:00"
+      "done": true,
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-mwu1fytb-45leye",
@@ -732,10 +734,10 @@
       "id": "t-mwxaokqv-r45xdu",
       "date": "2026-11-27",
       "text": "培训发票开出",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-11-28T00:14:27+08:00",
-      "updatedAt": "2026-11-28T00:14:27+08:00"
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-mwxap3co-q6yeat",
@@ -747,19 +749,19 @@
       "id": "t-mwxapbdf-jv250c",
       "date": "2026-11-27",
       "text": "黄书记PPT制作",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-11-28T00:14:27+08:00",
-      "updatedAt": "2026-11-28T00:14:27+08:00"
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-mwxapkcy-1ee7os",
       "date": "2026-11-27",
       "text": "送教备课",
-      "done": false,
+      "done": true,
       "order": 2,
       "orderAt": "2026-11-28T00:14:27+08:00",
-      "updatedAt": "2026-11-28T00:14:27+08:00"
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-mwyj8tpi-sof5jn",
@@ -772,10 +774,10 @@
       "id": "t-mwyko9i0-jj5mbp",
       "date": "2026-11-27",
       "text": "学科方案优化",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-11-28T00:14:27+08:00",
-      "updatedAt": "2026-11-28T00:14:27+08:00"
+      "updatedAt": "2026-12-10T19:46:59+08:00"
     },
     {
       "id": "t-mwyps9x6-n9wd1s",
@@ -788,19 +790,19 @@
       "id": "t-mwyq12y4-lu9k4z",
       "date": "2026-11-28",
       "text": "领航学校方案优化",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-11-28T00:14:38+08:00",
-      "updatedAt": "2026-11-28T00:14:38+08:00"
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mwyq19eb-oi4lnh",
       "date": "2026-11-28",
       "text": "语文学科方案优化",
-      "done": false,
+      "done": true,
       "order": 2,
       "orderAt": "2026-11-28T00:14:38+08:00",
-      "updatedAt": "2026-11-28T00:14:38+08:00"
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mwyq1ent-ex9b2w",
@@ -815,10 +817,10 @@
       "id": "t-mwyq1mpw-ilhfir",
       "date": "2026-11-28",
       "text": "黄书记PPT制作",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-11-28T00:14:38+08:00",
-      "updatedAt": "2026-11-28T00:14:38+08:00"
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mx2rhswb-76yg4r",
@@ -833,25 +835,28 @@
       "id": "t-mx2rhypm-q8gus5",
       "date": "2026-11-30",
       "text": "龙湾材料寄送",
-      "done": false,
+      "done": true,
       "order": 1,
-      "orderAt": "2026-11-30T12:22:27+08:00"
+      "orderAt": "2026-11-30T12:22:27+08:00",
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mx2riagf-kmdstd",
       "date": "2026-11-30",
       "text": "周四备课（AI游戏场景，人物移动控制）",
-      "done": false,
+      "done": true,
       "order": 2,
-      "orderAt": "2026-11-30T12:22:42+08:00"
+      "orderAt": "2026-11-30T12:22:42+08:00",
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mx2rj4po-qcp2f6",
       "date": "2026-11-30",
       "text": "黄书记PPT（第四章、第五章内容优化）",
-      "done": false,
+      "done": true,
       "order": 3,
-      "orderAt": "2026-11-30T12:23:21+08:00"
+      "orderAt": "2026-11-30T12:23:21+08:00",
+      "updatedAt": "2026-12-10T19:47:00+08:00"
     },
     {
       "id": "t-mx3yl4fq-li9enk",
@@ -875,28 +880,28 @@
       "id": "t-mx3ylehn-td7png",
       "date": "2026-12-01",
       "text": "周四备课完成（今晚完成）",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-01T16:35:43+08:00",
-      "updatedAt": "2026-12-01T16:35:43+08:00"
+      "updatedAt": "2026-12-10T19:47:01+08:00"
     },
     {
       "id": "t-mx3ylmxj-mmnxij",
       "date": "2026-12-01",
       "text": "黄书记PPT优化（第一章和第二章）",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-01T16:35:43+08:00",
-      "updatedAt": "2026-12-01T16:35:43+08:00"
+      "updatedAt": "2026-12-10T19:47:01+08:00"
     },
     {
       "id": "t-mx3ylwjo-crb4hz",
       "date": "2026-12-01",
       "text": "5天方案审批",
-      "done": false,
+      "done": true,
       "order": 2,
       "orderAt": "2026-12-01T16:35:43+08:00",
-      "updatedAt": "2026-12-01T16:35:43+08:00"
+      "updatedAt": "2026-12-10T19:47:01+08:00"
     },
     {
       "id": "t-mx4ecgln-11mqb9",
@@ -911,10 +916,10 @@
       "id": "t-mx4esfct-cpd1b9",
       "date": "2026-12-01",
       "text": "校内报销造册",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-12-01T16:35:43+08:00",
-      "updatedAt": "2026-12-01T16:35:43+08:00"
+      "updatedAt": "2026-12-10T19:47:01+08:00"
     },
     {
       "id": "t-mx5do7oh-9qhkj0",
@@ -1349,6 +1354,11 @@
       "files": [],
       "links": []
     }
+  },
+  "contacts": [],
+  "wiki": {
+    "categories": [],
+    "pages": []
   },
   "deletedIds": [
     "t-20261119-chuangbangdai",
