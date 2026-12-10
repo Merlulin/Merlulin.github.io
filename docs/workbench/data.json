@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:46:19+08:00",
+  "updatedAt": "2026-12-10T17:46:34+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -332,7 +332,7 @@
       "end": "2026-12-10",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-10T17:46:19+08:00",
+      "updatedAt": "2026-12-10T17:46:34+08:00",
       "subtasks": [
         {
           "id": "s-mxhd8mzs-zcs5ut",
@@ -366,7 +366,15 @@
           "id": "s-mxhd8mzs-e64qcg",
           "text": "科学学科培训",
           "done": false,
-          "updatedAt": "2026-12-10T17:39:50+08:00"
+          "updatedAt": "2026-12-10T17:46:34+08:00",
+          "children": [
+            {
+              "id": "s-mxhdhal1-0odbs0",
+              "text": "上平台方案确定",
+              "done": false,
+              "updatedAt": "2026-12-10T17:46:34+08:00"
+            }
+          ]
         }
       ]
     }
