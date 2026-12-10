@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:13:41+08:00",
+  "updatedAt": "2026-12-10T23:14:10+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1500,22 +1500,10 @@
             "tip": ""
           }
         ],
-        "materials": [
-          {
-            "id": "wm-mxhp5yyb-2v9m0t",
-            "type": "file",
-            "name": "AI大家庭_课件图.html",
-            "path": "docs/workbench/wiki-files/wp-longwan-training-process/mxhp5wzx-3ag6n-AI大家庭_课件图.html",
-            "sha": "5d22e576665c9c6eaa4cd16ba0a4d70ade693c67",
-            "size": 12548,
-            "note": "",
-            "createdAt": "2026-12-10T23:13:41+08:00",
-            "updatedAt": "2026-12-10T23:13:41+08:00"
-          }
-        ],
+        "materials": [],
         "body": "协议文本后续上传后，补入「常用材料与模板」。",
         "createdAt": "2026-12-10T23:15:00+08:00",
-        "updatedAt": "2026-12-10T23:13:41+08:00"
+        "updatedAt": "2026-12-10T23:14:10+08:00"
       }
     ]
   },
