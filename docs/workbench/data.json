@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T17:37:58+08:00",
+  "updatedAt": "2026-12-10T17:39:50+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -320,6 +320,37 @@
           "text": "初版审核",
           "done": false,
           "updatedAt": "2026-12-10T14:13:37+08:00"
+        }
+      ]
+    },
+    {
+      "id": "p-mxhd8mzs-aj8gye",
+      "name": "[龙湾] 27年规划项目",
+      "workTitle": "龙湾",
+      "detail": "27年规划项目",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "progress": 0,
+      "status": "进行中",
+      "updatedAt": "2026-12-10T17:39:50+08:00",
+      "subtasks": [
+        {
+          "id": "s-mxhd8mzs-zcs5ut",
+          "text": "全区AI比武",
+          "done": false,
+          "updatedAt": "2026-12-10T17:39:50+08:00"
+        },
+        {
+          "id": "s-mxhd8mzs-ossece",
+          "text": "领航学校培训",
+          "done": false,
+          "updatedAt": "2026-12-10T17:39:50+08:00"
+        },
+        {
+          "id": "s-mxhd8mzs-e64qcg",
+          "text": "科学学科培训",
+          "done": false,
+          "updatedAt": "2026-12-10T17:39:50+08:00"
         }
       ]
     }
