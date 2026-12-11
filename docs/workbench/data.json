@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:02:26+08:00",
+  "updatedAt": "2026-12-11T15:02:36+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1916,11 +1916,11 @@
     "categories": [
       {
         "id": "wc-training-songjiao",
-        "name": "培训与送教",
+        "name": "培训",
         "parentId": "",
         "order": 1,
         "createdAt": "2026-12-10T23:15:00+08:00",
-        "updatedAt": "2026-12-10T23:15:00+08:00"
+        "updatedAt": "2026-12-11T15:02:36+08:00"
       }
     ],
     "pages": [
