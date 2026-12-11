@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:47:27+08:00",
+  "updatedAt": "2026-12-11T13:47:33+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1300,6 +1300,19 @@
       "detail": "巡校调研问卷",
       "projectId": "p-mxhd8mzs-aj8gye",
       "subtaskId": "s-mxhdgzp4-flr1s5"
+    },
+    {
+      "id": "t-mxikdsd1-qj3ln8",
+      "date": "2026-12-11",
+      "text": "[龙湾] 上平台方案确定",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-11T13:47:33+08:00",
+      "updatedAt": "2026-12-11T13:47:33+08:00",
+      "workTitle": "龙湾",
+      "detail": "上平台方案确定",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxhdhal1-0odbs0"
     }
   ],
   "blockers": [
