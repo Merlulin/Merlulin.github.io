@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:00:35+08:00",
+  "updatedAt": "2026-12-11T15:00:51+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -325,13 +325,14 @@
       "end": "2026-12-31",
       "progress": 0,
       "status": "进行中",
-      "updatedAt": "2026-12-10T14:13:37+08:00",
+      "updatedAt": "2026-12-11T15:00:51+08:00",
       "subtasks": [
         {
           "id": "s-mxh5vg2n-rybvn1",
-          "text": "初版审核",
+          "text": "初版制作",
           "done": false,
-          "updatedAt": "2026-12-10T14:13:37+08:00"
+          "updatedAt": "2026-12-11T15:00:51+08:00",
+          "children": []
         }
       ]
     },
