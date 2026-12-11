@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T23:14:44+08:00",
+  "updatedAt": "2026-12-11T08:22:37+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -476,6 +476,17 @@
       "detail": "线下面谈",
       "start": 14,
       "end": 16
+    },
+    {
+      "id": "e-mxi8rx1g-z9dhs6",
+      "date": "2026-12-11",
+      "title": "[会议] 单考单招监考会",
+      "workTitle": "会议",
+      "detail": "单考单招监考会",
+      "start": 10,
+      "end": 11,
+      "location": "学分银行",
+      "updatedAt": "2026-12-11T08:22:37+08:00"
     }
   ],
   "todos": [
