@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:46:46+08:00",
+  "updatedAt": "2026-12-11T13:47:25+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1274,6 +1274,19 @@
       "updatedAt": "2026-12-11T13:45:35+08:00",
       "workTitle": "财务",
       "detail": "纸质材料上交（龙湾校内+校外，军休）"
+    },
+    {
+      "id": "t-mxikdlmi-scj6cy",
+      "date": "2026-12-11",
+      "text": "[龙湾] 方案制作",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-11T13:47:25+08:00",
+      "updatedAt": "2026-12-11T13:47:25+08:00",
+      "workTitle": "龙湾",
+      "detail": "方案制作",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxhdgl5a-18dly6"
     }
   ],
   "blockers": [
