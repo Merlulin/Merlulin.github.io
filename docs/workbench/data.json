@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:02:36+08:00",
+  "updatedAt": "2026-12-12T08:21:48+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1339,6 +1339,17 @@
       "detail": "上平台方案确定",
       "projectId": "p-mxhd8mzs-aj8gye",
       "subtaskId": "s-mxhdhal1-0odbs0"
+    },
+    {
+      "id": "t-mxjo6pt3-bvao7k",
+      "date": "2026-12-12",
+      "text": "[教学] 大数据班级（AI+游戏备课）",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-12T08:21:48+08:00",
+      "updatedAt": "2026-12-12T08:21:48+08:00",
+      "workTitle": "教学",
+      "detail": "大数据班级（AI+游戏备课）"
     }
   ],
   "blockers": [
