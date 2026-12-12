@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:41:58+08:00",
+  "updatedAt": "2026-12-12T13:42:00+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1355,10 +1355,10 @@
       "id": "t-mxjzmg5v-hydnd3",
       "date": "2026-12-12",
       "text": "[日常] 年度总结",
-      "done": false,
+      "done": true,
       "order": 4,
       "orderAt": "2026-12-12T13:41:58+08:00",
-      "updatedAt": "2026-12-12T13:41:58+08:00",
+      "updatedAt": "2026-12-12T13:42:00+08:00",
       "workTitle": "日常",
       "detail": "年度总结"
     }
