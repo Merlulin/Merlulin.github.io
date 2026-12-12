@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:55:58+08:00",
+  "updatedAt": "2026-12-12T15:56:02+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -355,7 +355,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 17,
+      "progress": 33,
       "status": "进行中",
       "subtasks": [
         {
@@ -396,13 +396,14 @@
             {
               "id": "s-mxhdhal1-0odbs0",
               "text": "上平台方案确定",
-              "done": false,
-              "updatedAt": "2026-12-10T17:46:34+08:00"
+              "done": true,
+              "updatedAt": "2026-12-12T15:56:02+08:00",
+              "children": []
             }
           ]
         }
       ],
-      "updatedAt": "2026-12-12T15:55:58+08:00"
+      "updatedAt": "2026-12-12T15:56:02+08:00"
     }
   ],
   "events": [
@@ -1305,10 +1306,10 @@
       "id": "t-mxikdlmi-scj6cy",
       "date": "2026-12-12",
       "text": "[龙湾] 方案制作",
-      "done": true,
-      "order": 1,
-      "orderAt": "2026-12-12T08:21:52+08:00",
-      "updatedAt": "2026-12-12T15:55:58+08:00",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-12T15:56:01+08:00",
+      "updatedAt": "2026-12-12T15:56:01+08:00",
       "workTitle": "龙湾",
       "detail": "方案制作",
       "projectId": "p-mxhd8mzs-aj8gye",
@@ -1331,10 +1332,10 @@
       "id": "t-mxikdsd1-qj3ln8",
       "date": "2026-12-12",
       "text": "[龙湾] 上平台方案确定",
-      "done": false,
+      "done": true,
       "order": 2,
       "orderAt": "2026-12-12T08:21:52+08:00",
-      "updatedAt": "2026-12-12T08:21:52+08:00",
+      "updatedAt": "2026-12-12T15:56:02+08:00",
       "workTitle": "龙湾",
       "detail": "上平台方案确定",
       "projectId": "p-mxhd8mzs-aj8gye",
