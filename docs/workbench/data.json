@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:42:00+08:00",
+  "updatedAt": "2026-12-12T15:55:58+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -355,7 +355,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 0,
+      "progress": 17,
       "status": "进行中",
       "subtasks": [
         {
@@ -367,8 +367,8 @@
             {
               "id": "s-mxhdgl5a-18dly6",
               "text": "方案制作",
-              "done": false,
-              "updatedAt": "2026-12-11T13:47:51+08:00",
+              "done": true,
+              "updatedAt": "2026-12-12T15:55:58+08:00",
               "children": []
             }
           ]
@@ -402,7 +402,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-11T13:47:51+08:00"
+      "updatedAt": "2026-12-12T15:55:58+08:00"
     }
   ],
   "events": [
@@ -1305,10 +1305,10 @@
       "id": "t-mxikdlmi-scj6cy",
       "date": "2026-12-12",
       "text": "[龙湾] 方案制作",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-12T08:21:52+08:00",
-      "updatedAt": "2026-12-12T08:21:52+08:00",
+      "updatedAt": "2026-12-12T15:55:58+08:00",
       "workTitle": "龙湾",
       "detail": "方案制作",
       "projectId": "p-mxhd8mzs-aj8gye",
