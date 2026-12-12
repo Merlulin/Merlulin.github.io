@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:56:02+08:00",
+  "updatedAt": "2026-12-12T15:56:05+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -355,7 +355,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 33,
+      "progress": 17,
       "status": "进行中",
       "subtasks": [
         {
@@ -367,8 +367,8 @@
             {
               "id": "s-mxhdgl5a-18dly6",
               "text": "方案制作",
-              "done": true,
-              "updatedAt": "2026-12-12T15:55:58+08:00",
+              "done": false,
+              "updatedAt": "2026-12-12T15:56:05+08:00",
               "children": []
             }
           ]
@@ -403,7 +403,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-12T15:56:02+08:00"
+      "updatedAt": "2026-12-12T15:56:05+08:00"
     }
   ],
   "events": [
