@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T15:56:05+08:00",
+  "updatedAt": "2026-12-14T00:02:08+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1345,10 +1345,10 @@
       "id": "t-mxjo6pt3-bvao7k",
       "date": "2026-12-12",
       "text": "[教学] 大数据班级（AI+游戏备课）",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-12T08:21:52+08:00",
-      "updatedAt": "2026-12-12T08:21:52+08:00",
+      "updatedAt": "2026-12-14T00:02:08+08:00",
       "workTitle": "教学",
       "detail": "大数据班级（AI+游戏备课）"
     },
