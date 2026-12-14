@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:29:08+08:00",
+  "updatedAt": "2026-12-14T08:29:09+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1405,6 +1405,19 @@
       "detail": "上平台方案确定",
       "projectId": "p-mxhd8mzs-aj8gye",
       "subtaskId": "s-mxmjbhyz-0ryoec"
+    },
+    {
+      "id": "t-mxmjbv1u-5t90cq",
+      "date": "2026-12-14",
+      "text": "[龙湾] 上平台方案确定",
+      "done": false,
+      "order": 5,
+      "orderAt": "2026-12-14T08:29:09+08:00",
+      "updatedAt": "2026-12-14T08:29:09+08:00",
+      "workTitle": "龙湾",
+      "detail": "上平台方案确定",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxhdhal1-0odbs0"
     }
   ],
   "blockers": [
