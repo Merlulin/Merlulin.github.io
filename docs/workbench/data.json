@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T09:05:11+08:00",
+  "updatedAt": "2026-12-14T11:11:56+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1392,10 +1392,10 @@
       "id": "t-mxmjaayl-x9nij8",
       "date": "2026-12-14",
       "text": "[日常] AI应用服务申报书",
-      "done": false,
+      "done": true,
       "order": 5,
       "orderAt": "2026-12-14T08:29:45+08:00",
-      "updatedAt": "2026-12-14T08:29:45+08:00",
+      "updatedAt": "2026-12-14T11:11:56+08:00",
       "workTitle": "日常",
       "detail": "AI应用服务申报书"
     },
