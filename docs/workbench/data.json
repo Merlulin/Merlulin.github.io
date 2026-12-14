@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:28:27+08:00",
+  "updatedAt": "2026-12-14T08:28:37+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1386,6 +1386,19 @@
       "updatedAt": "2026-12-14T08:27:56+08:00",
       "workTitle": "日常",
       "detail": "AI应用服务申报书"
+    },
+    {
+      "id": "t-mxmjb6sf-fh0r2c",
+      "date": "2026-12-14",
+      "text": "[龙湾] 领航学校培训",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-14T08:28:37+08:00",
+      "updatedAt": "2026-12-14T08:28:37+08:00",
+      "workTitle": "龙湾",
+      "detail": "领航学校培训",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxhd8mzs-ossece"
     }
   ],
   "blockers": [
