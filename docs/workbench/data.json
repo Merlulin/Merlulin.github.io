@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:29:50+08:00",
+  "updatedAt": "2026-12-14T08:30:20+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -379,7 +379,7 @@
           "id": "s-mxhd8mzs-ossece",
           "text": "领航学校培训",
           "done": false,
-          "updatedAt": "2026-12-14T08:28:52+08:00",
+          "updatedAt": "2026-12-14T08:30:20+08:00",
           "children": [
             {
               "id": "s-mxhdgzp4-flr1s5",
@@ -392,6 +392,12 @@
               "text": "上平台方案确定",
               "done": false,
               "updatedAt": "2026-12-14T08:28:52+08:00"
+            },
+            {
+              "id": "s-mxmjddrw-zi8n20",
+              "text": "巡校方案",
+              "done": false,
+              "updatedAt": "2026-12-14T08:30:20+08:00"
             }
           ]
         },
@@ -411,7 +417,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-14T08:28:52+08:00"
+      "updatedAt": "2026-12-14T08:30:20+08:00"
     }
   ],
   "events": [
