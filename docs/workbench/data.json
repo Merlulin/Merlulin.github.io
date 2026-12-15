@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:50:14+08:00",
+  "updatedAt": "2026-12-15T15:35:29+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1463,10 +1463,10 @@
       "id": "t-mxo83fmd-ykbl8a",
       "date": "2026-12-15",
       "text": "[日常] 部门创新亮点工作",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-15T12:50:14+08:00",
-      "updatedAt": "2026-12-15T12:50:14+08:00",
+      "updatedAt": "2026-12-15T15:35:29+08:00",
       "workTitle": "日常",
       "detail": "部门创新亮点工作"
     }
