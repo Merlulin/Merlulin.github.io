@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T09:45:36+08:00",
+  "updatedAt": "2026-12-15T12:49:47+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1321,10 +1321,10 @@
       "id": "t-mxikdlmi-scj6cy",
       "date": "2026-12-15",
       "text": "[龙湾] 比赛方案制作",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-15T08:35:21+08:00",
-      "updatedAt": "2026-12-15T08:35:21+08:00",
+      "updatedAt": "2026-12-15T12:49:47+08:00",
       "workTitle": "龙湾",
       "detail": "比赛方案制作",
       "projectId": "p-mxhd8mzs-aj8gye",
