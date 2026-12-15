@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:54:14+08:00",
+  "updatedAt": "2026-12-15T08:33:47+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1459,10 +1459,16 @@
     {
       "id": "b-mx8c7lb9-ysftc9",
       "title": "情况说明签订，补协议",
-      "status": "open",
+      "status": "resolved",
       "createdAt": "2026-12-04T10:01:06+08:00",
-      "updatedAt": "2026-12-04T10:01:06+08:00",
-      "todoId": "t-mx719tu4-7m5y0i"
+      "updatedAt": "2026-12-15T08:33:47+08:00",
+      "todoId": "t-mx719tu4-7m5y0i",
+      "resolvedAt": "2026-12-15T08:33:00+08:00",
+      "resolution": {
+        "note": "已签约",
+        "resolvedAt": "2026-12-15T08:33:00+08:00",
+        "updatedAt": "2026-12-15T08:33:47+08:00"
+      }
     },
     {
       "id": "b-mx8md975-54cd1c",
