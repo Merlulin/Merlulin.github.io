@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:57:16+08:00",
+  "updatedAt": "2026-12-16T08:57:25+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1491,6 +1491,16 @@
       "updatedAt": "2026-12-16T08:57:16+08:00",
       "workTitle": "教学",
       "detail": "人工智能（第八课）"
+    },
+    {
+      "id": "t-mxpf7xgr-lobvvl",
+      "date": "2026-12-16",
+      "text": "[日常]",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-16T08:57:25+08:00",
+      "updatedAt": "2026-12-16T08:57:25+08:00",
+      "workTitle": "日常"
     }
   ],
   "blockers": [
