@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:20:03+08:00",
+  "updatedAt": "2026-12-16T09:20:21+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -357,7 +357,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 25,
+      "progress": 22,
       "status": "进行中",
       "subtasks": [
         {
@@ -379,7 +379,7 @@
           "id": "s-mxhd8mzs-ossece",
           "text": "领航学校培训",
           "done": false,
-          "updatedAt": "2026-12-14T08:30:20+08:00",
+          "updatedAt": "2026-12-16T09:20:21+08:00",
           "children": [
             {
               "id": "s-mxhdgzp4-flr1s5",
@@ -399,6 +399,12 @@
               "text": "巡校方案",
               "done": false,
               "updatedAt": "2026-12-14T08:30:20+08:00"
+            },
+            {
+              "id": "s-mxpg1f3x-mki2a5",
+              "text": "发给育文科长审查",
+              "done": false,
+              "updatedAt": "2026-12-16T09:20:21+08:00"
             }
           ]
         },
@@ -418,7 +424,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-14T23:53:40+08:00"
+      "updatedAt": "2026-12-16T09:20:21+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
