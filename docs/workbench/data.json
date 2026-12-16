@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:31:10+08:00",
+  "updatedAt": "2026-12-16T08:57:14+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1485,10 +1485,10 @@
       "id": "t-mxpea6bx-hlor9l",
       "date": "2026-12-16",
       "text": "[教学] 人工智能（第八课）",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-12-16T08:31:10+08:00",
-      "updatedAt": "2026-12-16T08:31:10+08:00",
+      "updatedAt": "2026-12-16T08:57:14+08:00",
       "workTitle": "教学",
       "detail": "人工智能（第八课）"
     }
