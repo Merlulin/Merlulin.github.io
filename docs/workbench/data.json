@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:20:21+08:00",
+  "updatedAt": "2026-12-16T09:20:23+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -357,7 +357,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 22,
+      "progress": 33,
       "status": "进行中",
       "subtasks": [
         {
@@ -403,8 +403,9 @@
             {
               "id": "s-mxpg1f3x-mki2a5",
               "text": "发给育文科长审查",
-              "done": false,
-              "updatedAt": "2026-12-16T09:20:21+08:00"
+              "done": true,
+              "updatedAt": "2026-12-16T09:20:23+08:00",
+              "children": []
             }
           ]
         },
@@ -424,7 +425,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-16T09:20:21+08:00"
+      "updatedAt": "2026-12-16T09:20:23+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
