@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T20:03:34+08:00",
+  "updatedAt": "2026-12-18T08:35:13+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -357,7 +357,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 60,
+      "progress": 70,
       "status": "进行中",
       "subtasks": [
         {
@@ -376,8 +376,9 @@
             {
               "id": "s-mxr3tsvf-pvt0oh",
               "text": "通知拟定",
-              "done": false,
-              "updatedAt": "2026-12-17T13:14:03+08:00"
+              "done": true,
+              "updatedAt": "2026-12-18T08:35:13+08:00",
+              "children": []
             }
           ]
         },
@@ -433,7 +434,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-17T20:03:34+08:00"
+      "updatedAt": "2026-12-18T08:35:13+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
@@ -1568,10 +1569,10 @@
       "id": "t-mxr3tu31-nzmeg1",
       "date": "2026-12-17",
       "text": "[龙湾] 通知拟定",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-17T13:14:08+08:00",
-      "updatedAt": "2026-12-17T13:14:08+08:00",
+      "updatedAt": "2026-12-18T08:35:13+08:00",
       "workTitle": "龙湾",
       "detail": "通知拟定",
       "projectId": "p-mxhd8mzs-aj8gye",
