@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:35:38+08:00",
+  "updatedAt": "2026-12-18T08:35:59+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -357,7 +357,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 64,
+      "progress": 58,
       "status": "进行中",
       "subtasks": [
         {
@@ -428,7 +428,7 @@
           "id": "s-mxhd8mzs-e64qcg",
           "text": "科学学科培训",
           "done": false,
-          "updatedAt": "2026-12-10T17:46:34+08:00",
+          "updatedAt": "2026-12-18T08:35:59+08:00",
           "children": [
             {
               "id": "s-mxhdhal1-0odbs0",
@@ -436,11 +436,17 @@
               "done": true,
               "updatedAt": "2026-12-17T20:03:34+08:00",
               "children": []
+            },
+            {
+              "id": "s-mxs9c2c5-d2p3s7",
+              "text": "方案给林孝亮老师审查",
+              "done": false,
+              "updatedAt": "2026-12-18T08:35:59+08:00"
             }
           ]
         }
       ],
-      "updatedAt": "2026-12-18T08:35:38+08:00"
+      "updatedAt": "2026-12-18T08:35:59+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
