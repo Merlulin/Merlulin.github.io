@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:40:21+08:00",
+  "updatedAt": "2026-12-18T15:40:29+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1637,6 +1637,19 @@
       "detail": "token工厂概念梳理",
       "projectId": "p-huang-ppt-202611",
       "subtaskId": "s-mxs9cznl-bjngqh"
+    },
+    {
+      "id": "t-mxsohz3e-z1gfni",
+      "date": "2026-12-18",
+      "text": "[龙湾] 全区AI比武",
+      "done": false,
+      "order": 1,
+      "orderAt": "2026-12-18T15:40:29+08:00",
+      "updatedAt": "2026-12-18T15:40:29+08:00",
+      "workTitle": "龙湾",
+      "detail": "全区AI比武",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxhd8mzs-zcs5ut"
     }
   ],
   "blockers": [
