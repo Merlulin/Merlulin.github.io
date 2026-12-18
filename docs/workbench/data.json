@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:36:49+08:00",
+  "updatedAt": "2026-12-18T08:39:03+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -331,9 +331,9 @@
       "detail": "人工智能工作激励方案",
       "start": "2026-12-10",
       "end": "2026-12-31",
-      "progress": 33,
+      "progress": 67,
       "status": "进行中",
-      "updatedAt": "2026-12-11T15:01:22+08:00",
+      "updatedAt": "2026-12-18T08:39:03+08:00",
       "subtasks": [
         {
           "id": "s-mxh5vg2n-rybvn1",
@@ -345,8 +345,9 @@
         {
           "id": "s-mxin082f-jodrui",
           "text": "初版审核",
-          "done": false,
-          "updatedAt": "2026-12-11T15:00:59+08:00"
+          "done": true,
+          "updatedAt": "2026-12-18T08:39:03+08:00",
+          "children": []
         },
         {
           "id": "s-mxin0pkw-vgqm1b",
