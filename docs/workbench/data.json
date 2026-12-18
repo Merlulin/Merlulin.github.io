@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:40:49+08:00",
+  "updatedAt": "2026-12-18T15:40:52+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -364,14 +364,14 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 77,
+      "progress": 71,
       "status": "进行中",
       "subtasks": [
         {
           "id": "s-mxhd8mzs-zcs5ut",
           "text": "全区AI比武",
           "done": false,
-          "updatedAt": "2026-12-18T15:40:40+08:00",
+          "updatedAt": "2026-12-18T15:40:52+08:00",
           "children": [
             {
               "id": "s-mxhdgl5a-18dly6",
@@ -393,6 +393,12 @@
               "done": true,
               "updatedAt": "2026-12-18T15:40:47+08:00",
               "children": []
+            },
+            {
+              "id": "s-mxsoih2p-7kt2k6",
+              "text": "定稿",
+              "done": false,
+              "updatedAt": "2026-12-18T15:40:52+08:00"
             }
           ]
         },
@@ -462,7 +468,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-18T15:40:47+08:00"
+      "updatedAt": "2026-12-18T15:40:52+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
