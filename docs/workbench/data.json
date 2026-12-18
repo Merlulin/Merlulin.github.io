@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:40:52+08:00",
+  "updatedAt": "2026-12-18T15:41:39+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -364,7 +364,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 71,
+      "progress": 67,
       "status": "进行中",
       "subtasks": [
         {
@@ -406,7 +406,7 @@
           "id": "s-mxhd8mzs-ossece",
           "text": "领航学校培训",
           "done": false,
-          "updatedAt": "2026-12-18T08:35:38+08:00",
+          "updatedAt": "2026-12-18T15:41:39+08:00",
           "children": [
             {
               "id": "s-mxhdgzp4-flr1s5",
@@ -442,6 +442,12 @@
               "done": true,
               "updatedAt": "2026-12-18T15:40:19+08:00",
               "children": []
+            },
+            {
+              "id": "s-mxsojh32-po3ho4",
+              "text": "巡校方案给李主任查阅",
+              "done": false,
+              "updatedAt": "2026-12-18T15:41:39+08:00"
             }
           ]
         },
@@ -468,7 +474,7 @@
           ]
         }
       ],
-      "updatedAt": "2026-12-18T15:40:52+08:00"
+      "updatedAt": "2026-12-18T15:41:39+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
