@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:36:02+08:00",
+  "updatedAt": "2026-12-18T08:36:03+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1615,6 +1615,19 @@
       "detail": "方案给林孝亮老师审查",
       "projectId": "p-mxhd8mzs-aj8gye",
       "subtaskId": "s-mxs9c2c5-d2p3s7"
+    },
+    {
+      "id": "t-mxs9c5mn-rf5y4k",
+      "date": "2026-12-18",
+      "text": "[龙湾] 巡校方案优化",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-18T08:36:03+08:00",
+      "updatedAt": "2026-12-18T08:36:03+08:00",
+      "workTitle": "龙湾",
+      "detail": "巡校方案优化",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxs9blql-iz1j5i"
     }
   ],
   "blockers": [
