@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T08:36:11+08:00",
+  "updatedAt": "2026-12-18T08:36:42+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -92,7 +92,7 @@
       "detail": "黄书记的PPT",
       "start": "2026-11-09",
       "end": "2026-12-20",
-      "progress": 67,
+      "progress": 57,
       "status": "进行中",
       "tags": [],
       "subtasks": [
@@ -134,9 +134,15 @@
           "done": true,
           "updatedAt": "2026-12-05T16:08:47+08:00",
           "children": []
+        },
+        {
+          "id": "s-mxs9cznl-bjngqh",
+          "text": "token工厂概念梳理",
+          "done": false,
+          "updatedAt": "2026-12-18T08:36:42+08:00"
         }
       ],
-      "updatedAt": "2026-12-14T00:02:35+08:00"
+      "updatedAt": "2026-12-18T08:36:42+08:00"
     },
     {
       "id": "p-mwx8pksu-3tpyh0",
