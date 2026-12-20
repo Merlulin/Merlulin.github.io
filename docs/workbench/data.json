@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:24:20+08:00",
+  "updatedAt": "2026-12-20T19:24:43+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1734,6 +1734,17 @@
       "updatedAt": "2026-12-20T17:24:20+08:00",
       "workTitle": "日常",
       "detail": "给黄书记讲Token工厂概念"
+    },
+    {
+      "id": "t-mxvre1b6-gocx0o",
+      "date": "2026-12-20",
+      "text": "[方案] 理事提案",
+      "done": false,
+      "order": 0,
+      "orderAt": "2026-12-20T19:24:43+08:00",
+      "updatedAt": "2026-12-20T19:24:43+08:00",
+      "workTitle": "方案",
+      "detail": "理事提案"
     }
   ],
   "blockers": [
