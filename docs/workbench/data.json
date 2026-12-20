@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:34:05+08:00",
+  "updatedAt": "2026-12-20T16:34:25+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1690,6 +1690,16 @@
       "updatedAt": "2026-12-20T16:34:05+08:00",
       "workTitle": "省科联",
       "detail": "科普送教协会提案"
+    },
+    {
+      "id": "t-mxvlb1d3-nsif0d",
+      "date": "2026-12-21",
+      "text": "[日常]",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-20T16:34:25+08:00",
+      "updatedAt": "2026-12-20T16:34:25+08:00",
+      "workTitle": "日常"
     }
   ],
   "blockers": [
