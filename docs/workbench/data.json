@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:28:26+08:00",
+  "updatedAt": "2026-12-20T16:28:43+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1664,6 +1664,19 @@
       "detail": "token工厂概念梳理",
       "projectId": "p-huang-ppt-202611",
       "subtaskId": "s-mxs9cznl-bjngqh"
+    },
+    {
+      "id": "t-mxvl3p6h-01aivl",
+      "date": "2026-12-20",
+      "text": "[AI+教育] 给省开上报",
+      "done": false,
+      "order": 0,
+      "orderAt": "2026-12-20T16:28:43+08:00",
+      "updatedAt": "2026-12-20T16:28:43+08:00",
+      "workTitle": "AI+教育",
+      "detail": "给省开上报",
+      "projectId": "p-mx8ceiqx-5jo4id",
+      "subtaskId": "s-mxef427y-86ol0i"
     }
   ],
   "blockers": [
