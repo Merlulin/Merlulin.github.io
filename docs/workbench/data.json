@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:35:09+08:00",
+  "updatedAt": "2026-12-20T16:35:33+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1712,6 +1712,17 @@
       "updatedAt": "2026-12-20T16:35:09+08:00",
       "workTitle": "龙湾",
       "detail": "对接上平台项目"
+    },
+    {
+      "id": "t-mxvlci0n-5fsfgp",
+      "date": "2026-12-21",
+      "text": "[教学] 人工智能（备课）",
+      "done": false,
+      "order": 4,
+      "orderAt": "2026-12-20T16:35:33+08:00",
+      "updatedAt": "2026-12-20T16:35:33+08:00",
+      "workTitle": "教学",
+      "detail": "人工智能（备课）"
     }
   ],
   "blockers": [
