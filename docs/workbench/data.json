@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:28:43+08:00",
+  "updatedAt": "2026-12-20T16:29:34+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1677,6 +1677,19 @@
       "detail": "给省开上报",
       "projectId": "p-mx8ceiqx-5jo4id",
       "subtaskId": "s-mxef427y-86ol0i"
+    },
+    {
+      "id": "t-mxvl4soz-xqc28h",
+      "date": "2026-12-20",
+      "text": "[龙湾] 巡校定稿",
+      "done": false,
+      "order": 1,
+      "orderAt": "2026-12-20T16:29:34+08:00",
+      "updatedAt": "2026-12-20T16:29:34+08:00",
+      "workTitle": "龙湾",
+      "detail": "巡校定稿",
+      "projectId": "p-mxhd8mzs-aj8gye",
+      "subtaskId": "s-mxsojq70-fz06yb"
     }
   ],
   "blockers": [
