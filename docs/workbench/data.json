@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:34:39+08:00",
+  "updatedAt": "2026-12-20T16:35:09+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1701,6 +1701,17 @@
       "updatedAt": "2026-12-20T16:34:39+08:00",
       "workTitle": "日常",
       "detail": "对接巡校和赛事工作"
+    },
+    {
+      "id": "t-mxvlbz97-y08ycp",
+      "date": "2026-12-21",
+      "text": "[龙湾] 对接上平台项目",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-20T16:35:09+08:00",
+      "updatedAt": "2026-12-20T16:35:09+08:00",
+      "workTitle": "龙湾",
+      "detail": "对接上平台项目"
     }
   ],
   "blockers": [
