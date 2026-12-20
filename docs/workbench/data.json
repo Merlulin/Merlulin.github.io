@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T19:25:18+08:00",
+  "updatedAt": "2026-12-20T23:31:18+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1739,10 +1739,10 @@
       "id": "t-mxvre1b6-gocx0o",
       "date": "2026-12-20",
       "text": "[方案] 理事提案",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-20T19:24:43+08:00",
-      "updatedAt": "2026-12-20T19:24:43+08:00",
+      "updatedAt": "2026-12-20T23:31:18+08:00",
       "workTitle": "方案",
       "detail": "理事提案"
     },
