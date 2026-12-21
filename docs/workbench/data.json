@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T22:50:10+08:00",
+  "updatedAt": "2026-12-21T22:50:17+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1806,10 +1806,10 @@
       "id": "t-mxwvy8w4-pjbgfh",
       "date": "2026-12-22",
       "text": "[日常] 高质量可持续发展文稿",
-      "done": false,
+      "done": true,
       "order": 3,
       "orderAt": "2026-12-21T20:48:09+08:00",
-      "updatedAt": "2026-12-21T20:48:09+08:00",
+      "updatedAt": "2026-12-21T22:50:17+08:00",
       "workTitle": "日常",
       "detail": "高质量可持续发展文稿"
     },
