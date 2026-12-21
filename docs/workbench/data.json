@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:44:40+08:00",
+  "updatedAt": "2026-12-21T16:43:06+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1683,23 +1683,23 @@
     },
     {
       "id": "t-mxvlam4y-jssvoz",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "text": "[省科联] 科普送教协会提案",
       "done": false,
-      "order": 3,
-      "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
+      "order": 4,
+      "orderAt": "2026-12-21T16:42:51+08:00",
+      "updatedAt": "2026-12-21T16:42:51+08:00",
       "workTitle": "省科联",
       "detail": "科普送教协会提案"
     },
     {
       "id": "t-mxvlb1d3-nsif0d",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "text": "[日常] 对接巡校和赛事工作",
       "done": false,
-      "order": 2,
-      "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
+      "order": 3,
+      "orderAt": "2026-12-21T16:42:46+08:00",
+      "updatedAt": "2026-12-21T16:42:46+08:00",
       "workTitle": "日常",
       "detail": "对接巡校和赛事工作"
     },
@@ -1727,12 +1727,12 @@
     },
     {
       "id": "t-mxvn369g-rcnop9",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "text": "[日常] 给黄书记讲Token工厂概念",
       "done": false,
-      "order": 4,
-      "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
+      "order": 5,
+      "orderAt": "2026-12-21T16:43:06+08:00",
+      "updatedAt": "2026-12-21T16:43:06+08:00",
       "workTitle": "日常",
       "detail": "给黄书记讲Token工厂概念"
     },
@@ -1792,17 +1792,6 @@
       "detail": "先私聊各个学院的负责人，获取人工智能的数据信息"
     },
     {
-      "id": "t-mxwsbapy-emzulx",
-      "date": "2026-12-21",
-      "text": "[日常] 人工智能工作汇总工作量梳理成100字内容",
-      "done": false,
-      "order": 6,
-      "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
-      "workTitle": "日常",
-      "detail": "人工智能工作汇总工作量梳理成100字内容"
-    },
-    {
       "id": "t-mxwvy1ng-nwma8i",
       "date": "2026-12-21",
       "text": "[日常] 创新亮点100字",
@@ -1828,23 +1817,34 @@
       "id": "t-mxwx1xdp-73l7i0",
       "date": "2026-12-21",
       "text": "[日常] 人工智能工作简报",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
+      "updatedAt": "2026-12-21T16:34:52+08:00",
       "workTitle": "日常",
       "detail": "人工智能工作简报"
     },
     {
       "id": "t-mxwxhm5z-oqgkpc",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "text": "[日常] 和李主任询问（赛事的联系人要不要我们协助，或者就他们自己人弄）",
       "done": false,
-      "order": 7,
-      "orderAt": "2026-12-21T15:03:14+08:00",
-      "updatedAt": "2026-12-21T15:03:14+08:00",
+      "order": 2,
+      "orderAt": "2026-12-21T16:35:23+08:00",
+      "updatedAt": "2026-12-21T16:35:23+08:00",
       "workTitle": "日常",
       "detail": "和李主任询问（赛事的联系人要不要我们协助，或者就他们自己人弄）"
+    },
+    {
+      "id": "t-mxx0rzmj-znvcf0",
+      "date": "2026-12-22",
+      "text": "[日常] 考核表填写",
+      "done": false,
+      "order": 1,
+      "orderAt": "2026-12-21T16:35:16+08:00",
+      "updatedAt": "2026-12-21T16:35:16+08:00",
+      "workTitle": "日常",
+      "detail": "考核表填写"
     }
   ],
   "blockers": [
@@ -2566,6 +2566,7 @@
     "t-mxsohz3e-z1gfni",
     "t-mxvl4upa-45etbt",
     "t-mxvl4soz-xqc28h",
-    "t-mxvl50pq-5gyp06"
+    "t-mxvl50pq-5gyp06",
+    "t-mxwsbapy-emzulx"
   ]
 }
