@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:20:01+08:00",
+  "updatedAt": "2026-12-21T14:20:10+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1812,6 +1812,17 @@
       "updatedAt": "2026-12-21T14:20:01+08:00",
       "workTitle": "日常",
       "detail": "100字"
+    },
+    {
+      "id": "t-mxwvy8w4-pjbgfh",
+      "date": "2026-12-21",
+      "text": "[日常] 高质量持续发展",
+      "done": false,
+      "order": 9,
+      "orderAt": "2026-12-21T14:20:10+08:00",
+      "updatedAt": "2026-12-21T14:20:10+08:00",
+      "workTitle": "日常",
+      "detail": "高质量持续发展"
     }
   ],
   "blockers": [
