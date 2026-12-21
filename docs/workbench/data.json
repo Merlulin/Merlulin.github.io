@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T16:43:06+08:00",
+  "updatedAt": "2026-12-21T20:46:52+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1672,10 +1672,10 @@
       "id": "t-mxvl3p6h-01aivl",
       "date": "2026-12-21",
       "text": "[AI+教育] 给省开上报",
-      "done": true,
-      "order": 4,
-      "orderAt": "2026-12-21T10:57:21+08:00",
-      "updatedAt": "2026-12-21T14:07:24+08:00",
+      "done": false,
+      "order": 6,
+      "orderAt": "2026-12-21T20:46:52+08:00",
+      "updatedAt": "2026-12-21T20:46:52+08:00",
       "workTitle": "AI+教育",
       "detail": "给省开上报",
       "projectId": "p-mx8ceiqx-5jo4id",
