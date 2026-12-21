@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:07:21+08:00",
+  "updatedAt": "2026-12-21T14:07:24+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -306,8 +306,8 @@
       "detail": "2027上平台项目",
       "start": "2026-12-04",
       "end": "2026-12-25",
-      "progress": 50,
-      "status": "进行中",
+      "progress": 100,
+      "status": "已完成",
       "tags": [],
       "subtasks": [
         {
@@ -319,11 +319,12 @@
         {
           "id": "s-mxef427y-86ol0i",
           "text": "给省开上报",
-          "done": false,
-          "updatedAt": "2026-12-08T16:08:57+08:00"
+          "done": true,
+          "updatedAt": "2026-12-21T14:07:24+08:00",
+          "children": []
         }
       ],
-      "updatedAt": "2026-12-20T16:28:16+08:00"
+      "updatedAt": "2026-12-21T14:07:24+08:00"
     },
     {
       "id": "p-mxh5vg2n-leprkh",
@@ -1671,10 +1672,10 @@
       "id": "t-mxvl3p6h-01aivl",
       "date": "2026-12-21",
       "text": "[AI+教育] 给省开上报",
-      "done": false,
+      "done": true,
       "order": 4,
       "orderAt": "2026-12-21T10:57:21+08:00",
-      "updatedAt": "2026-12-21T10:57:21+08:00",
+      "updatedAt": "2026-12-21T14:07:24+08:00",
       "workTitle": "AI+教育",
       "detail": "给省开上报",
       "projectId": "p-mx8ceiqx-5jo4id",
