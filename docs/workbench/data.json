@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:51:18+08:00",
+  "updatedAt": "2026-12-21T10:57:17+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1684,10 +1684,10 @@
       "id": "t-mxvlam4y-jssvoz",
       "date": "2026-12-21",
       "text": "[省科联] 科普送教协会提案",
-      "done": false,
+      "done": true,
       "order": 4,
       "orderAt": "2026-12-21T08:48:39+08:00",
-      "updatedAt": "2026-12-21T08:48:39+08:00",
+      "updatedAt": "2026-12-21T10:57:17+08:00",
       "workTitle": "省科联",
       "detail": "科普送教协会提案"
     },
