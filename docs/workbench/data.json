@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T20:48:37+08:00",
+  "updatedAt": "2026-12-21T22:11:30+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1839,10 +1839,10 @@
       "id": "t-mxx0rzmj-znvcf0",
       "date": "2026-12-22",
       "text": "[日常] 考核表填写",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-21T20:48:09+08:00",
-      "updatedAt": "2026-12-21T20:48:09+08:00",
+      "updatedAt": "2026-12-21T22:11:30+08:00",
       "workTitle": "日常",
       "detail": "考核表填写"
     },
@@ -1948,7 +1948,7 @@
           "source": "auto",
           "sourceKey": "2026-12|table|156mkc2",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
+          "autoSyncedAt": "2026-12-21T21:38:51+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1960,7 +1960,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-04|y12ww1",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
+          "autoSyncedAt": "2026-12-21T21:38:51+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1972,7 +1972,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-04|k2kf82",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
+          "autoSyncedAt": "2026-12-21T21:38:51+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1984,7 +1984,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-07|15b87z2",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
+          "autoSyncedAt": "2026-12-21T21:38:51+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1996,7 +1996,7 @@
           "source": "auto",
           "sourceKey": "2026-12|ongoing|2026-12-01|187vja0",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
+          "autoSyncedAt": "2026-12-21T21:38:51+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         }
@@ -2251,7 +2251,7 @@
           "source": "auto",
           "sourceKey": "2026-12|table|cdx4be",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:25+08:00",
+          "autoSyncedAt": "2026-12-21T21:41:51+08:00",
           "createdAt": "2026-12-11T15:00:25+08:00",
           "updatedAt": "2026-12-11T15:00:25+08:00"
         },
@@ -2263,7 +2263,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-10|kp4btq",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:25+08:00",
+          "autoSyncedAt": "2026-12-21T21:41:51+08:00",
           "createdAt": "2026-12-11T15:00:25+08:00",
           "updatedAt": "2026-12-11T15:00:25+08:00"
         },
@@ -2275,7 +2275,7 @@
           "source": "auto",
           "sourceKey": "2026-12|ongoing|2026-12-01|1l1e9k4",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:25+08:00",
+          "autoSyncedAt": "2026-12-21T21:41:51+08:00",
           "createdAt": "2026-12-11T15:00:25+08:00",
           "updatedAt": "2026-12-11T15:00:25+08:00"
         },
@@ -2287,7 +2287,7 @@
           "source": "auto",
           "sourceKey": "2026-12|ongoing|2026-12-01|33nbro",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:25+08:00",
+          "autoSyncedAt": "2026-12-21T21:41:51+08:00",
           "createdAt": "2026-12-11T15:00:25+08:00",
           "updatedAt": "2026-12-11T15:00:25+08:00"
         }
