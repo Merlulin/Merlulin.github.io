@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:51:05+08:00",
+  "updatedAt": "2026-12-21T15:44:40+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1806,10 +1806,10 @@
       "id": "t-mxwvy1ng-nwma8i",
       "date": "2026-12-21",
       "text": "[日常] 创新亮点100字",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-21T14:51:05+08:00",
-      "updatedAt": "2026-12-21T14:51:05+08:00",
+      "updatedAt": "2026-12-21T15:44:40+08:00",
       "workTitle": "日常",
       "detail": "创新亮点100字"
     },
@@ -1834,6 +1834,17 @@
       "updatedAt": "2026-12-21T14:51:05+08:00",
       "workTitle": "日常",
       "detail": "人工智能工作简报"
+    },
+    {
+      "id": "t-mxwxhm5z-oqgkpc",
+      "date": "2026-12-21",
+      "text": "[日常] 和李主任询问（赛事的联系人要不要我们协助，或者就他们自己人弄）",
+      "done": false,
+      "order": 7,
+      "orderAt": "2026-12-21T15:03:14+08:00",
+      "updatedAt": "2026-12-21T15:03:14+08:00",
+      "workTitle": "日常",
+      "detail": "和李主任询问（赛事的联系人要不要我们协助，或者就他们自己人弄）"
     }
   ],
   "blockers": [
@@ -1926,7 +1937,7 @@
           "source": "auto",
           "sourceKey": "2026-12|table|156mkc2",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-10T13:43:43+08:00",
+          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1938,7 +1949,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-04|y12ww1",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-10T13:43:43+08:00",
+          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1950,7 +1961,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-04|k2kf82",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-10T13:43:43+08:00",
+          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1962,7 +1973,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-07|15b87z2",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-10T13:43:43+08:00",
+          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         },
@@ -1974,7 +1985,7 @@
           "source": "auto",
           "sourceKey": "2026-12|ongoing|2026-12-01|187vja0",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-10T13:43:43+08:00",
+          "autoSyncedAt": "2026-12-21T15:16:58+08:00",
           "createdAt": "2026-12-10T13:43:43+08:00",
           "updatedAt": "2026-12-10T13:43:43+08:00"
         }
@@ -2031,7 +2042,7 @@
           "source": "auto",
           "sourceKey": "2026-12|table|ucwbvp",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:18+08:00",
+          "autoSyncedAt": "2026-12-21T15:15:49+08:00",
           "createdAt": "2026-12-10T23:14:44+08:00",
           "updatedAt": "2026-12-10T23:14:44+08:00"
         },
@@ -2043,7 +2054,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-07|77rhrl",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:18+08:00",
+          "autoSyncedAt": "2026-12-21T15:15:49+08:00",
           "createdAt": "2026-12-10T23:14:44+08:00",
           "updatedAt": "2026-12-10T23:14:44+08:00"
         },
@@ -2055,7 +2066,7 @@
           "source": "auto",
           "sourceKey": "2026-12|done|2026-12-10|lqj3wj",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:18+08:00",
+          "autoSyncedAt": "2026-12-21T15:15:49+08:00",
           "createdAt": "2026-12-10T23:14:44+08:00",
           "updatedAt": "2026-12-10T23:14:44+08:00"
         },
@@ -2067,7 +2078,7 @@
           "source": "auto",
           "sourceKey": "2026-12|ongoing|2026-12-01|uebfj5",
           "manualEdited": false,
-          "autoSyncedAt": "2026-12-11T15:00:18+08:00",
+          "autoSyncedAt": "2026-12-21T15:15:49+08:00",
           "createdAt": "2026-12-10T23:14:44+08:00",
           "updatedAt": "2026-12-10T23:14:44+08:00"
         }
