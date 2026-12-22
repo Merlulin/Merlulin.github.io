@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:36:10+08:00",
+  "updatedAt": "2026-12-22T16:36:53+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -497,7 +497,7 @@
       "progress": 100,
       "status": "已完成",
       "tags": [],
-      "updatedAt": "2026-12-22T16:36:10+08:00",
+      "updatedAt": "2026-12-22T16:36:53+08:00",
       "subtasks": [
         {
           "id": "s-mxpfzkcb-7qvgqk",
@@ -513,7 +513,10 @@
           "updatedAt": "2026-12-22T16:36:10+08:00",
           "children": []
         }
-      ]
+      ],
+      "archived": true,
+      "archivedAt": "2026-12-22T16:36:53+08:00",
+      "summary": "年终项目总结，亮点工作申报"
     }
   ],
   "events": [
