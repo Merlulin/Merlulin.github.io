@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T14:36:09+08:00",
+  "updatedAt": "2026-12-22T16:30:52+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1850,10 +1850,10 @@
       "id": "t-mxybyl9j-isc6bq",
       "date": "2026-12-22",
       "text": "[日常] 制作教师课程征集",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-22T14:36:09+08:00",
-      "updatedAt": "2026-12-22T14:36:09+08:00",
+      "updatedAt": "2026-12-22T16:30:52+08:00",
       "workTitle": "日常",
       "detail": "制作教师课程征集"
     }
