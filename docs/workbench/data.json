@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:37:08+08:00",
+  "updatedAt": "2026-12-22T16:37:22+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -366,7 +366,7 @@
       "detail": "27年规划项目",
       "start": "2026-12-10",
       "end": "2026-12-30",
-      "progress": 94,
+      "progress": 88,
       "status": "进行中",
       "subtasks": [
         {
@@ -466,7 +466,7 @@
           "id": "s-mxhd8mzs-e64qcg",
           "text": "科学学科培训",
           "done": true,
-          "updatedAt": "2026-12-22T16:37:06+08:00",
+          "updatedAt": "2026-12-22T16:37:22+08:00",
           "children": [
             {
               "id": "s-mxhdhal1-0odbs0",
@@ -481,11 +481,17 @@
               "done": true,
               "updatedAt": "2026-12-18T15:40:21+08:00",
               "children": []
+            },
+            {
+              "id": "s-mxygaixs-uftikk",
+              "text": "上平台审核中",
+              "done": false,
+              "updatedAt": "2026-12-22T16:37:22+08:00"
             }
           ]
         }
       ],
-      "updatedAt": "2026-12-22T16:37:08+08:00"
+      "updatedAt": "2026-12-22T16:37:22+08:00"
     },
     {
       "id": "p-mxpfzcpm-6e1f3p",
