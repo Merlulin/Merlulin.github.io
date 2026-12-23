@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T13:32:34+08:00",
+  "updatedAt": "2026-12-23T13:32:44+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1892,12 +1892,13 @@
     {
       "id": "t-mxzp4qfp-ontegg",
       "date": "2026-12-23",
-      "text": "[教学]",
+      "text": "[教学] 作业打分",
       "done": false,
       "order": 1,
       "orderAt": "2026-12-23T13:32:34+08:00",
-      "updatedAt": "2026-12-23T13:32:34+08:00",
-      "workTitle": "教学"
+      "updatedAt": "2026-12-23T13:32:44+08:00",
+      "workTitle": "教学",
+      "detail": "作业打分"
     }
   ],
   "blockers": [
