@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T11:02:37+08:00",
+  "updatedAt": "2026-12-23T13:32:34+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1888,6 +1888,16 @@
       "updatedAt": "2026-12-23T11:02:37+08:00",
       "workTitle": "日常",
       "detail": "写一个AI师资库征集的通知，发到大群和AI翻译官群里让大家填报"
+    },
+    {
+      "id": "t-mxzp4qfp-ontegg",
+      "date": "2026-12-23",
+      "text": "[教学]",
+      "done": false,
+      "order": 1,
+      "orderAt": "2026-12-23T13:32:34+08:00",
+      "updatedAt": "2026-12-23T13:32:34+08:00",
+      "workTitle": "教学"
     }
   ],
   "blockers": [
@@ -2462,6 +2472,14 @@
           "updatedAt": "2026-12-11T15:01:35+08:00"
         }
       ],
+      "files": [],
+      "links": []
+    },
+    "p-mxpfzcpm-6e1f3p": {
+      "updatedAt": "2026-12-23T11:23:51+08:00",
+      "notes": "",
+      "notesUpdatedAt": "",
+      "workRecords": [],
       "files": [],
       "links": []
     }
