@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:10:13+08:00",
+  "updatedAt": "2026-12-23T09:10:17+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -92,24 +92,10 @@
       "detail": "黄书记的PPT",
       "start": "2026-11-09",
       "end": "2026-12-28",
-      "progress": 67,
+      "progress": 50,
       "status": "进行中",
       "tags": [],
       "subtasks": [
-        {
-          "id": "s-mwxgl1u6-fwi790",
-          "text": "第二章",
-          "done": true,
-          "updatedAt": "2026-12-07T08:20:22+08:00",
-          "children": []
-        },
-        {
-          "id": "s-mwxgl2wi-cr9djn",
-          "text": "第三章",
-          "done": true,
-          "updatedAt": "2026-12-07T08:20:27+08:00",
-          "children": []
-        },
         {
           "id": "s-mwxgl45y-wmp97p",
           "text": "第四章",
@@ -137,7 +123,7 @@
           "children": []
         }
       ],
-      "updatedAt": "2026-12-23T09:10:13+08:00"
+      "updatedAt": "2026-12-23T09:10:17+08:00"
     },
     {
       "id": "p-mwx8pksu-3tpyh0",
@@ -2610,6 +2596,8 @@
     "t-mxx9svlu-jgt3ew",
     "t-mxygaqxt-v8sa4z",
     "t-mxygb4nj-6xp3gu",
-    "s-mwxgl0g8-9ruj57"
+    "s-mwxgl0g8-9ruj57",
+    "s-mwxgl1u6-fwi790",
+    "s-mwxgl2wi-cr9djn"
   ]
 }
