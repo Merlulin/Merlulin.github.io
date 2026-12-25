@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:36:30+08:00",
+  "updatedAt": "2026-12-25T08:36:32+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1955,6 +1955,19 @@
       "detail": "第二章重新梳理",
       "projectId": "p-huang-ppt-202611",
       "subtaskId": "s-mxzfrwcq-3fa7bv"
+    },
+    {
+      "id": "t-my29fql4-qdesjo",
+      "date": "2026-12-25",
+      "text": "[黄书记的PPT] 第一章重新梳理",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-25T08:36:32+08:00",
+      "updatedAt": "2026-12-25T08:36:32+08:00",
+      "workTitle": "黄书记的PPT",
+      "detail": "第一章重新梳理",
+      "projectId": "p-huang-ppt-202611",
+      "subtaskId": "s-mxzfrrub-i66psv"
     }
   ],
   "blockers": [
