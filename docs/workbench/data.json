@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:36:16+08:00",
+  "updatedAt": "2026-12-25T08:36:30+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1944,17 +1944,6 @@
       "detail": "省科普联合会的方案调优后给曹主任（本地需要留档）"
     },
     {
-      "id": "t-my1n0t5n-l458bi",
-      "date": "2026-12-25",
-      "text": "[黄书记的PPT] 梳理第一章",
-      "done": false,
-      "order": 0,
-      "orderAt": "2026-12-24T22:14:03+08:00",
-      "updatedAt": "2026-12-24T22:14:03+08:00",
-      "workTitle": "黄书记的PPT",
-      "detail": "梳理第一章"
-    },
-    {
       "id": "t-my29febo-a4qbf4",
       "date": "2026-12-25",
       "text": "[黄书记的PPT] 第二章重新梳理",
@@ -2704,6 +2693,7 @@
     "s-mwxgl1u6-fwi790",
     "s-mwxgl2wi-cr9djn",
     "s-mwxgl45y-wmp97p",
-    "s-mwxgl5kw-pf3t9v"
+    "s-mwxgl5kw-pf3t9v",
+    "t-my1n0t5n-l458bi"
   ]
 }
