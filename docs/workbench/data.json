@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:12:26+08:00",
+  "updatedAt": "2026-12-25T13:38:20+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -92,7 +92,7 @@
       "detail": "黄书记的PPT",
       "start": "2026-11-09",
       "end": "2026-12-28",
-      "progress": 29,
+      "progress": 43,
       "status": "进行中",
       "tags": [],
       "subtasks": [
@@ -113,8 +113,9 @@
         {
           "id": "s-mxzfrrub-i66psv",
           "text": "第一章重新梳理",
-          "done": false,
-          "updatedAt": "2026-12-23T09:10:33+08:00"
+          "done": true,
+          "updatedAt": "2026-12-25T13:38:20+08:00",
+          "children": []
         },
         {
           "id": "s-mxzfrwcq-3fa7bv",
@@ -141,7 +142,7 @@
           "updatedAt": "2026-12-23T09:10:47+08:00"
         }
       ],
-      "updatedAt": "2026-12-23T09:10:47+08:00"
+      "updatedAt": "2026-12-25T13:38:20+08:00"
     },
     {
       "id": "p-mwx8pksu-3tpyh0",
@@ -1960,10 +1961,10 @@
       "id": "t-my29fql4-qdesjo",
       "date": "2026-12-25",
       "text": "[黄书记的PPT] 第一章重新梳理",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-25T08:36:37+08:00",
-      "updatedAt": "2026-12-25T08:36:37+08:00",
+      "updatedAt": "2026-12-25T13:38:20+08:00",
       "workTitle": "黄书记的PPT",
       "detail": "第一章重新梳理",
       "projectId": "p-huang-ppt-202611",
