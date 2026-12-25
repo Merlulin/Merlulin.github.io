@@ -150,8 +150,22 @@ function searchAll(query) {
         sub: b.status === "resolved" ? `已解决：${b.resolution?.note || ""}` : "未解决卡点",
         tag: "堵点",
         run: () => {
+          if (b.projectId) {
+            navigateCallback?.("ledger", b.projectId);
+            return;
+          }
+          if (b.todoId) {
+            const todo = state.todos.find((t) => t.id === b.todoId);
+            if (todo?.date) {
+              ui.selectedDate = todo.date;
+              ui.monthCursor = todo.date.slice(0, 7) + "-01";
+            }
+            navigateCallback?.("workbench");
+            requestRender();
+            setTimeout(() => $("todoCard")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+            return;
+          }
           navigateCallback?.("workbench");
-          setTimeout(() => $("blockersCard")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
         }
       });
     }

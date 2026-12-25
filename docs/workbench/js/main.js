@@ -9,7 +9,7 @@ import { renderKpiStrip, bindKpiEvents } from "./modules/kpi.js";
 import { renderProjects, fillSubtaskDialog, closeSubtaskDialog, openProjectDialog, setProjectsNavigator, bindProjectEvents } from "./modules/projects.js";
 import { renderCalendar, renderEventsPanel, bindCalendarEvents } from "./modules/calendar.js";
 import { renderTodosPanel, closeTodoMoreMenus, bindTodoEvents } from "./modules/todos.js";
-import { renderBlockersArchive, refreshBlockerListDialog, bindBlockerEvents } from "./modules/blockers.js";
+import { refreshBlockerListDialog, bindBlockerEvents } from "./modules/blockers.js";
 import { renderLedger, loadStoredLedgerSelection, persistLedgerSelection, setLedgerNavigator, bindLedgerEvents } from "./modules/ledger.js";
 import { renderWiki, loadStoredWikiSelection, persistWikiSelection, setCreateProjectFromWikiHandler, bindWikiEvents } from "./modules/wiki.js";
 import { renderMemos, setMemoDrawerOpen, toggleMemoDrawer, setMemoNavigator, bindMemoEvents } from "./memo.js";
@@ -126,7 +126,6 @@ export function renderAll() {
     renderCalendar();
     renderEventsPanel();
     renderTodosPanel();
-    renderBlockersArchive();
   }
   if (ui.memoOpen) renderMemos();
   if (ui.subtaskDialogProjectId && $("subtaskDialog")?.open) {
