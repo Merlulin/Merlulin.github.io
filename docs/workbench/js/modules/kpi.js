@@ -3,6 +3,7 @@ import {
   state, ui, activeProjects, itemsOnDate, historicalOpenTodos,
   ensureBlockersArray, isBlockerOpen, nextTodoOrder, saveStore, requestRender
 } from "../state.js";
+import { openBlockerList } from "./blockers.js";
 
 export function renderKpiStrip() {
   const strip = $("kpiStrip");
@@ -120,9 +121,16 @@ export function bindKpiEvents() {
       requestRender();
       $("agendaSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else if (action === "blockers") {
-      if ($("blockerFilterStatus")) $("blockerFilterStatus").value = "open";
-      requestRender();
-      $("blockersCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const open = ensureBlockersArray().filter(isBlockerOpen);
+      if (!open.length) {
+        showToast("当前没有未解决堵点");
+        return;
+      }
+      const first = open[0];
+      openBlockerList({
+        projectId: first.projectId || "",
+        todoId: first.todoId || ""
+      });
     }
   });
 

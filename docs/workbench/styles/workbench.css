@@ -614,19 +614,6 @@
 .blocker-item-title { font-size: 13px; font-weight: 600; color: var(--ink); }
 .blocker-item-meta { font-size: 12px; color: var(--ink-3); }
 .blocker-item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.blockers-card { margin-top: 16px; }
-.blockers-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 20px 10px; }
-.blockers-toolbar input,
-.blockers-toolbar select {
-  border: 1px solid var(--line-strong);
-  background: var(--surface-elevated);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12.5px;
-  color: var(--ink);
-}
-.blockers-toolbar input { min-width: min(220px, 100%); flex: 1; }
-.blockers-list { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 8px; }
 .blocker-archive-row {
   padding: 11px 13px;
   border-radius: 11px;

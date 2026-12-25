@@ -251,61 +251,6 @@ function resolveBlockerById(id, resolution) {
   return touched;
 }
 
-export function renderBlockersArchive() {
-  const listEl = $("blockersArchiveList");
-  const summary = $("blockersSummary");
-  const filterSel = $("blockerFilterProject");
-  if (!listEl || !summary) return;
-  const q = ($("blockerSearch")?.value || "").trim().toLowerCase();
-  const statusFilter = $("blockerFilterStatus")?.value || "all";
-  const projectFilter = filterSel?.value || "all";
-  if (filterSel) {
-    const prev = projectFilter;
-    const opts = [
-      `<option value="all">全部项目</option>`,
-      `<option value="none">未关联项目</option>`
-    ].concat(state.projects.slice().sort((a, b) => renderWorkPlain(a.name, a).localeCompare(renderWorkPlain(b.name, b), "zh-Hans"))
-      .map((p) => `<option value="${p.id}">${escapeHtml(renderWorkPlain(p.name, p))}</option>`));
-    filterSel.innerHTML = opts.join("");
-    filterSel.value = [...filterSel.options].some((o) => o.value === prev) ? prev : "all";
-  }
-  const all = ensureBlockersArray().slice().sort((a, b) => {
-    const ao = isBlockerOpen(a) ? 0 : 1;
-    const bo = isBlockerOpen(b) ? 0 : 1;
-    if (ao !== bo) return ao - bo;
-    return String(b.updatedAt || b.resolvedAt || b.createdAt || "").localeCompare(String(a.updatedAt || a.resolvedAt || a.createdAt || ""));
-  });
-  const openCount = all.filter(isBlockerOpen).length;
-  const resolvedCount = all.length - openCount;
-  summary.textContent = all.length
-    ? `共 ${all.length} 条 · 未解决 ${openCount} · 已解决 ${resolvedCount}`
-    : "记录项目与待办卡点，便于归档检索";
-  const filtered = all.filter((b) => {
-    if (statusFilter === "open" && !isBlockerOpen(b)) return false;
-    if (statusFilter === "resolved" && isBlockerOpen(b)) return false;
-    if (projectFilter === "none" && b.projectId) return false;
-    if (projectFilter !== "all" && projectFilter !== "none" && b.projectId !== projectFilter) return false;
-    if (!q) return true;
-    const hay = [b.title, b.description, b.status, blockerLinkLabel(b), b.resolution?.note, b.resolution?.result]
-      .filter(Boolean).join(" ").toLowerCase();
-    return hay.includes(q);
-  });
-  listEl.innerHTML = filtered.length ? filtered.map((b) => {
-    const open = isBlockerOpen(b);
-    const res = b.resolution;
-    return `
-      <div class="blocker-archive-row">
-        <h4>${escapeHtml(b.title || "未命名堵点")} · <span class="status ${open ? "pause" : "done"}">${open ? "未解决" : "已解决"}</span></h4>
-        ${b.description ? `<div class="blocker-item-meta">${escapeHtml(b.description)}</div>` : ""}
-        <div class="blocker-item-meta">${escapeHtml(blockerLinkLabel(b))}</div>
-        <div class="blocker-item-meta">创建于 ${escapeHtml(formatShortStamp(b.createdAt) || "—")}${b.resolvedAt ? ` · 解决于 ${escapeHtml(formatShortStamp(b.resolvedAt))}` : ""}</div>
-        ${res ? `<div class="blocker-item-meta">解决说明：${escapeHtml(res.note || "—")}${res.result ? ` · 备注：${escapeHtml(res.result)}` : ""}</div>` : ""}
-        ${open ? `<div class="blocker-item-actions" style="margin-top:8px;"><button class="btn tiny primary" type="button" data-resolve-blocker="${b.id}">填写解决记录</button></div>` : ""}
-      </div>
-    `;
-  }).join("") : `<div class="list-empty" style="margin:0;">没有匹配的堵点记录。</div>`;
-}
-
 export function bindBlockerEvents() {
   $("cancelBlockerForm")?.addEventListener("click", () => $("blockerFormDialog")?.close());
   $("blockerFormDialog")?.addEventListener("close", () => { ui.blockerFormContext = null; });
@@ -382,10 +327,6 @@ export function bindBlockerEvents() {
       else openBlockerList({ ...ref, gate: true });
     }
   });
-
-  $("blockerSearch")?.addEventListener("input", renderBlockersArchive);
-  $("blockerFilterStatus")?.addEventListener("change", renderBlockersArchive);
-  $("blockerFilterProject")?.addEventListener("change", renderBlockersArchive);
 
   document.body.addEventListener("click", (e) => {
     const addProjectBlocker = e.target.closest("[data-add-project-blocker]");
