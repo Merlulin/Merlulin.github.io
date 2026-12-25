@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:36:37+08:00",
+  "updatedAt": "2026-12-25T11:12:24+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1968,6 +1968,17 @@
       "detail": "第一章重新梳理",
       "projectId": "p-huang-ppt-202611",
       "subtaskId": "s-mxzfrrub-i66psv"
+    },
+    {
+      "id": "t-my2f06av-ygh6go",
+      "date": "2026-12-25",
+      "text": "[日常] 个人年度总结提交",
+      "done": false,
+      "order": 3,
+      "orderAt": "2026-12-25T11:12:24+08:00",
+      "updatedAt": "2026-12-25T11:12:24+08:00",
+      "workTitle": "日常",
+      "detail": "个人年度总结提交"
     }
   ],
   "blockers": [
