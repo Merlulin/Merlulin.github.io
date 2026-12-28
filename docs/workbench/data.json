@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:20:26+08:00",
+  "updatedAt": "2026-12-28T15:20:27+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2000,10 +2000,10 @@
       "id": "t-my6j76gz-iqe43i",
       "date": "2026-12-28",
       "text": "[日常] 提案提交",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-28T08:21:10+08:00",
-      "updatedAt": "2026-12-28T08:21:10+08:00",
+      "updatedAt": "2026-12-28T15:20:27+08:00",
       "workTitle": "日常",
       "detail": "提案提交"
     },
