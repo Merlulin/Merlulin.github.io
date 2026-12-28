@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:04:46+08:00",
+  "updatedAt": "2026-12-28T09:04:48+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2022,10 +2022,10 @@
       "id": "t-my6krlj6-fhywrp",
       "date": "2026-12-28",
       "text": "[日常] 12月月度总结",
-      "done": false,
+      "done": true,
       "order": 4,
       "orderAt": "2026-12-28T09:04:46+08:00",
-      "updatedAt": "2026-12-28T09:04:46+08:00",
+      "updatedAt": "2026-12-28T09:04:48+08:00",
       "workTitle": "日常",
       "detail": "12月月度总结"
     }
