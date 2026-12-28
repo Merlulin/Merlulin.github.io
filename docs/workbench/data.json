@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:20:34+08:00",
+  "updatedAt": "2026-12-28T08:20:54+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -1995,6 +1995,17 @@
       "detail": "第四章重新梳理",
       "projectId": "p-huang-ppt-202611",
       "subtaskId": "s-mxzfs0s4-9hpxdd"
+    },
+    {
+      "id": "t-my6j76gz-iqe43i",
+      "date": "2026-12-28",
+      "text": "[日常] 提案提交",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-28T08:20:54+08:00",
+      "updatedAt": "2026-12-28T08:20:54+08:00",
+      "workTitle": "日常",
+      "detail": "提案提交"
     }
   ],
   "blockers": [
