@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T23:41:58+08:00",
+  "updatedAt": "2026-12-28T08:20:26+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -92,7 +92,7 @@
       "detail": "黄书记的PPT",
       "start": "2026-11-09",
       "end": "2026-12-28",
-      "progress": 57,
+      "progress": 71,
       "status": "进行中",
       "tags": [],
       "subtasks": [
@@ -133,8 +133,9 @@
         {
           "id": "s-mxzfs0s4-9hpxdd",
           "text": "第四章重新梳理",
-          "done": false,
-          "updatedAt": "2026-12-23T09:10:44+08:00"
+          "done": true,
+          "updatedAt": "2026-12-28T08:20:26+08:00",
+          "children": []
         },
         {
           "id": "s-mxzfs2zh-etmrf4",
@@ -143,7 +144,7 @@
           "updatedAt": "2026-12-23T09:10:47+08:00"
         }
       ],
-      "updatedAt": "2026-12-25T14:18:11+08:00"
+      "updatedAt": "2026-12-28T08:20:26+08:00"
     },
     {
       "id": "p-mwx8pksu-3tpyh0",
@@ -1986,10 +1987,10 @@
       "id": "t-my2ln54d-fl0fra",
       "date": "2026-12-26",
       "text": "[黄书记的PPT] 第四章重新梳理",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-25T23:41:53+08:00",
-      "updatedAt": "2026-12-25T23:41:53+08:00",
+      "updatedAt": "2026-12-28T08:20:26+08:00",
       "workTitle": "黄书记的PPT",
       "detail": "第四章重新梳理",
       "projectId": "p-huang-ppt-202611",
