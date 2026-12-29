@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T23:53:17+08:00",
+  "updatedAt": "2026-12-29T09:18:52+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2038,6 +2038,16 @@
       "updatedAt": "2026-12-28T09:04:48+08:00",
       "workTitle": "日常",
       "detail": "12月月度总结"
+    },
+    {
+      "id": "t-my80pklv-8mfoqi",
+      "date": "2026-12-29",
+      "text": "[日常]",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-29T09:18:52+08:00",
+      "updatedAt": "2026-12-29T09:18:52+08:00",
+      "workTitle": "日常"
     }
   ],
   "blockers": [
