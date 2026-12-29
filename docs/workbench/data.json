@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T11:03:35+08:00",
+  "updatedAt": "2026-12-29T14:33:11+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -544,16 +544,17 @@
       "detail": "人工智能转化师申报",
       "start": "2026-12-29",
       "end": "2027-01-31",
-      "progress": 0,
-      "status": "进行中",
+      "progress": 100,
+      "status": "已完成",
       "tags": [],
-      "updatedAt": "2026-12-29T09:19:58+08:00",
+      "updatedAt": "2026-12-29T14:33:11+08:00",
       "subtasks": [
         {
           "id": "s-my80r09a-z16t7v",
           "text": "阅读初稿，理解内容",
-          "done": false,
-          "updatedAt": "2026-12-29T09:19:58+08:00"
+          "done": true,
+          "updatedAt": "2026-12-29T14:33:11+08:00",
+          "children": []
         }
       ]
     }
@@ -2063,10 +2064,10 @@
       "id": "t-my84g62c-k3phid",
       "date": "2026-12-29",
       "text": "[人工智能转化师] 阅读初稿，理解内容",
-      "done": false,
+      "done": true,
       "order": 0,
       "orderAt": "2026-12-29T11:03:35+08:00",
-      "updatedAt": "2026-12-29T11:03:35+08:00",
+      "updatedAt": "2026-12-29T14:33:11+08:00",
       "workTitle": "人工智能转化师",
       "detail": "阅读初稿，理解内容",
       "projectId": "p-my80qiaq-wlo5aa",
