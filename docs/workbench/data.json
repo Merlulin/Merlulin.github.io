@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:19:35+08:00",
+  "updatedAt": "2026-12-29T09:19:58+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -547,7 +547,15 @@
       "progress": 0,
       "status": "进行中",
       "tags": [],
-      "updatedAt": "2026-12-29T09:19:35+08:00"
+      "updatedAt": "2026-12-29T09:19:58+08:00",
+      "subtasks": [
+        {
+          "id": "s-my80r09a-z16t7v",
+          "text": "阅读初稿，理解内容",
+          "done": false,
+          "updatedAt": "2026-12-29T09:19:58+08:00"
+        }
+      ]
     }
   ],
   "events": [
