@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:18:55+08:00",
+  "updatedAt": "2026-12-29T09:19:35+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -536,6 +536,18 @@
       "archived": true,
       "archivedAt": "2026-12-22T16:36:53+08:00",
       "summary": "年终项目总结，亮点工作申报"
+    },
+    {
+      "id": "p-my80qiaq-wlo5aa",
+      "name": "[人工智能转化师] 人工智能转化师申报",
+      "workTitle": "人工智能转化师",
+      "detail": "人工智能转化师申报",
+      "start": "2026-12-29",
+      "end": "2027-01-31",
+      "progress": 0,
+      "status": "进行中",
+      "tags": [],
+      "updatedAt": "2026-12-29T09:19:35+08:00"
     }
   ],
   "events": [
