@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:19:58+08:00",
+  "updatedAt": "2026-12-29T11:03:31+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2058,6 +2058,19 @@
       "updatedAt": "2026-12-28T09:04:48+08:00",
       "workTitle": "日常",
       "detail": "12月月度总结"
+    },
+    {
+      "id": "t-my84g62c-k3phid",
+      "date": "2026-12-29",
+      "text": "[人工智能转化师] 阅读初稿，理解内容",
+      "done": false,
+      "order": 2,
+      "orderAt": "2026-12-29T11:03:31+08:00",
+      "updatedAt": "2026-12-29T11:03:31+08:00",
+      "workTitle": "人工智能转化师",
+      "detail": "阅读初稿，理解内容",
+      "projectId": "p-my80qiaq-wlo5aa",
+      "subtaskId": "s-my80r09a-z16t7v"
     }
   ],
   "blockers": [
