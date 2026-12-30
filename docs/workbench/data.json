@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:24:56+08:00",
+  "updatedAt": "2026-12-30T16:25:00+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2072,16 +2072,6 @@
       "detail": "阅读初稿，理解内容",
       "projectId": "p-my80qiaq-wlo5aa",
       "subtaskId": "s-my80r09a-z16t7v"
-    },
-    {
-      "id": "t-my9vdd0f-px5ony",
-      "date": "2026-12-30",
-      "text": "[日常]",
-      "done": false,
-      "order": 0,
-      "orderAt": "2026-12-30T16:24:56+08:00",
-      "updatedAt": "2026-12-30T16:24:56+08:00",
-      "workTitle": "日常"
     }
   ],
   "blockers": [
@@ -2822,6 +2812,7 @@
     "s-mwxgl45y-wmp97p",
     "s-mwxgl5kw-pf3t9v",
     "t-my1n0t5n-l458bi",
-    "t-my80pklv-8mfoqi"
+    "t-my80pklv-8mfoqi",
+    "t-my9vdd0f-px5ony"
   ]
 }
