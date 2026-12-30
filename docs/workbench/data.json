@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:25:00+08:00",
+  "updatedAt": "2026-12-30T16:25:10+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2072,6 +2072,17 @@
       "detail": "阅读初稿，理解内容",
       "projectId": "p-my80qiaq-wlo5aa",
       "subtaskId": "s-my80r09a-z16t7v"
+    },
+    {
+      "id": "t-my9vdnml-792b39",
+      "date": "2026-12-30",
+      "text": "[日常] 工作核算口径统一",
+      "done": false,
+      "order": 0,
+      "orderAt": "2026-12-30T16:25:10+08:00",
+      "updatedAt": "2026-12-30T16:25:10+08:00",
+      "workTitle": "日常",
+      "detail": "工作核算口径统一"
     }
   ],
   "blockers": [
