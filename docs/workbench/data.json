@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:25:21+08:00",
+  "updatedAt": "2026-12-30T16:25:29+08:00",
   "projects": [
     {
       "id": "p-longwan-202611",
@@ -2042,10 +2042,10 @@
       "id": "t-my6j7gqn-lxhmd2",
       "date": "2026-12-29",
       "text": "[日常] 平台方案反馈",
-      "done": false,
+      "done": true,
       "order": 1,
       "orderAt": "2026-12-29T11:03:35+08:00",
-      "updatedAt": "2026-12-29T11:03:35+08:00",
+      "updatedAt": "2026-12-30T16:25:29+08:00",
       "workTitle": "日常",
       "detail": "平台方案反馈"
     },
